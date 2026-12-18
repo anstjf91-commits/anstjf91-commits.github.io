@@ -1,0 +1,18 @@
+<article class="post-card" data-category="{{ include.post.category_slug }}">
+  <a class="post-card-link" href="{{ include.post.url | relative_url }}">
+    {% if include.post.image %}
+    <div class="post-card-thumb">
+      <img src="{{ include.post.image | relative_url }}" alt="{{ include.post.image_alt | default: include.post.title | escape }}" loading="lazy">
+    </div>
+    {% endif %}
+    <div class="post-card-body">
+      <div class="post-card-meta">
+        <span class="category-chip category-chip-sm">{{ include.post.category }}</span>
+        <time class="post-card-date" datetime="{{ include.post.date | date: '%Y-%m-%d' }}">{{ include.post.date | date: '%Y.%m.%d' }}</time>
+      </div>
+      <h3 class="post-card-title">{{ include.post.title }}</h3>
+      <p class="post-card-excerpt">{{ include.post.description | default: include.post.excerpt | strip_html | strip_newlines | truncate: 110 }}</p>
+      <span class="post-card-more">읽어보기 &rarr;</span>
+    </div>
+  </a>
+</article>

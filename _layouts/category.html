@@ -1,0 +1,23 @@
+---
+layout: default
+---
+{% assign cat = site.data.categories | where: "slug", page.category_slug | first %}
+<section class="category-hero">
+  <p class="eyebrow">{{ cat.en | default: 'CATEGORY' }}</p>
+  <h1 class="category-title">{{ cat.name | default: page.title }}</h1>
+  {% if cat.desc %}<p class="category-desc">{{ cat.desc }}</p>{% endif %}
+  {% assign posts = site.posts | where: "category_slug", page.category_slug %}
+  <p class="category-count">글 {{ posts.size }}편</p>
+</section>
+
+<div class="post-grid">
+  {% for post in posts %}
+    {% include post-card.html post=post %}
+  {% endfor %}
+</div>
+
+{% if posts.size == 0 %}
+<p class="empty">아직 이 카테고리에 글이 없습니다. 곧 새로운 글이 올라올 예정입니다.</p>
+{% endif %}
+
+<p class="category-back"><a href="{{ '/' | relative_url }}">&larr; 홈으로 돌아가기</a></p>

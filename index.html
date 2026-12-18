@@ -1,0 +1,73 @@
+---
+layout: default
+title: "오늘 나의 하루는 | 멘부"
+description: "AI · 자동화와 맛집 이야기를 담담히 기록하는 블로그 — 오늘 나의 하루는 | 멘부 (MENBO91)"
+---
+
+<section class="hero">
+  <p class="eyebrow">BLOG · MENBO91</p>
+  <h1 class="hero-title">오늘 나의 하루는</h1>
+  <p class="hero-lead">AI · 자동화와 맛집 이야기를 담담히 기록합니다.<br>작은 실험과 경험을 한곳에 쌓아 둡니다.</p>
+</section>
+
+<section class="home-section" aria-labelledby="recent-posts">
+  <div class="section-head">
+    <h2 class="section-title" id="recent-posts">최근 글</h2>
+    <div class="filter-bar" role="tablist" aria-label="카테고리 필터">
+      <button class="filter-btn is-active" type="button" role="tab" aria-selected="true" data-filter="all">전체 <span class="filter-count">{{ site.posts | size }}</span></button>
+      {% for cat in site.data.categories %}
+      <button class="filter-btn" type="button" role="tab" aria-selected="false" data-filter="{{ cat.slug }}">{{ cat.name }} <span class="filter-count">{{ site.posts | where: "category_slug", cat.slug | size }}</span></button>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="post-grid" id="post-grid">
+    {% for post in site.posts %}
+      {% include post-card.html post=post %}
+    {% endfor %}
+  </div>
+  <p class="empty" id="filter-empty" hidden>이 카테고리에 표시할 글이 없습니다.</p>
+</section>
+
+<section class="home-section" aria-labelledby="categories">
+  <div class="section-head">
+    <h2 class="section-title" id="categories">카테고리</h2>
+  </div>
+  <div class="category-grid">
+    {% for cat in site.data.categories %}
+    {% assign count = site.posts | where: "category_slug", cat.slug | size %}
+    <a class="category-card" href="{{ cat.url | relative_url }}">
+      <span class="category-card-en">{{ cat.en }}</span>
+      <h3 class="category-card-name">{{ cat.name }}</h3>
+      <p class="category-card-desc">{{ cat.desc }}</p>
+      <span class="category-card-count">글 {{ count }}편 &rarr;</span>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+
+<script>
+  (function () {
+    var buttons = Array.prototype.slice.call(document.querySelectorAll('.filter-btn'));
+    var cards = Array.prototype.slice.call(document.querySelectorAll('#post-grid .post-card'));
+    var empty = document.getElementById('filter-empty');
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        buttons.forEach(function (b) {
+          b.classList.remove('is-active');
+          b.setAttribute('aria-selected', 'false');
+        });
+        btn.classList.add('is-active');
+        btn.setAttribute('aria-selected', 'true');
+        var f = btn.getAttribute('data-filter');
+        var shown = 0;
+        cards.forEach(function (card) {
+          var match = (f === 'all' || card.getAttribute('data-category') === f);
+          card.hidden = !match;
+          if (match) shown++;
+        });
+        if (empty) empty.hidden = shown !== 0;
+      });
+    });
+  })();
+</script>

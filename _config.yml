@@ -1,0 +1,43 @@
+# Site settings
+title: "오늘 나의 하루는 | 멘부"
+subtitle: "MENBO91"
+description: "AI · 자동화와 맛집 이야기를 담담히 기록하는 블로그 — 오늘 나의 하루는 | 멘부 (MENBO91)"
+url: "https://anstjf91-commits.github.io"
+baseurl: ""
+lang: ko-KR
+timezone: Asia/Seoul
+future: true
+
+author: "멘부"
+twitter:
+  card: summary_large_image
+
+# Build settings
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+  auto_ids: true
+permalink: /:year/:month/:day/:title/
+excerpt_separator: "<!--more-->"
+
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
+  - jekyll-feed
+
+feed:
+  path: feed.xml
+
+defaults:
+  - scope:
+      path: ""
+      type: "posts"
+    values:
+      layout: "post"
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - .gitignore

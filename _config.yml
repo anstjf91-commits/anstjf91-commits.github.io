@@ -38,6 +38,7 @@ defaults:
 
 exclude:
   - README.md
+  - publish.sh
   - Gemfile
   - Gemfile.lock
   - .gitignore

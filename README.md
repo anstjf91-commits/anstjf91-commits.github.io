@@ -1,6 +1,6 @@
 # anstjf91-commits.github.io
 
-**오늘 나의 하루는 | 멘부 (MENBO91)** — GitHub Pages(Jekyll) 기반 개인 블로그.
+**오늘 나의 하루는 | 멘보91 (MENBO91)** — GitHub Pages(Jekyll) 기반 개인 블로그.
 
 - 사이트 주소: https://anstjf91-commits.github.io/
 - 테마: 커스텀 레이아웃 (`_layouts/default.html`, `_layouts/post.html`, `_layouts/category.html`) + `assets/css/style.css`

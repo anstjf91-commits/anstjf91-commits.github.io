@@ -1,14 +1,14 @@
 # Site settings
-title: "오늘 나의 하루는 | 멘부"
+title: "오늘 나의 하루는 | 멘보91"
 subtitle: "MENBO91"
-description: "AI · 자동화와 맛집 이야기를 담담히 기록하는 블로그 — 오늘 나의 하루는 | 멘부 (MENBO91)"
+description: "AI · 자동화와 맛집 이야기를 담담히 기록하는 블로그 — 오늘 나의 하루는 | 멘보91 (MENBO91)"
 url: "https://anstjf91-commits.github.io"
 baseurl: ""
 lang: ko-KR
 timezone: Asia/Seoul
 future: true
 
-author: "멘부"
+author: "멘보91"
 twitter:
   card: summary_large_image
 

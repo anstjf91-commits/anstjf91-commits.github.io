@@ -1,0 +1,747 @@
+---
+layout: default
+title: "영수증·서류 A4 PDF 합치기 | 무료 웹툴"
+description: "여러 장의 영수증·진료비·서류 사진(JPG·PNG·WebP)을 A4 한 장에 1·2·4분할로 배치하고 순서·회전·여백을 조절해 바로 PDF로 저장하는 무료 웹툴. 서버 업로드 없이 브라우저 안에서만 처리합니다."
+permalink: /tools/receipt-pdf/
+nav_section: tools
+extra_css: /assets/css/tools.css
+---
+
+<header class="tool-hero">
+  <div class="wrap">
+    <p class="eyebrow">FREE WEB TOOL · 01</p>
+    <h1 class="tool-title">영수증·서류<br>A4 PDF 합치기</h1>
+    <p class="tool-lead">흩어진 영수증·진료비 영수증 사진을 A4 한 장에 1·2·4분할로 가지런히 배치해 PDF 하나로 묶습니다. 실손보험 청구, 연말정산 의료비 증빙, 회사 경비 정리에 그대로 냅니다.</p>
+    <ul class="tool-badges" aria-label="주요 특징">
+      <li><strong>100% 로컬 처리</strong><span>서버 업로드 없음</span></li>
+      <li><strong>A4 자동 분할</strong><span>1 · 2 · 4분할</span></li>
+      <li><strong>무료</strong><span>회원가입 · 워터마크 없음</span></li>
+    </ul>
+  </div>
+</header>
+
+<noscript>
+  <div class="wrap">
+    <p class="tool-note is-error" style="padding: 24px 0;">이 툴은 브라우저에서 JavaScript를 켜야 동작합니다. 사진은 서버로 전송되지 않습니다.</p>
+  </div>
+</noscript>
+
+<section class="tool-app" aria-label="영수증 A4 PDF 합치기 도구">
+  <div class="wrap tool-layout">
+    <div class="tool-controls">
+
+      <div class="tool-step">
+        <div class="tool-step-head">
+          <span class="step-num">01</span>
+          <h2>영수증 사진 추가</h2>
+        </div>
+        <div class="dropzone" id="dropzone" role="button" tabindex="0" aria-label="영수증 이미지 파일 선택 또는 끌어다 놓기">
+          <p class="dropzone-title">사진을 여기로 끌어다 놓거나 <span>파일 선택</span></p>
+          <p class="dropzone-sub">JPG · PNG · WebP · 여러 장 한 번에 · 서버로 전송되지 않습니다</p>
+          <input type="file" id="file-input" accept="image/jpeg,image/png,image/webp" multiple hidden>
+        </div>
+        <p class="tool-note is-error" id="file-message" role="status" aria-live="polite" hidden></p>
+      </div>
+
+      <div class="tool-step">
+        <div class="tool-step-head">
+          <span class="step-num">02</span>
+          <h2>배치 설정</h2>
+        </div>
+        <div class="setting-grid">
+          <div class="setting-field">
+            <span class="setting-label" id="per-page-label">한 장당 분할</span>
+            <div class="segmented" role="radiogroup" aria-labelledby="per-page-label">
+              <button type="button" class="seg-btn is-active" data-per="1" role="radio" aria-checked="true" title="A4 한 장에 1장">1분할</button>
+              <button type="button" class="seg-btn" data-per="2" role="radio" aria-checked="false" title="A4 한 장에 2장 (위·아래)">2분할</button>
+              <button type="button" class="seg-btn" data-per="4" role="radio" aria-checked="false" title="A4 한 장에 4장 (2×2)">4분할</button>
+            </div>
+          </div>
+          <label class="setting-field">
+            <span class="setting-label">페이지 여백</span>
+            <select id="margin-select" class="tool-select">
+              <option value="0">없음 (0mm)</option>
+              <option value="5">좁게 (5mm)</option>
+              <option value="10" selected>기본 (10mm)</option>
+              <option value="15">넓게 (15mm)</option>
+            </select>
+          </label>
+          <label class="setting-field">
+            <span class="setting-label">이미지 간격</span>
+            <select id="gap-select" class="tool-select">
+              <option value="0">없음 (0mm)</option>
+              <option value="4" selected>4mm</option>
+              <option value="8">8mm</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <div class="tool-step">
+        <div class="tool-step-head">
+          <span class="step-num">03</span>
+          <h2>순서 · 회전</h2>
+          <button type="button" class="text-btn" id="clear-btn" hidden>모두 지우기</button>
+        </div>
+        <p class="tool-hint" id="list-hint">아직 추가한 사진이 없습니다. 위에서 영수증 사진을 먼저 추가해 주세요.</p>
+        <ol class="item-list" id="item-list" aria-label="추가한 이미지 목록"></ol>
+      </div>
+
+    </div>
+
+    <aside class="tool-preview" aria-label="PDF 미리보기 및 저장">
+      <div class="tool-step">
+        <div class="tool-step-head">
+          <span class="step-num">04</span>
+          <h2>미리보기 · 저장</h2>
+        </div>
+        <div class="preview-meta">
+          <span id="page-summary">0페이지</span>
+          <span class="preview-size">A4 210 × 297mm</span>
+        </div>
+        <div class="preview-pages" id="preview-pages">
+          <p class="preview-empty">사진을 추가하면 A4 배치가 여기에 보입니다.</p>
+        </div>
+        <button type="button" class="download-btn" id="download-btn" disabled>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></svg>
+          <span id="download-label">PDF 다운로드</span>
+        </button>
+        <p class="tool-note" id="download-status" role="status" aria-live="polite" hidden></p>
+        <p class="tool-privacy"><strong>브라우저 안에서만 처리됩니다.</strong> 사진은 어떤 서버로도 업로드되지 않고 이 기기의 브라우저 메모리에서만 A4로 배치된 뒤 PDF 파일로 저장됩니다.</p>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section class="tool-section" aria-labelledby="how-to-use">
+  <div class="wrap">
+    <div class="tool-section-head">
+      <h2 class="tool-section-title" id="how-to-use">사용 방법</h2>
+    </div>
+    <div class="info-grid">
+      <div class="info-item">
+        <span class="info-num">STEP 01</span>
+        <h3>사진 추가</h3>
+        <p>영수증·진료비 계산서 사진을 끌어다 놓거나 눌러서 고릅니다. 여러 장을 한 번에 올려도 순서대로 목록에 쌓입니다.</p>
+      </div>
+      <div class="info-item">
+        <span class="info-num">STEP 02</span>
+        <h3>분할·여백·순서 정하기</h3>
+        <p>1·2·4분할과 여백, 이미지 간격을 고르고 목록에서 화살표로 순서를, 회전 버튼으로 90도 단위 방향을 맞춥니다. 오른쪽 미리보기가 바로 바뀝니다.</p>
+      </div>
+      <div class="info-item">
+        <span class="info-num">STEP 03</span>
+        <h3>PDF 저장</h3>
+        <p>미리보기로 A4 배치를 확인한 뒤 <strong>PDF 다운로드</strong>를 누르면 됩니다. 사진이 4장을 넘으면 A4 페이지가 자동으로 추가됩니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tool-section" aria-label="개인정보 보호 안내">
+  <div class="wrap">
+    <div class="privacy-panel">
+      <h2>올린 사진은 어디로도 가지 않습니다</h2>
+      <div>
+        <p>이 툴은 <strong>파일을 서버로 전송하지 않습니다.</strong> 사진은 브라우저 메모리에서만 읽혀 A4 캔버스에 그려지고, PDF 파일은 방문자의 기기에서 직접 만들어져 저장됩니다.</p>
+        <p>외부 PDF 라이브러리(CDN)도 불러오지 않고 브라우저 기본 기능만으로 PDF를 생성하므로, 라이브러리가 막힌 환경에서도 동작합니다. 페이지를 닫으면 올린 사진은 남지 않습니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="related-section" aria-labelledby="related-posts">
+  <div class="wrap">
+    <div class="tool-section-head">
+      <h2 class="tool-section-title" id="related-posts">함께 보면 좋은 글</h2>
+    </div>
+    <div class="related-grid">
+      <a class="related-card" href="{{ '/2026/12/20/year-end-tax-preview-routine/' | relative_url }}">
+        <span class="related-label">ROUTINE</span>
+        <h3 class="related-title">연말정산 미리보기 4단계 루틴</h3>
+        <p class="related-desc">홈택스에서 부양가족·의료비·카드 사용액을 한 번에 점검하는 순서입니다.</p>
+      </a>
+      <a class="related-card" href="{{ '/2026/12/19/year-end-fixed-cost-telecom-routine/' | relative_url }}">
+        <span class="related-label">ROUTINE</span>
+        <h3 class="related-title">연말 고정비 줄이는 4단계 루틴</h3>
+        <p class="related-desc">통신 재약정부터 실손보험 영수증 정리까지, 연말에 챙길 고정비 점검표입니다.</p>
+      </a>
+      <a class="related-card" href="{{ '/2026/12/18/account-cleanup-guide/' | relative_url }}">
+        <span class="related-label">ARCHIVE</span>
+        <h3 class="related-title">연말 디지털 계정 대청소 4단계</h3>
+        <p class="related-desc">안 쓰는 사이트 탈퇴부터 구글 연동 앱 권한 해제까지 정리한 가이드입니다.</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<script>
+(function () {
+  'use strict';
+
+  var A4 = { w: 210, h: 297 };
+  var EXPORT_DPI = 200;
+  var PREVIEW_WIDTH = 760;
+  var ALLOWED = ['image/jpeg', 'image/png', 'image/webp'];
+
+  var state = { items: [], perPage: 1, margin: 10, gap: 4 };
+  var nextId = 1;
+  var busy = false;
+
+  function el(id) { return document.getElementById(id); }
+
+  var dropzone = el('dropzone');
+  var fileInput = el('file-input');
+  var fileMessage = el('file-message');
+  var listHint = el('list-hint');
+  var itemList = el('item-list');
+  var clearBtn = el('clear-btn');
+  var previewPages = el('preview-pages');
+  var pageSummary = el('page-summary');
+  var downloadBtn = el('download-btn');
+  var downloadLabel = el('download-label');
+  var downloadStatus = el('download-status');
+  var marginSelect = el('margin-select');
+  var gapSelect = el('gap-select');
+  var segBtns = Array.prototype.slice.call(document.querySelectorAll('.seg-btn'));
+
+  var ICON = {
+    up: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M6 11l6-6 6 6"/></svg>',
+    down: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="M6 13l6 6 6-6"/></svg>',
+    rotLeft: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>',
+    rotRight: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>',
+    trash: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>'
+  };
+
+  /* ---------- layout geometry (mm) ---------- */
+
+  function gridFor(per) {
+    if (per === 2) return { cols: 1, rows: 2 };
+    if (per === 4) return { cols: 2, rows: 2 };
+    return { cols: 1, rows: 1 };
+  }
+
+  function cellRects() {
+    var g = gridFor(state.perPage);
+    var usableW = A4.w - state.margin * 2;
+    var usableH = A4.h - state.margin * 2;
+    var cw = (usableW - state.gap * (g.cols - 1)) / g.cols;
+    var ch = (usableH - state.gap * (g.rows - 1)) / g.rows;
+    var rects = [];
+    for (var r = 0; r < g.rows; r++) {
+      for (var c = 0; c < g.cols; c++) {
+        rects.push({
+          x: state.margin + c * (cw + state.gap),
+          y: state.margin + r * (ch + state.gap),
+          w: cw,
+          h: ch
+        });
+      }
+    }
+    return rects;
+  }
+
+  function paginate() {
+    var cap = state.perPage;
+    var pages = [];
+    for (var i = 0; i < state.items.length; i += cap) {
+      pages.push(state.items.slice(i, i + cap));
+    }
+    return pages;
+  }
+
+  /* ---------- canvas rendering ---------- */
+
+  function drawImageFitted(ctx, item, x, y, w, h) {
+    var img = item.img;
+    var rot = ((item.rot % 360) + 360) % 360;
+    var odd = rot === 90 || rot === 270;
+    var effW = odd ? img.naturalHeight : img.naturalWidth;
+    var effH = odd ? img.naturalWidth : img.naturalHeight;
+    if (!effW || !effH) return;
+    var scale = Math.min(w / effW, h / effH);
+    var dw = img.naturalWidth * scale;
+    var dh = img.naturalHeight * scale;
+    ctx.save();
+    ctx.translate(x + w / 2, y + h / 2);
+    ctx.rotate(rot * Math.PI / 180);
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(img, -dw / 2, -dh / 2, dw, dh);
+    ctx.restore();
+  }
+
+  function drawPage(canvas, items, pxPerMm, guides) {
+    var W = Math.round(A4.w * pxPerMm);
+    var H = Math.round(A4.h * pxPerMm);
+    canvas.width = W;
+    canvas.height = H;
+    var ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, W, H);
+    var rects = cellRects();
+    items.forEach(function (item, idx) {
+      var rect = rects[idx];
+      if (!rect) return;
+      var x = rect.x * pxPerMm;
+      var y = rect.y * pxPerMm;
+      var w = rect.w * pxPerMm;
+      var h = rect.h * pxPerMm;
+      if (guides) {
+        ctx.save();
+        ctx.strokeStyle = '#d8d2c8';
+        ctx.lineWidth = Math.max(1, pxPerMm * 0.25);
+        ctx.setLineDash([pxPerMm * 1.4, pxPerMm * 1.4]);
+        ctx.strokeRect(x + 0.5, y + 0.5, w - 1, h - 1);
+        ctx.restore();
+      }
+      drawImageFitted(ctx, item, x, y, w, h);
+    });
+  }
+
+  /* ---------- preview ---------- */
+
+  function renderPreview() {
+    var pages = paginate();
+    previewPages.innerHTML = '';
+    if (!pages.length) {
+      var empty = document.createElement('p');
+      empty.className = 'preview-empty';
+      empty.textContent = '사진을 추가하면 A4 배치가 여기에 보입니다.';
+      previewPages.appendChild(empty);
+      pageSummary.textContent = '0페이지';
+      downloadBtn.disabled = true;
+      return;
+    }
+    var pxPerMm = PREVIEW_WIDTH / A4.w;
+    pages.forEach(function (items, i) {
+      var box = document.createElement('div');
+      box.className = 'preview-page';
+      var canvas = document.createElement('canvas');
+      canvas.setAttribute('role', 'img');
+      canvas.setAttribute('aria-label', 'A4 ' + (i + 1) + '페이지 미리보기');
+      drawPage(canvas, items, pxPerMm, true);
+      var label = document.createElement('span');
+      label.className = 'preview-page-label';
+      label.textContent = (i + 1) + ' / ' + pages.length + ' 페이지';
+      box.appendChild(canvas);
+      box.appendChild(label);
+      previewPages.appendChild(box);
+    });
+    pageSummary.textContent = 'A4 ' + pages.length + '페이지 · 사진 ' + state.items.length + '장';
+    downloadBtn.disabled = busy;
+  }
+
+  /* ---------- item list ---------- */
+
+  function formatBytes(n) {
+    if (n >= 1048576) return (n / 1048576).toFixed(1) + 'MB';
+    if (n >= 1024) return Math.round(n / 1024) + 'KB';
+    return n + 'B';
+  }
+
+  function makeBtn(act, label, svg, disabled, extraClass) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'icon-btn' + (extraClass ? ' ' + extraClass : '');
+    b.dataset.act = act;
+    b.setAttribute('aria-label', label);
+    b.title = label;
+    b.disabled = !!disabled;
+    b.innerHTML = svg;
+    return b;
+  }
+
+  function renderList() {
+    itemList.innerHTML = '';
+    listHint.hidden = state.items.length > 0;
+    clearBtn.hidden = state.items.length === 0;
+    state.items.forEach(function (item, idx) {
+      var li = document.createElement('li');
+      li.className = 'item-card';
+      li.dataset.id = String(item.id);
+
+      var num = document.createElement('span');
+      num.className = 'item-num';
+      num.textContent = String(idx + 1).padStart(2, '0');
+
+      var thumb = document.createElement('div');
+      thumb.className = 'item-thumb';
+      var img = document.createElement('img');
+      img.alt = '';
+      img.src = item.url;
+      img.style.transform = 'rotate(' + item.rot + 'deg)';
+      thumb.appendChild(img);
+
+      var info = document.createElement('div');
+      info.className = 'item-info';
+      var name = document.createElement('p');
+      name.className = 'item-name';
+      name.textContent = item.name;
+      name.title = item.name;
+      var sub = document.createElement('p');
+      sub.className = 'item-sub';
+      sub.textContent = formatBytes(item.size) + ' · ' + item.width + '×' + item.height + (item.rot ? ' · ' + item.rot + '° 회전' : '');
+      info.appendChild(name);
+      info.appendChild(sub);
+
+      var actions = document.createElement('div');
+      actions.className = 'item-actions';
+      actions.appendChild(makeBtn('up', '앞으로 이동', ICON.up, idx === 0));
+      actions.appendChild(makeBtn('down', '뒤로 이동', ICON.down, idx === state.items.length - 1));
+      actions.appendChild(makeBtn('rot-left', '왼쪽으로 90도 회전', ICON.rotLeft, false));
+      actions.appendChild(makeBtn('rot-right', '오른쪽으로 90도 회전', ICON.rotRight, false));
+      actions.appendChild(makeBtn('remove', '사진 삭제', ICON.trash, false, 'is-danger'));
+
+      li.appendChild(num);
+      li.appendChild(thumb);
+      li.appendChild(info);
+      li.appendChild(actions);
+      itemList.appendChild(li);
+    });
+  }
+
+  function renderAll() {
+    renderList();
+    renderPreview();
+  }
+
+  function focusItemAction(id, act) {
+    var card = itemList.querySelector('.item-card[data-id="' + id + '"]');
+    if (card) {
+      var b = card.querySelector('button[data-act="' + act + '"]');
+      if (b && !b.disabled) { b.focus(); return; }
+      var alt = card.querySelector('button[data-act="rot-right"]');
+      if (alt) { alt.focus(); return; }
+    }
+    if (state.items.length) {
+      var any = itemList.querySelector('.icon-btn:not(:disabled)');
+      if (any) { any.focus(); return; }
+    }
+    dropzone.focus();
+  }
+
+  itemList.addEventListener('click', function (e) {
+    var btn = e.target.closest('button[data-act]');
+    if (!btn || btn.disabled) return;
+    var card = btn.closest('.item-card');
+    var id = Number(card.dataset.id);
+    var idx = -1;
+    for (var i = 0; i < state.items.length; i++) {
+      if (state.items[i].id === id) { idx = i; break; }
+    }
+    if (idx < 0) return;
+    var act = btn.dataset.act;
+    if (act === 'up' && idx > 0) {
+      var t = state.items[idx - 1];
+      state.items[idx - 1] = state.items[idx];
+      state.items[idx] = t;
+    } else if (act === 'down' && idx < state.items.length - 1) {
+      var t2 = state.items[idx + 1];
+      state.items[idx + 1] = state.items[idx];
+      state.items[idx] = t2;
+    } else if (act === 'rot-left') {
+      state.items[idx].rot = (state.items[idx].rot + 270) % 360;
+    } else if (act === 'rot-right') {
+      state.items[idx].rot = (state.items[idx].rot + 90) % 360;
+    } else if (act === 'remove') {
+      URL.revokeObjectURL(state.items[idx].url);
+      state.items.splice(idx, 1);
+    }
+    renderAll();
+    focusItemAction(id, act);
+  });
+
+  clearBtn.addEventListener('click', function () {
+    if (!state.items.length) return;
+    if (!window.confirm('추가한 사진 ' + state.items.length + '장을 모두 지울까요?')) return;
+    state.items.forEach(function (it) { URL.revokeObjectURL(it.url); });
+    state.items = [];
+    showMessage('');
+    hideDownloadStatus();
+    renderAll();
+    dropzone.focus();
+  });
+
+  /* ---------- adding files ---------- */
+
+  function showMessage(text, isError) {
+    fileMessage.hidden = !text;
+    fileMessage.textContent = text || '';
+    fileMessage.classList.toggle('is-error', !!isError);
+  }
+
+  function hideDownloadStatus() {
+    downloadStatus.hidden = true;
+    downloadStatus.textContent = '';
+    downloadStatus.classList.remove('is-error', 'is-ok');
+  }
+
+  function loadImage(url) {
+    return new Promise(function (resolve, reject) {
+      var img = new Image();
+      img.onload = function () { resolve(img); };
+      img.onerror = function () { reject(new Error('image load failed')); };
+      img.src = url;
+    });
+  }
+
+  function addFiles(fileList) {
+    var files = Array.prototype.slice.call(fileList || []);
+    if (!files.length) return Promise.resolve();
+    var skipped = 0;
+    var failed = 0;
+    var added = 0;
+    var chain = Promise.resolve();
+    files.forEach(function (file) {
+      chain = chain.then(function () {
+        var extOk = /\.(jpe?g|png|webp)$/i.test(file.name || '');
+        var typeOk = file.type ? ALLOWED.indexOf(file.type) !== -1 : extOk;
+        if (!typeOk) { skipped++; return; }
+        var url = URL.createObjectURL(file);
+        return loadImage(url).then(function (img) {
+          state.items.push({
+            id: nextId++,
+            file: file,
+            name: file.name || 'image',
+            size: file.size,
+            url: url,
+            img: img,
+            width: img.naturalWidth,
+            height: img.naturalHeight,
+            rot: 0
+          });
+          added++;
+        }, function () {
+          URL.revokeObjectURL(url);
+          failed++;
+        });
+      });
+    });
+    return chain.then(function () {
+      var parts = [];
+      if (added) parts.push(added + '장을 추가했습니다.');
+      if (skipped) parts.push('JPG·PNG·WebP가 아닌 파일 ' + skipped + '개는 제외했습니다.');
+      if (failed) parts.push('읽지 못한 파일 ' + failed + '개가 있습니다 (HEIC 등은 JPG로 변환해 주세요).');
+      showMessage(parts.join(' '), skipped > 0 || failed > 0);
+      fileInput.value = '';
+      if (added) {
+        hideDownloadStatus();
+        renderAll();
+      }
+    });
+  }
+
+  dropzone.addEventListener('click', function (e) {
+    if (e.target === fileInput) return;
+    fileInput.click();
+  });
+  fileInput.addEventListener('click', function (e) { e.stopPropagation(); });
+  dropzone.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      fileInput.click();
+    }
+  });
+  fileInput.addEventListener('change', function () { addFiles(fileInput.files); });
+
+  ['dragenter', 'dragover'].forEach(function (ev) {
+    dropzone.addEventListener(ev, function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      dropzone.classList.add('is-dragover');
+    });
+  });
+  ['dragleave', 'drop'].forEach(function (ev) {
+    dropzone.addEventListener(ev, function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      dropzone.classList.remove('is-dragover');
+    });
+  });
+  dropzone.addEventListener('drop', function (e) {
+    var dt = e.dataTransfer;
+    if (dt && dt.files && dt.files.length) addFiles(dt.files);
+  });
+  window.addEventListener('dragover', function (e) { e.preventDefault(); });
+  window.addEventListener('drop', function (e) { e.preventDefault(); });
+
+  /* ---------- settings ---------- */
+
+  segBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      state.perPage = Number(btn.dataset.per) || 1;
+      segBtns.forEach(function (b) {
+        var on = b === btn;
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-checked', on ? 'true' : 'false');
+      });
+      hideDownloadStatus();
+      renderPreview();
+    });
+  });
+
+  marginSelect.addEventListener('change', function () {
+    state.margin = Number(marginSelect.value) || 0;
+    hideDownloadStatus();
+    renderPreview();
+  });
+
+  gapSelect.addEventListener('change', function () {
+    state.gap = Number(gapSelect.value) || 0;
+    hideDownloadStatus();
+    renderPreview();
+  });
+
+  /* ---------- PDF builder (pure JS, no external library) ---------- */
+
+  function buildPdfBytes(images) {
+    var PAGE_W = 595.28;
+    var PAGE_H = 841.89;
+    var enc = new TextEncoder();
+    var chunks = [];
+    var total = 0;
+
+    function push(data) {
+      var bytes = typeof data === 'string' ? enc.encode(data) : data;
+      chunks.push(bytes);
+      total += bytes.length;
+    }
+
+    var offsets = [0];
+    push(new Uint8Array([0x25, 0x50, 0x44, 0x46, 0x2D, 0x31, 0x2E, 0x34, 0x0A, 0x25, 0xE2, 0xE3, 0xCF, 0xD3, 0x0A]));
+
+    function beginObj(n) {
+      offsets[n] = total;
+      push(n + ' 0 obj\n');
+    }
+
+    var count = images.length;
+    beginObj(1);
+    push('<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
+
+    beginObj(2);
+    var kids = [];
+    for (var k = 0; k < count; k++) kids.push((3 + k * 3) + ' 0 R');
+    push('<< /Type /Pages /Kids [ ' + kids.join(' ') + ' ] /Count ' + count + ' >>\nendobj\n');
+
+    for (var i = 0; i < count; i++) {
+      var pageObj = 3 + i * 3;
+      var contentObj = pageObj + 1;
+      var imgObj = pageObj + 2;
+      var im = images[i];
+
+      beginObj(pageObj);
+      push('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + PAGE_W + ' ' + PAGE_H + '] /Resources << /ProcSet [/PDF /ImageC] /XObject << /Im0 ' + imgObj + ' 0 R >> >> /Contents ' + contentObj + ' 0 R >>\nendobj\n');
+
+      var content = 'q ' + PAGE_W + ' 0 0 ' + PAGE_H + ' 0 0 cm /Im0 Do Q\n';
+      beginObj(contentObj);
+      push('<< /Length ' + content.length + ' >>\nstream\n' + content + 'endstream\nendobj\n');
+
+      beginObj(imgObj);
+      push('<< /Type /XObject /Subtype /Image /Width ' + im.width + ' /Height ' + im.height + ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + im.bytes.length + ' >>\nstream\n');
+      push(im.bytes);
+      push('\nendstream\nendobj\n');
+    }
+
+    var maxObj = 2 + count * 3;
+    var xrefOffset = total;
+    var xref = 'xref\n0 ' + (maxObj + 1) + '\n0000000000 65535 f \n';
+    for (var j = 1; j <= maxObj; j++) {
+      xref += String(offsets[j]).padStart(10, '0') + ' 00000 n \n';
+    }
+    push(xref);
+    push('trailer\n<< /Size ' + (maxObj + 1) + ' /Root 1 0 R >>\nstartxref\n' + xrefOffset + '\n%%EOF\n');
+
+    var out = new Uint8Array(total);
+    var pos = 0;
+    for (var c = 0; c < chunks.length; c++) {
+      out.set(chunks[c], pos);
+      pos += chunks[c].length;
+    }
+    return out;
+  }
+
+  function generatePdfBlob() {
+    var pages = paginate();
+    if (!pages.length) return Promise.reject(new Error('추가된 사진이 없습니다.'));
+    var pxPerMm = EXPORT_DPI / 25.4;
+    var images = [];
+    var chain = Promise.resolve();
+    pages.forEach(function (items) {
+      chain = chain.then(function () {
+        var canvas = document.createElement('canvas');
+        drawPage(canvas, items, pxPerMm, false);
+        return new Promise(function (resolve, reject) {
+          canvas.toBlob(function (blob) {
+            if (!blob) { reject(new Error('PDF용 이미지를 만들지 못했습니다.')); return; }
+            blob.arrayBuffer().then(function (buf) {
+              images.push({ bytes: new Uint8Array(buf), width: canvas.width, height: canvas.height });
+              resolve();
+            }, reject);
+          }, 'image/jpeg', 0.9);
+        });
+      });
+    });
+    return chain.then(function () {
+      var pdfBytes = buildPdfBytes(images);
+      return new Blob([pdfBytes], { type: 'application/pdf' });
+    });
+  }
+
+  function fileDateStamp() {
+    var d = new Date();
+    function p(n) { return (n < 10 ? '0' : '') + n; }
+    return d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate());
+  }
+
+  downloadBtn.addEventListener('click', function () {
+    if (busy || !state.items.length) return;
+    busy = true;
+    downloadBtn.disabled = true;
+    downloadBtn.classList.add('is-busy');
+    downloadLabel.textContent = 'PDF 만드는 중…';
+    hideDownloadStatus();
+
+    generatePdfBlob().then(function (blob) {
+      var filename = '영수증_A4_' + fileDateStamp() + '.pdf';
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      a.rel = 'noopener';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 60000);
+      downloadStatus.textContent = filename + ' 저장을 시작했습니다 · ' + paginate().length + '페이지 · ' + formatBytes(blob.size);
+      downloadStatus.classList.add('is-ok');
+      downloadStatus.hidden = false;
+    }).catch(function (err) {
+      downloadStatus.textContent = 'PDF를 만들지 못했습니다. ' + (err && err.message ? err.message : '');
+      downloadStatus.classList.add('is-error');
+      downloadStatus.hidden = false;
+    }).then(function () {
+      busy = false;
+      downloadBtn.classList.remove('is-busy');
+      downloadLabel.textContent = 'PDF 다운로드';
+      downloadBtn.disabled = state.items.length === 0;
+    });
+  });
+
+  /* small hook: lets an automated check (or the browser console) inspect the generated PDF */
+  window.Menbo91ReceiptTool = {
+    generatePdfBlob: generatePdfBlob,
+    getState: function () {
+      return {
+        items: state.items.map(function (it) { return { name: it.name, rot: it.rot, width: it.width, height: it.height }; }),
+        perPage: state.perPage,
+        margin: state.margin,
+        gap: state.gap
+      };
+    }
+  };
+
+  renderPreview();
+})();
+</script>

@@ -7,6 +7,7 @@
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+  {% if page.extra_css %}<link rel="stylesheet" href="{{ page.extra_css | relative_url }}">{% endif %}
   <link rel="alternate" type="application/atom+xml" title="{{ site.title }}" href="{{ '/feed.xml' | relative_url }}">
   <meta name="theme-color" content="#ffffff">
 </head>
@@ -27,6 +28,7 @@
         {% for cat in site.data.categories %}
         <a class="nav-link{% if page.category_slug == cat.slug %} is-active{% endif %}" href="{{ cat.url | relative_url }}">{{ cat.name }}</a>
         {% endfor %}
+        <a class="nav-link{% if page.nav_section == 'tools' %} is-active{% endif %}" href="{{ '/tools/' | relative_url }}">무료 웹툴</a>
       </nav>
     </div>
   </header>
@@ -40,6 +42,7 @@
         <p class="footer-sub">MENBO91 · 담담한 기록의 아카이브</p>
       </div>
       <div class="footer-links">
+        <a href="{{ '/tools/' | relative_url }}">무료 웹툴</a>
         <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
         <a href="{{ '/sitemap.xml' | relative_url }}">Sitemap</a>
         <a href="https://github.com/anstjf91-commits" rel="noopener" target="_blank">GitHub</a>

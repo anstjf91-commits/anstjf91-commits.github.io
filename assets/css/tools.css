@@ -573,6 +573,11 @@ a.tool-card:hover {
   background: var(--paper);
 }
 
+.preview-pages.is-single {
+  max-height: none;
+  overflow-y: visible;
+}
+
 .preview-pages:has(.preview-empty) {
   background: transparent;
 }
@@ -595,8 +600,11 @@ a.tool-card:hover {
 
 .preview-page canvas {
   display: block;
-  width: 100%;
+  width: auto;
   height: auto;
+  max-width: 100%;
+  max-height: 58vh;
+  margin: 0 auto;
   background: #fff;
   border: 1px solid var(--line);
   box-shadow: var(--shadow-sm);
@@ -607,7 +615,7 @@ a.tool-card:hover {
   font-weight: 700;
   letter-spacing: 0.05em;
   color: var(--muted);
-  text-align: right;
+  text-align: center;
   font-variant-numeric: tabular-nums;
 }
 
@@ -794,6 +802,10 @@ a.tool-card:hover {
 
   .preview-pages {
     max-height: none;
+  }
+
+  .preview-page canvas {
+    max-height: 72vh;
   }
 
   .related-grid {

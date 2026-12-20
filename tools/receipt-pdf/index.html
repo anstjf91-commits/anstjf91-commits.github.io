@@ -304,6 +304,7 @@ extra_css: /assets/css/tools.css
   function renderPreview() {
     var pages = paginate();
     previewPages.innerHTML = '';
+    previewPages.classList.toggle('is-single', pages.length === 1);
     if (!pages.length) {
       var empty = document.createElement('p');
       empty.className = 'preview-empty';

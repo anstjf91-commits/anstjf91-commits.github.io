@@ -78,4 +78,10 @@ description: "겨울 전기요금과 난방비를 아끼는 1~2만 원대 절약
 
 겨울 절약은 비싼 제품보다 **순서**가 중요합니다. 스마트 플러그로 어디서 새는지 확인하고, 개별 멀티탭으로 끊고, 문풍지로 틈을 막은 뒤, 외출 소비는 텀블러로 줄이는 흐름입니다. 5종 모두 1~2만 원대이니 부담 없이 하나부터 시작해 보세요.
 
+## 함께 참고한 아이템
+
+- <a href="https://link.coupang.com/a/jEmWZfsrU4" target="_blank" rel="sponsored nofollow noopener">티피링크 16A 스마트 플러그</a> — **19,700원**. 기기별 소비·대기전력을 앱으로 확인하고 예약 차단할 수 있는 플러그
+- <a href="https://link.coupang.com/a/jEnclTxLtA" target="_blank" rel="sponsored nofollow noopener">써지오 개별 멀티탭 4구</a> — **10,350원**. 안 쓰는 기기만 개별 스위치로 꺼 대기전력을 줄이는 멀티탭
+- <a href="https://link.coupang.com/a/jEnhhWfzsi" target="_blank" rel="sponsored nofollow noopener">코멧 우레탄 문풍지 3M 5개입</a> — **5,890원**. 창문·문틈 외풍을 막아 난방 효율을 높이는 문풍지
+
 <p style="font-size:0.8em;color:#777;margin-top:2em;">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>

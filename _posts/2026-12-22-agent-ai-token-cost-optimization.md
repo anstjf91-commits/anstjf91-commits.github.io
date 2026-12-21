@@ -131,4 +131,8 @@ description: "2026년 12월 셋째 주에 나온 구글 제미나이 헬륨(출�
 
 참고: [구글 '제미나이 헬륨' 공식 소개](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/), [앤스로픽 'Claude Opus 5.6 and Sonnet 5.6'](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6), [오픈AI 'GPT-6.2 Cyber'](https://openai.com/index/introducing-gpt-6-2-cyber), [연합뉴스 보도](https://www.yna.co.kr/view/AKR20261219003500091)
 
+## 함께 참고한 아이템
+
+- <a href="https://link.coupang.com/a/jEmJepVKc8" target="_blank" rel="sponsored nofollow noopener">로지텍 리프트 버티컬 마우스</a> — 긴 로그·코드를 오래 볼 때 손목 부담을 덜어 주는 인체공학 마우스
+
 <p style="font-size:0.8em;color:#777;margin-top:2em;">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>

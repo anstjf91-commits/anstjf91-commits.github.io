@@ -655,14 +655,19 @@ button {
 }
 
 .post-content a {
-  color: var(--accent-dark);
+  color: var(--accent);
+  font-weight: 600;
   text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 3px;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+  transition: color 0.15s ease, text-decoration-color 0.15s ease;
 }
 
-.post-content a:hover {
-  color: var(--accent);
+.post-content a:hover,
+.post-content a:focus-visible {
+  color: var(--accent-dark);
+  text-decoration-color: var(--accent-dark);
 }
 
 .post-content ul {

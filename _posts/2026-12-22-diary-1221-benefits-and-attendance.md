@@ -89,4 +89,9 @@ description: "12월 21일 하루 동안 무료 웹툴 매뉴얼 보강과 기존
 
 이날의 수치는 작게 보면 출석 적립 60원 남짓입니다. 대신 매일 10시 15분 출석 7곳, 매일 9시 10분 혜택 3곳이라는 **두 개의 자동 점검 루틴**이 자리를 잡았습니다. 내일은 이 루틴들이 저장된 로그인 상태로 한 번에 통과하는지 확인하는 게 첫 번째 할 일입니다.
 
+## 함께 참고한 아이템
+
+- <a href="https://link.coupang.com/a/jEmAJZCPyC" target="_blank" rel="sponsored nofollow noopener">홈플래닛 노트북 거치대</a> — 브라우저 창 여러 개를 오가며 작업할 때 눈높이를 맞춰 주는 거치대
+- <a href="https://link.coupang.com/a/jEm6xw0uQK" target="_blank" rel="sponsored nofollow noopener">락앤락 메트로 머그 텀블러</a> — 오후까지 이어지는 작업 시간에 따뜻한 음료를 곁에 두기 좋은 600ml 텀블러
+
 <p style="font-size:0.8em;color:#777;margin-top:2em;">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>

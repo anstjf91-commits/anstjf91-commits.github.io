@@ -78,3 +78,12 @@ description: "2026년 귀속 연말정산을 앞두고 홈택스 연말정산 �
 세부 기준은 국세청 홈택스·국세청 안내를 확인하시기 바랍니다.
 
 참고: [대한민국 정책브리핑 — 연말정산 미리보기 안내](https://www.korea.kr/multi/visualNewsView.do?newsId=148974171), [국세청 — 2026년 귀속 연말정산 달라지는 세금혜택](https://www.nts.go.kr/nts/na/ntt/selectNttInfo.do?nttSn=1356780), [대한민국 정책브리핑 — 올해 달라진 연말정산 혜택](https://www.korea.kr/news/policyNewsView.do?newsId=148978036)
+
+## 관련 실전 아이템
+
+연말정산 서류와 영수증을 한곳에 모아 둘 때 쓰기 좋은 아이템입니다. 가격은 2026년 12월 21일 조회 기준이며 바뀔 수 있습니다.
+
+- <a href="https://link.coupang.com/a/jEnoZ9wyXc" target="_blank" rel="sponsored nofollow noopener">시스맥스 파일케이스, 스모그, 2개</a> — **8,480원**. 간소화 자료와 공제 증명서류를 A4 그대로 꽂아 보관하는 파일케이스입니다.
+- <a href="https://link.coupang.com/a/jEntOyy0vA" target="_blank" rel="sponsored nofollow noopener">CareFree 사무실 영수증 정리함 RA-10, 블랙</a> — **6,570원**. 의료비·카드 사용 영수증을 칸별로 정리해 회사 제출 전 한눈에 확인하는 정리함입니다.
+
+> **안내:** 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.

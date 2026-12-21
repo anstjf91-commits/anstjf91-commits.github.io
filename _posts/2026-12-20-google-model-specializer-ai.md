@@ -69,3 +69,12 @@ description: "구글 리서치가 12월 18일 공개한 연구 시스템 '모델
 모델 스페셜라이저는 "AI를 만드는 일"의 문턱을 데이터 나누기·지표 고르기·학습 여부 판단 같은 눈에 잘 안 보이던 설계 단계에서 낮추려는 시도입니다. 아직 시제품이지만, 분야 전문가가 자기 데이터로 직접 맞춤 모델을 시험하는 흐름이 조금 더 가까워졌습니다.
 
 참고: [Google Research — Beyond the bottleneck: Rapid AI prototyping with Model Specializer](https://research.google/blog/beyond-the-bottleneck-rapid-ai-prototyping-with-model-specializer/), [논문 arXiv:2612.25603](https://arxiv.org/abs/2612.25603), [한국R&D신문 보도](https://www.k-rnd.net/news/3045/)
+
+## 함께 참고할 만한 아이템
+
+AI를 업무에 더 깊이 활용하고 싶을 때 곁에 두면 좋은 아이템입니다. 가격은 2026년 12월 21일 조회 기준이며 바뀔 수 있습니다.
+
+- <a href="https://link.coupang.com/a/jEmR6fp29k" target="_blank" rel="sponsored nofollow noopener">업무속도를 2배로 높이는 AI 업무 활용법</a> — **16,200원**. 맞춤 모델이나 에이전트를 업무에 붙이기 전에 기본기를 다지는 실무 도서입니다.
+- <a href="https://link.coupang.com/a/jEmAJZCPyC" target="_blank" rel="sponsored nofollow noopener">홈플래닛 메탈 쿨링홀 노트북 거치대, 블랙</a> — **16,490원**. 모델이 도는 동안 로그와 결과를 오래 지켜봐야 할 때 노트북을 눈높이로 올려 두는 거치대입니다.
+
+> **안내:** 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.

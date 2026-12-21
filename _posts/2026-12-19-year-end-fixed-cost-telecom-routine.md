@@ -58,3 +58,12 @@ description: "연말 고정비를 줄이는 4단계 점검 루틴. 인터넷·TV
 이 4단계를 12월 안에 한 번만 돌려 두면 새해 고정비가 조용히 내려가 있습니다.
 
 참고: [K-가스캐시백 동절기 사업 공지](https://k-gascashback.or.kr/ko/)
+
+## 관련 실전 아이템
+
+겨울 고정비를 줄이는 루틴에서 바로 써먹을 수 있는 대기전력·단열 아이템입니다. 가격은 2026년 12월 21일 조회 기준이며 바뀔 수 있습니다.
+
+- <a href="https://link.coupang.com/a/jEnclTxLtA" target="_blank" rel="sponsored nofollow noopener">써지오 개별 멀티탭 4구 DH-1648-MT + 안전커버 2p</a> — **10,350원**. 안 쓰는 기기의 플러그를 개별 스위치로 꺼 두어 대기전력을 줄이는 멀티탭입니다.
+- <a href="https://link.coupang.com/a/jEnhhWfzsi" target="_blank" rel="sponsored nofollow noopener">코멧 국내생산 사계절 우레탄 문풍지 3M, 5개</a> — **5,890원**. 창문과 문틈으로 들어오는 찬 공기를 막아 난방 부담을 줄여 주는 문풍지입니다.
+
+> **안내:** 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.

@@ -64,3 +64,12 @@ description: "홍대입구 골목 지하, 수타식 면발이 살아 있는 고�
 <p class="signature">잘 먹었다!</p>
 
 <p class="hashtags">#고토히라우동 #홍대맛집 #홍대우동 #자루우동 #내인생음식</p>
+
+## 함께 참고할 만한 아이템
+
+가게에서 먹은 자루우동과 수제돈까스를 집에서 다시 차려 볼 때 쓰기 좋은 아이템이다. 가격은 2026년 12월 21일 조회 기준이며 바뀔 수 있다.
+
+- <a href="https://link.coupang.com/a/jEnJiClxC0" target="_blank" rel="sponsored nofollow noopener">풀무원 본격 사누끼 생우동 2인분, 451.6g</a> — **5,980원**. 쫄깃한 생면과 쯔유가 들어 있어 자루우동이나 따뜻한 우동으로 간단하게 끓여 먹기 좋다.
+- <a href="https://link.coupang.com/a/jEnMZ909fg" target="_blank" rel="sponsored nofollow noopener">곰곰 수제통등심돈까스 (냉동), 800g</a> — **12,680원**. 겉은 바삭하고 속은 두툼한 등심 돈까스로, 우동과 함께 한 상 차리기 좋다.
+
+> **안내:** 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.

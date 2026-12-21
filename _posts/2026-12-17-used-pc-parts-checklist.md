@@ -62,3 +62,13 @@ CPU+보드 세트 15만 원: 예산 초과
 ## 정리
 
 조건을 잘 쓰는 것이 반값이다. 같은 예산으로 더 좋은 물건을 사는 가장 싼 방법은, 살 수 없는 매물을 처음부터 목록에서 빼 달라고 정확히 말하는 것이다. 다음에는 이 기준으로 실제로 산 부품의 후기를 남겨 볼 예정이다.
+
+## 함께 참고할 만한 아이템
+
+조건에 맞는 매물을 찾았거나, 아예 신품과 총액을 비교할 때 쿠팡에서 바로 볼 수 있는 11세대 호환 부품이다. 가격은 2026년 12월 21일 조회 기준이며 바뀔 수 있다.
+
+- <a href="https://link.coupang.com/a/jEhow9fGo0" target="_blank" rel="sponsored nofollow noopener">에즈락 인텔 CPU용 메인보드 에즈윈, H510M-HVS</a> — **47,000원**. i5 이하 CPU로 가성비 조립할 때 기준이 되는 LGA1200 신품 보드다.
+- <a href="https://link.coupang.com/a/jEhkqwOscC" target="_blank" rel="sponsored nofollow noopener">아수스 프라임 B560M-K B560 DDR4 마더보드 1200</a> — **90,100원(정가 128,700원, 29% 할인)**. PCIe 4.0과 DDR4 XMP까지 챙기고 싶을 때 고르는 B560M 보드다.
+- <a href="https://link.coupang.com/a/jEhvaTrEku" target="_blank" rel="sponsored nofollow noopener">ARCTIC MX-4 (4g) 써멀구리스</a> — **5,000원**. 메인보드를 교체하며 CPU 쿨러를 다시 붙일 때 쓰는 써멀구리스다.
+
+> **안내:** 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.

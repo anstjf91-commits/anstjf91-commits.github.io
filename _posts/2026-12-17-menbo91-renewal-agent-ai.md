@@ -61,3 +61,12 @@ Personal AI Archive & Automation
 
 > 오늘 나의 하루는 · menbo91
 > Record Today, Reflect Tomorrow.
+
+## 함께 참고할 만한 아이템
+
+블로그를 직접 운영하고 AI와 함께 글을 쓰는 시간이 길어지면 책상 환경이 결과물의 컨디션을 가른다. 가격은 2026년 12월 21일 조회 기준이며 바뀔 수 있다.
+
+- <a href="https://link.coupang.com/a/jEmR6fp29k" target="_blank" rel="sponsored nofollow noopener">업무속도를 2배로 높이는 AI 업무 활용법</a> — **16,200원**. AI에게 기록과 정리를 맡기는 흐름을 업무에 붙이는 데 참고할 실무 도서다.
+- <a href="https://link.coupang.com/a/jEmAJZCPyC" target="_blank" rel="sponsored nofollow noopener">홈플래닛 메탈 쿨링홀 노트북 거치대, 블랙</a> — **16,490원**. 노트북을 높여 두고 인포그래픽과 원고를 나란히 놓고 보기 편한 거치대다.
+
+> **안내:** 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.

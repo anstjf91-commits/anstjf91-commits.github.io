@@ -69,3 +69,12 @@ description: "12월 14일부터 18일 사이 오픈AI 스카이다이브·닷츠
 키보드와 마우스 중심이던 컴퓨터 사용 방식이, 말로 지시하고 중간에 방향을 바꾸는 실시간 협업 쪽으로 한 걸음씩 이동하고 있습니다.
 
 참고: [OpenAI Skydive 공지](https://openai.com/index/meet-skydive/), [Google Gemini Live 1·Duplex 1 공지](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/), [Meta Muse Realtime Voice](https://dev.meta.ai/resources/blog/introducing-muse-realtime-voice), [Anthropic 음성 기능 확장](https://claude.com/resources/articles/talk-instead-of-type)
+
+## 함께 참고할 만한 아이템
+
+말로 지시하는 음성 AI를 쓰려면 책상 위 장비도 조금 달라집니다. 가격은 2026년 12월 21일 조회 기준이며 바뀔 수 있습니다.
+
+- <a href="https://link.coupang.com/a/jEmR6fp29k" target="_blank" rel="sponsored nofollow noopener">업무속도를 2배로 높이는 AI 업무 활용법</a> — **16,200원**. 음성·에이전트 AI를 업무에 붙일 때 무엇부터 맡길지 정리해 볼 수 있는 실무 도서입니다.
+- <a href="https://link.coupang.com/a/jEmAJZCPyC" target="_blank" rel="sponsored nofollow noopener">홈플래닛 메탈 쿨링홀 노트북 거치대, 블랙</a> — **16,490원**. 화면을 보며 말로 지시하는 작업에 맞춰 노트북을 눈높이로 올려 두는 거치대입니다.
+
+> **안내:** 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.

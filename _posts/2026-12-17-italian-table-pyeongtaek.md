@@ -51,3 +51,12 @@ description: "평택 고덕에서 점심으로 들른 화덕피자 전문점 이
 <p class="signature">잘 먹었다!</p>
 
 <p class="hashtags">#이탈리안테이블 #평택맛집 #고덕맛집 #화덕피자 #나폴리피자</p>
+
+## 함께 참고할 만한 아이템
+
+화덕 마르게리타 피자와 해물 오일 파스타를 집에서 다시 만들어 볼 때 참고할 만한 재료다. 가격은 2026년 12월 21일 조회 기준이며 바뀔 수 있다.
+
+- <a href="https://link.coupang.com/a/jEnQO9WmA0" target="_blank" rel="sponsored nofollow noopener">애슐리 마르게리따 화덕 피자, 208g, 2개</a> — **21,200원**. 토마토소스·모차렐라·바질 구성의 마르게리타 피자로, 오븐이나 에어프라이어로 간편하게 데워 먹는다.
+- <a href="https://link.coupang.com/a/jEnVlRnss0" target="_blank" rel="sponsored nofollow noopener">해표 압착 올리브유, 900ml</a> — **10,720원**. 오일 파스타의 마무리와 피자 도우에 바르는 용도로 두루 쓰는 올리브유다.
+
+> **안내:** 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.

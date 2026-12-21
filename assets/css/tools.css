@@ -787,6 +787,220 @@ a.tool-card:hover {
 }
 
 /* --------------------------------------------------------------------------
+   Manual & FAQ
+   -------------------------------------------------------------------------- */
+
+.tool-hero-links {
+  margin-top: 20px;
+}
+
+.manual-jump {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding-bottom: 2px;
+  border-bottom: 1.5px solid var(--fg);
+  font-size: 0.84rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--fg);
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.manual-jump:hover,
+.manual-jump:focus-visible {
+  color: var(--accent);
+  border-color: var(--accent);
+  outline: none;
+}
+
+.manual-jump span {
+  font-size: 0.95em;
+  line-height: 1;
+}
+
+.manual-section {
+  scroll-margin-top: 84px;
+}
+
+.section-count {
+  margin-left: auto;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.manual-intro {
+  max-width: 680px;
+  margin-bottom: 26px;
+  font-size: 0.92rem;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.manual-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.manual-step {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding-top: 16px;
+  border-top: 2px solid var(--fg);
+}
+
+.manual-step-head {
+  margin-bottom: 10px;
+}
+
+.manual-step-head .info-num {
+  margin-bottom: 6px;
+}
+
+.manual-step-head h3 {
+  font-size: 1.08rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.35;
+}
+
+.manual-lead {
+  margin-bottom: 14px;
+  font-size: 0.88rem;
+  line-height: 1.65;
+  color: var(--fg-soft);
+}
+
+.manual-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.manual-list li {
+  position: relative;
+  padding-left: 12px;
+  font-size: 0.82rem;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+.manual-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.66em;
+  width: 4px;
+  height: 4px;
+  background: var(--accent);
+}
+
+.manual-list strong {
+  font-weight: 700;
+  color: var(--fg-soft);
+}
+
+.manual-tip {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-left: 3px solid var(--accent);
+  background: var(--paper);
+}
+
+.manual-tip-label {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+}
+
+.manual-tip p {
+  font-size: 0.8rem;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+.manual-tip strong {
+  font-weight: 700;
+  color: var(--fg-soft);
+}
+
+.faq-list {
+  border-top: 1px solid var(--line-strong);
+}
+
+.faq-item {
+  border-bottom: 1px solid var(--line);
+}
+
+.faq-item summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 2px;
+  font-size: 0.94rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--fg);
+  list-style: none;
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item summary::after {
+  content: '+';
+  flex: none;
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--accent);
+}
+
+.faq-item[open] summary::after {
+  content: '\2212';
+}
+
+.faq-item summary:hover,
+.faq-item summary:focus-visible {
+  color: var(--accent);
+  outline: none;
+}
+
+.faq-item summary:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.faq-answer {
+  padding: 0 2px 18px;
+}
+
+.faq-answer p {
+  max-width: 760px;
+  font-size: 0.86rem;
+  line-height: 1.75;
+  color: var(--muted);
+}
+
+/* --------------------------------------------------------------------------
    Responsive
    -------------------------------------------------------------------------- */
 
@@ -794,6 +1008,11 @@ a.tool-card:hover {
   .tool-layout {
     grid-template-columns: 1fr;
     gap: 36px;
+  }
+
+  .manual-steps {
+    grid-template-columns: 1fr;
+    gap: 28px;
   }
 
   .tool-preview {
@@ -865,6 +1084,10 @@ a.tool-card:hover {
 
   .related-grid {
     grid-template-columns: 1fr;
+  }
+
+  .section-count {
+    display: none;
   }
 
   .related-section {

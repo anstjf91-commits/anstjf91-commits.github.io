@@ -17,6 +17,9 @@ extra_css: /assets/css/tools.css
       <li><strong>A4 자동 분할</strong><span>1 · 2 · 4분할</span></li>
       <li><strong>무료</strong><span>회원가입 · 워터마크 없음</span></li>
     </ul>
+    <p class="tool-hero-links">
+      <a class="manual-jump" href="#manual">사용 매뉴얼 보기 <span aria-hidden="true">↓</span></a>
+    </p>
   </div>
 </header>
 
@@ -113,27 +116,88 @@ extra_css: /assets/css/tools.css
   </div>
 </section>
 
-<section class="tool-section" aria-labelledby="how-to-use">
+<section class="tool-section manual-section" id="manual" aria-labelledby="how-to-use">
   <div class="wrap">
     <div class="tool-section-head">
-      <h2 class="tool-section-title" id="how-to-use">사용 방법</h2>
+      <span class="eyebrow">USER MANUAL</span>
+      <h2 class="tool-section-title" id="how-to-use">사용 매뉴얼</h2>
+      <span class="section-count">3 STEPS</span>
     </div>
-    <div class="info-grid">
-      <div class="info-item">
-        <span class="info-num">STEP 01</span>
-        <h3>사진 추가</h3>
-        <p>영수증·진료비 계산서 사진을 끌어다 놓거나 눌러서 고릅니다. 여러 장을 한 번에 올려도 순서대로 목록에 쌓입니다.</p>
-      </div>
-      <div class="info-item">
-        <span class="info-num">STEP 02</span>
-        <h3>분할·여백·순서 정하기</h3>
-        <p>1·2·4분할과 여백, 이미지 간격을 고르고 목록에서 화살표로 순서를, 회전 버튼으로 90도 단위 방향을 맞춥니다. 오른쪽 미리보기가 바로 바뀝니다.</p>
-      </div>
-      <div class="info-item">
-        <span class="info-num">STEP 03</span>
-        <h3>PDF 저장</h3>
-        <p>미리보기로 A4 배치를 확인한 뒤 <strong>PDF 다운로드</strong>를 누르면 됩니다. 사진이 4장을 넘으면 A4 페이지가 자동으로 추가됩니다.</p>
-      </div>
+    <p class="manual-intro">처음 써도 3단계면 끝납니다. 위에서 영수증 사진을 올리고, 분할을 고른 뒤, 미리보기를 확인하고 PDF로 저장하세요.</p>
+
+    <ol class="manual-steps">
+      <li class="manual-step">
+        <div class="manual-step-head">
+          <span class="info-num">STEP 01</span>
+          <h3>사진 준비 &amp; 올리기</h3>
+        </div>
+        <p class="manual-lead">영수증·진료비 계산서·카드 전표를 휴대폰으로 찍거나 스캔해 준비합니다.</p>
+        <ul class="manual-list">
+          <li><strong>올리는 법</strong> — 위 <strong>영수증 사진 추가</strong>의 점선 상자를 누르고 파일을 고르거나, 사진을 상자 위로 끌어다 놓습니다(드래그&amp;드롭). 여러 장을 한 번에 골라도 고른 순서대로 목록에 쌓입니다.</li>
+          <li><strong>지원 형식</strong> — JPG · PNG · WebP. 그 밖의 형식(HEIC, PDF 등)은 목록에서 제외되고 안내 문구가 뜹니다.</li>
+          <li><strong>잘 찍는 팁</strong> — 영수증 네 모서리가 모두 들어오게, 글자가 선명하게, 그림자·빛 반사 없이 찍습니다. 구겨진 영수증은 편 뒤에 찍으면 금액이 더 잘 보입니다.</li>
+        </ul>
+        <div class="manual-tip">
+          <span class="manual-tip-label">아이폰 HEIC 팁</span>
+          <p>아이폰 기본 카메라 사진이 HEIC로 저장돼 추가되지 않으면 <strong>설정 &gt; 카메라 &gt; 포맷</strong>을 <strong>높은 호환성</strong>으로 바꾸면 새로 찍는 사진부터 JPG로 저장됩니다. 이미 찍은 사진은 사진 앱에서 <strong>공유 &gt; JPEG로 복사</strong>로 변환해 올리면 됩니다.</p>
+        </div>
+      </li>
+
+      <li class="manual-step">
+        <div class="manual-step-head">
+          <span class="info-num">STEP 02</span>
+          <h3>분할·여백·간격 맞추기</h3>
+        </div>
+        <p class="manual-lead">영수증 크기와 제출처에 맞게 A4 한 장에 몇 장을 넣을지 고릅니다.</p>
+        <ul class="manual-list">
+          <li><strong>한 장당 분할</strong> — <strong>1분할</strong>은 A4 한 장에 1장, <strong>2분할</strong>은 위·아래 2장, <strong>4분할</strong>은 2×2로 4장입니다. 실손보험 청구·회사 경비 정리처럼 영수증이 작고 여러 장일 때는 <strong>2분할이나 4분할을 추천</strong>합니다. 글자가 잘 안 보일 만큼 작은 영수증은 2분할·1분할이 안전합니다.</li>
+          <li><strong>페이지 여백·이미지 간격</strong> — 여백은 기본 10mm(없음~15mm), 간격은 기본 4mm(없음~8mm)입니다. 집 프린터는 가장자리를 못 찍는 경우가 있어 <strong>여백 5mm 이상</strong>을 권장합니다. 영수증끼리 경계가 필요하면 간격 4mm 이상을 고릅니다.</li>
+          <li><strong>순서 이동</strong> — <strong>순서 · 회전</strong> 목록에서 위·아래 화살표로 앞뒤 순서를 바꿉니다. 목록이 곧 PDF 페이지 순서이고, 분할 수를 넘으면 A4 페이지가 자동으로 추가됩니다.</li>
+          <li><strong>90° 회전</strong> — 왼쪽·오른쪽 회전 버튼으로 90°씩 돌립니다. 세로로 찍힌 영수증을 바로 세울 때 씁니다. 필요 없는 사진은 휴지통 버튼으로 빼고, <strong>모두 지우기</strong>로 처음부터 다시 할 수 있습니다.</li>
+        </ul>
+      </li>
+
+      <li class="manual-step">
+        <div class="manual-step-head">
+          <span class="info-num">STEP 03</span>
+          <h3>미리보기 확인 후 A4 PDF 저장</h3>
+        </div>
+        <p class="manual-lead">오른쪽(모바일은 아래) 미리보기는 실제 A4 배치와 같습니다.</p>
+        <ul class="manual-list">
+          <li><strong>미리보기 확인</strong> — 영수증 둘레의 점선은 자리 보기용 안내선입니다. 실제 PDF에는 들어가지 않습니다. 잘린 부분이나 비뚤어진 영수증이 없는지 확인합니다.</li>
+          <li><strong>저장 파일</strong> — <strong>PDF 다운로드</strong>를 누르면 <strong>영수증_A4_YYYYMMDD.pdf</strong>(오늘 날짜) 이름으로 저장됩니다. PC는 기본 다운로드 폴더, 휴대폰은 파일 앱의 <strong>다운로드</strong> 폴더에서 찾을 수 있습니다.</li>
+          <li><strong>인쇄·제출 팁</strong> — 인쇄할 때 용지는 A4, 배율은 <strong>실제 크기(100%)</strong>로 맞춥니다. 보험사·회사 제출용은 단면 출력이 안전합니다. 제출 전에 상호·금액·날짜가 선명하게 보이는지 한 번 더 확인하세요.</li>
+        </ul>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="tool-section" aria-labelledby="faq-title">
+  <div class="wrap">
+    <div class="tool-section-head">
+      <span class="eyebrow">FAQ</span>
+      <h2 class="tool-section-title" id="faq-title">자주 묻는 질문</h2>
+    </div>
+    <div class="faq-list">
+      <details class="faq-item">
+        <summary>사진이 서버에 저장되나요?</summary>
+        <div class="faq-answer">
+          <p>아니요. 사진은 어떤 서버로도 전송되지 않고 브라우저 메모리 안에서만 읽혀 A4로 배치됩니다. PDF도 방문자의 기기에서 직접 만들어지며, 페이지를 닫으면 올린 사진은 남지 않습니다. 외부 PDF 라이브러리도 불러오지 않습니다.</p>
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary>파일 개수나 용량 제한이 있나요?</summary>
+        <div class="faq-answer">
+          <p>툴 자체에는 개수·용량 제한이 없고 여러 장을 한 번에 고를 수 있습니다. 다만 사진이 아주 많거나 고해상도이면 미리보기와 PDF 변환이 느려질 수 있습니다. 수십 장 이상이면 20~30장씩 나눠 PDF를 만든 뒤 합치는 편이 안전합니다.</p>
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary>모바일(휴대폰)에서도 쓸 수 있나요?</summary>
+        <div class="faq-answer">
+          <p>네. 안드로이드·아이폰 브라우저 모두에서 동작합니다. 화면이 좁으면 미리보기가 아래로 내려오고, 점선 상자를 누르면 사진 앱에서 영수증을 고를 수 있습니다. 저장한 PDF는 파일 앱의 다운로드 폴더에서 확인하세요.</p>
+        </div>
+      </details>
     </div>
   </div>
 </section>

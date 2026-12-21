@@ -84,7 +84,7 @@ description: "2026년 12월 셋째 주에 나온 구글 제미나이 헬륨(출�
 ### STEP 03. 멀티파일 디버깅·기획은 소넷 5.6
 
 - 저장소 여러 파일을 건드리는 수정, 일정과 예산을 함께 짜는 기획, 결과 검증이 여기입니다.
-- 소넷 5.6은 100만 토큰 컨텍스트에 최대 128K 출력이라 긴 로그를 통째로 넣기 좋습니다.
+- 소넷 5.6은 100만 토큰 컨텍스트에 최대 128K 출력이라 긴 로그를 통째로 넣기 좋습니다. 긴 로그를 오가며 코드를 확인하는 날은 스크롤이 많아 손목이 쉬 지치는데, 손을 세워 자연스럽게 잡는 <a href="https://link.coupang.com/a/jEmJepVKc8" target="_blank" rel="sponsored nofollow noopener">로지텍 리프트 버티컬 마우스</a> 같은 인체공학 마우스가 은근히 도움이 됩니다.
 - 사고가 항상 켜져 있으므로, 비용을 줄이려면 기능을 끄는 대신 `effort`를 `Low`로 낮춥니다.
 - 캐시 읽기 단가가 $0.10이라, 매번 같은 시스템 지시를 앞부분에 고정해 캐시를 맞히면 입력 비용을 20분의 1까지 낮출 수 있습니다.
 
@@ -130,3 +130,5 @@ description: "2026년 12월 셋째 주에 나온 구글 제미나이 헬륨(출�
 이번 주 모델 발표에서 일반 개인이 바로 라우팅에 쓸 수 있는 건 **헬륨·소넷 5.6·오푸스 5.6 세 가지**입니다. GPT-6.2 사이버와 GPT-에이다는 승인 고객 전용이라 당장은 "나중에 쓸 수 있게 될 특화 모델"로 기억해 두면 됩니다.
 
 참고: [구글 '제미나이 헬륨' 공식 소개](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/), [앤스로픽 'Claude Opus 5.6 and Sonnet 5.6'](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6), [오픈AI 'GPT-6.2 Cyber'](https://openai.com/index/introducing-gpt-6-2-cyber), [연합뉴스 보도](https://www.yna.co.kr/view/AKR20261219003500091)
+
+<p style="font-size:0.8em;color:#777;margin-top:2em;">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>

@@ -1,0 +1,10 @@
+# 오늘의 추천 아이템 — 숏폼세상 'Weird AI Tests' 에피소드와 함께 소개하는 쿠팡 파트너스 상품
+# 항목 예시:
+# picks:
+#   - date: "2026-12-23"
+#     episode: 2
+#     name: "상품명"
+#     summary: "한 줄 설명"
+#     url: "https://link.coupang.com/a/XXXX"
+#     short_url: "https://youtube.com/shorts/XXXX"
+picks: []

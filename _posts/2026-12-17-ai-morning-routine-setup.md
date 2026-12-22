@@ -2,8 +2,8 @@
 layout: post
 title: "출근 전 10분 아끼는 AI 모닝 루틴 세팅법 | 모닝콜·뉴스 요약·오늘 할 일 브리핑 자동화"
 date: 2026-12-17 14:17:00 +0900
-category: "루틴 · 업무 자동화"
-category_slug: "routine-automation"
+category: "AI"
+category_slug: "ai"
 topic: "일상·생각"
 tags: [모닝루틴, AI자동화, 아침브리핑, 직장인루틴, AI비서]
 image: "/assets/images/2026-12-17/blog-morning-routine.png"

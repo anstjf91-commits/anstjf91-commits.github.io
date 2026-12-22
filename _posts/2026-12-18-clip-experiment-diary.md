@@ -2,8 +2,8 @@
 layout: post
 title: "맛집 사진·영상만 던져주니 타이포 카드부터 30초 클립·댓글 고정까지 | 12월 AI 블로그 운영 실험기"
 date: 2026-12-18 07:25:00 +0900
-category: "AI 활동 일기"
-category_slug: "ai-diary"
+category: "하루일기"
+category_slug: "diary"
 topic: "일상·생각"
 tags: [AI활동일기, 네이버클립, 숏폼제작, 블로그자동화, AI실험기]
 image: "/assets/images/2026-12-18/02-clip-experiment-diary.png"

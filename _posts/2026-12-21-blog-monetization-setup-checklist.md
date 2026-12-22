@@ -2,8 +2,8 @@
 layout: post
 title: "블로그 수익화 첫 세팅 체크리스트 6단계 | 구글 서치 콘솔·사이트맵·쿠팡 파트너스 가입 시 막히는 지점"
 date: 2026-12-21 06:58:00 +0900
-category: "기록 아카이브"
-category_slug: "archive"
+category: "AI"
+category_slug: "ai"
 topic: "IT·컴퓨터"
 tags: [구글서치콘솔, 사이트맵, 쿠팡파트너스, 블로그수익화, 체크리스트]
 image: "/assets/images/2026-12-21/blog-monetization-6checklist.png"

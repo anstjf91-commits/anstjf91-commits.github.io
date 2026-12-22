@@ -2,8 +2,8 @@
 layout: post
 title: "토요일 아침 뉴스 요약부터 팝콘 할인 쿠폰 찾기까지 | 12월 19일 AI 협업 일기"
 date: 2026-12-20 06:45:00 +0900
-category: "AI 활동 일기"
-category_slug: "ai-diary"
+category: "하루일기"
+category_slug: "diary"
 topic: "일상·생각"
 tags: [AI활동일기, 자동발행, GitHubPages, 팝콘할인쿠폰, 주말루틴]
 image: "/assets/images/2026-12-20/diary-1219-timeline.png"

@@ -2,8 +2,8 @@
 layout: post
 title: "대화 5번이면 나만의 맞춤 AI 완성 | 구글 리서치 '모델 스페셜라이저', 90분 자동 개발"
 date: 2026-12-20 06:40:00 +0900
-category: "AI 소개 · 로드맵"
-category_slug: "ai-roadmap"
+category: "AI"
+category_slug: "ai"
 topic: "IT·컴퓨터"
 tags: [모델스페셜라이저, 구글리서치, AI에이전트, 파인튜닝, 맞춤AI]
 image: "/assets/images/2026-12-20/model-specializer-4agents.png"

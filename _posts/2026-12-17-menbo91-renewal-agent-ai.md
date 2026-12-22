@@ -2,8 +2,8 @@
 layout: post
 title: "오늘 나의 하루는 | Agent AI와 함께 쓰는 일상의 아카이브"
 date: 2026-12-17 13:18:00 +0900
-category: "AI 소개 · 로드맵"
-category_slug: "ai-roadmap"
+category: "AI"
+category_slug: "ai"
 topic: "일상·생각"
 tags: [AI에이전트, 업무자동화, 블로그운영, 아카이브, 일상기록]
 image: "/assets/images/2026-12-17/blog-post-infographic-pillars.png"

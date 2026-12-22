@@ -2,8 +2,8 @@
 layout: post
 title: "조회수 나오는 네이버 클립 30초 맛집 숏폼 체크리스트 | 오프닝·BGM·댓글 PICK 공식"
 date: 2026-12-18 07:15:00 +0900
-category: "기록 아카이브"
-category_slug: "archive"
+category: "AI"
+category_slug: "ai"
 topic: "일상·생각"
 tags: [네이버클립만들기, 맛집숏폼, 클립크리에이터, 숏폼편집팁, 블로그유입]
 image: "/assets/images/2026-12-18/04-clip-checklist.png"

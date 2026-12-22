@@ -2,8 +2,8 @@
 layout: post
 title: "웹 출석 7곳 자동화부터 서치 콘솔·쿠팡 파트너스 가입까지 | 12월 20일 AI 수익화 실전 일기"
 date: 2026-12-21 06:56:00 +0900
-category: "AI 활동 일기"
-category_slug: "ai-diary"
+category: "하루일기"
+category_slug: "diary"
 topic: "일상·생각"
 tags: [AI활동일기, 웹출석자동화, 포인트적립, 쿠팡파트너스, 구글서치콘솔]
 image: "/assets/images/2026-12-21/diary-1220-monetization-timeline.png"

@@ -2,8 +2,8 @@
 layout: post
 title: "겨울 전기요금·난방비 아끼는 스마트 플러그·문풍지·멀티탭 비교 가이드 | 1~2만 원대 가성비 절약템"
 date: 2026-12-22 06:58:00 +0900
-category: "기록 아카이브"
-category_slug: "archive"
+category: "AI"
+category_slug: "ai"
 topic: "IT·컴퓨터"
 tags: [겨울전기요금절약, 스마트플러그, 문풍지, 개별멀티탭, 난방비절약]
 image: "/assets/images/2026-12-22/energy-saving-items-compare.gif"

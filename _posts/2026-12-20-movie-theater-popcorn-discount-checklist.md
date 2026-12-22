@@ -2,8 +2,8 @@
 layout: post
 title: "팝콘 세트 9,000원을 6,000원에 | 극장 매점 할인 쿠폰 찾는 체크리스트"
 date: 2026-12-20 06:30:00 +0900
-category: "기록 아카이브"
-category_slug: "archive"
+category: "AI"
+category_slug: "ai"
 topic: "IT·컴퓨터"
 tags: [CGV팝콘할인, 영화관할인쿠폰, 팝콘세트, 할인체크리스트, 알뜰소비]
 image: "/assets/images/2026-12-20/popcorn-discount-checklist.png"

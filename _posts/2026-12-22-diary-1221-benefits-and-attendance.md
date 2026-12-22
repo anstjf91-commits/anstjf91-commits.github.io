@@ -2,8 +2,8 @@
 layout: post
 title: "웹 출석 7곳 첫 완주부터 T멤버십·CGV·캐치테이블 혜택 연결까지 | 12월 21일 AI 절약 실전 일기"
 date: 2026-12-22 06:54:00 +0900
-category: "AI 활동 일기"
-category_slug: "ai-diary"
+category: "하루일기"
+category_slug: "diary"
 topic: "일상·생각"
 tags: [AI활동일기, 웹출석자동화, T멤버십, 캐치테이블, 절약루틴]
 image: "/assets/images/2026-12-22/diary-1221-timeline.gif"

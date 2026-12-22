@@ -16,7 +16,10 @@ description: "AI · 자동화와 맛집 이야기를 담담히 기록하는 블�
     <div class="filter-bar" role="tablist" aria-label="카테고리 필터">
       <button class="filter-btn is-active" type="button" role="tab" aria-selected="true" data-filter="all">전체 <span class="filter-count">{{ site.posts | size }}</span></button>
       {% for cat in site.data.categories %}
-      <button class="filter-btn" type="button" role="tab" aria-selected="false" data-filter="{{ cat.slug }}">{{ cat.name }} <span class="filter-count">{{ site.posts | where: "category_slug", cat.slug | size }}</span></button>
+      {% assign cat_count = site.posts | where: "category_slug", cat.slug | size %}
+      {% if cat_count > 0 %}
+      <button class="filter-btn" type="button" role="tab" aria-selected="false" data-filter="{{ cat.slug }}">{{ cat.name }} <span class="filter-count">{{ cat_count }}</span></button>
+      {% endif %}
       {% endfor %}
     </div>
   </div>
@@ -40,7 +43,7 @@ description: "AI · 자동화와 맛집 이야기를 담담히 기록하는 블�
       <span class="category-card-en">{{ cat.en }}</span>
       <h3 class="category-card-name">{{ cat.name }}</h3>
       <p class="category-card-desc">{{ cat.desc }}</p>
-      <span class="category-card-count">글 {{ count }}편 &rarr;</span>
+      <span class="category-card-count">{% if cat.count_note %}{{ cat.count_note }}{% else %}글 {{ count }}편{% endif %} &rarr;</span>
     </a>
     {% endfor %}
   </div>

@@ -2,7 +2,7 @@
 layout: post
 title: "가로수길 핫쵸 본점 | 눈앞 철판에서 즐기는 히로시마풍 오코노미야키 & 야키소바"
 date: 2026-12-17 15:06:00 +0900
-category: "내인생음식"
+category: "음식"
 category_slug: "food"
 topic: "맛집 아카이브"
 tags: [핫쵸, 가로수길맛집, 히로시마오코노미야키, 야키소바, 내인생음식]

@@ -2,7 +2,7 @@
 layout: post
 title: "홍대 고토히라우동 | 쫄깃한 수타식 면발의 자루우동·수제돈까스·오징어다리튀김"
 date: 2026-12-18 07:00:00 +0900
-category: "내인생음식"
+category: "음식"
 category_slug: "food"
 topic: "맛집 아카이브"
 tags: [고토히라우동, 홍대맛집, 홍대우동, 자루우동, 내인생음식]

@@ -2,7 +2,7 @@
 layout: post
 title: "평택 고덕 이탈리안테이블 | 나폴리 화덕 마르게리타 피자 & 해물 오일 파스타"
 date: 2026-12-17 15:05:00 +0900
-category: "내인생음식"
+category: "음식"
 category_slug: "food"
 topic: "맛집 아카이브"
 tags: [이탈리안테이블, 평택맛집, 고덕맛집, 화덕피자, 나폴리피자]

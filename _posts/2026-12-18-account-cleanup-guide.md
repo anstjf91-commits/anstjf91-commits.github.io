@@ -2,8 +2,8 @@
 layout: post
 title: "연말 디지털 계정 대청소 4단계 | 안 쓰는 사이트 탈퇴부터 구글 연동 앱 권한 해제까지"
 date: 2026-12-18 07:20:00 +0900
-category: "루틴 · 업무 자동화"
-category_slug: "routine-automation"
+category: "AI"
+category_slug: "ai"
 topic: "일상·생각"
 tags: [계정정리, 구글연동앱, 개인정보보호, 디지털미니멀리즘, 연말정리]
 image: "/assets/images/2026-12-18/03-account-cleanup-guide.png"

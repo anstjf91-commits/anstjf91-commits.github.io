@@ -2,8 +2,8 @@
 layout: post
 title: "AI에게 일을 한 번에 정확히 맡기는 4가지 조건 설계법 | '알아서 해'가 통하는 위임 아카이브"
 date: 2026-12-19 06:35:00 +0900
-category: "기록 아카이브"
-category_slug: "archive"
+category: "AI"
+category_slug: "ai"
 topic: "IT·컴퓨터"
 tags: [AI활용, 위임체크리스트, 프롬프트설계, 업무자동화, 조건설계]
 image: "/assets/images/2026-12-19/ai-delegation-checklist.png"

@@ -2,8 +2,8 @@
 layout: post
 title: "매일 오전 10시 15분, 웹 출석체크 7곳 자동화 루틴 세팅법 | 앱 전용과 웹 전용 가르는 기준"
 date: 2026-12-21 06:57:00 +0900
-category: "루틴 · 업무 자동화"
-category_slug: "routine-automation"
+category: "AI"
+category_slug: "ai"
 topic: "IT·컴퓨터"
 tags: [웹출석체크, 포인트적립, 앱테크, 자동화루틴, 스마일캐시]
 image: "/assets/images/2026-12-21/point-attendance-7sites-routine.png"

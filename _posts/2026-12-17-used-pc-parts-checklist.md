@@ -2,8 +2,8 @@
 layout: post
 title: "중고 PC 부품 매물 비교, AI에게 정확히 시키는 조건 체크리스트 | 인텔 11세대 메인보드 편"
 date: 2026-12-17 14:18:00 +0900
-category: "기록 아카이브"
-category_slug: "archive"
+category: "AI"
+category_slug: "ai"
 topic: "일상·생각"
 tags: [중고PC부품, 인텔11세대, 메인보드, 중고거래체크리스트, AI활용]
 image: "/assets/images/2026-12-17/blog-checklist-parts.png"

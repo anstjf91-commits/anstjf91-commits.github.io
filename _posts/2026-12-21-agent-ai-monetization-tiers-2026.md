@@ -2,8 +2,8 @@
 layout: post
 title: "Agent AI로 월 1만 원부터 돈 버는 현실적인 5가지 방법 | 단순 자동화 대신 수익이 나는 구조"
 date: 2026-12-21 06:55:00 +0900
-category: "AI 소개 · 로드맵"
-category_slug: "ai-roadmap"
+category: "AI"
+category_slug: "ai"
 topic: "IT·컴퓨터"
 tags: [AgentAI, AI수익화, 부업, 제휴마케팅, 고정비절감]
 image: "/assets/images/2026-12-21/agent-ai-monetization-5models.png"

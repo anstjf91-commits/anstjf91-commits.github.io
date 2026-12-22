@@ -2,8 +2,8 @@
 layout: post
 title: "연말 고정비 줄이는 통신·구독·캐시백 점검 루틴 | 재약정부터 에너지 절약 환급까지 4단계"
 date: 2026-12-19 06:40:00 +0900
-category: "루틴 · 업무 자동화"
-category_slug: "routine-automation"
+category: "AI"
+category_slug: "ai"
 topic: "IT·컴퓨터"
 tags: [고정비점검, 통신재약정, 도시가스캐시백, 연말정산, 루틴자동화]
 image: "/assets/images/2026-12-19/fixed-cost-routine-4step.png"

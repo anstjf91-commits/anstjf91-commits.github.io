@@ -2,8 +2,8 @@
 layout: post
 title: "에이전트 AI API 비용 40% 줄이는 모델 선택법 | 구글 '제미나이 헬륨'부터 클로드 소넷 5.6까지 (2026년 12월)"
 date: 2026-12-22 06:52:00 +0900
-category: "AI 소개 · 로드맵"
-category_slug: "ai-roadmap"
+category: "AI"
+category_slug: "ai"
 topic: "IT·컴퓨터"
 tags: [에이전트AI, API비용절감, 제미나이헬륨, 클로드소넷5.6, 모델라우팅]
 image: "/assets/images/2026-12-22/ai-model-cost-loop.gif"

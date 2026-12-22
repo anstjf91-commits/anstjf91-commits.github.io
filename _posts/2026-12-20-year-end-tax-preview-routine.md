@@ -2,8 +2,8 @@
 layout: post
 title: "연말정산 미리보기 4단계 루틴 | 홈택스에서 부양가족·의료비·카드 사용액 한 번에 점검"
 date: 2026-12-20 06:35:00 +0900
-category: "루틴 · 업무 자동화"
-category_slug: "routine-automation"
+category: "AI"
+category_slug: "ai"
 topic: "IT·컴퓨터"
 tags: [연말정산미리보기, 홈택스, 연말정산, 소득공제, 세액공제]
 image: "/assets/images/2026-12-20/tax-preview-routine-4step.png"

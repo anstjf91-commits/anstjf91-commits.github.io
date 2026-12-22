@@ -2,8 +2,8 @@
 layout: post
 title: "매일 오전 9시 10분, 멤버십·영화·외식 무료 혜택 놓치지 않는 자동화 루틴 | T멤버십·CGV·캐치테이블"
 date: 2026-12-22 06:56:00 +0900
-category: "루틴 · 업무 자동화"
-category_slug: "routine-automation"
+category: "AI"
+category_slug: "ai"
 topic: "IT·컴퓨터"
 tags: [T멤버십, CGV, 캐치테이블, 무료혜택, 자동화루틴]
 image: "/assets/images/2026-12-22/benefits-routine-flow.gif"

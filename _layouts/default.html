@@ -34,9 +34,8 @@
       <nav class="site-nav" id="site-nav" aria-label="카테고리">
         <a class="nav-link" href="{{ '/' | relative_url }}">홈</a>
         {% for cat in site.data.categories %}
-        <a class="nav-link{% if page.category_slug == cat.slug %} is-active{% endif %}" href="{{ cat.url | relative_url }}">{{ cat.name }}</a>
+        <a class="nav-link{% if page.category_slug == cat.slug or page.nav_section == cat.slug %} is-active{% endif %}" href="{{ cat.url | relative_url }}">{{ cat.name }}</a>
         {% endfor %}
-        <a class="nav-link{% if page.nav_section == 'tools' %} is-active{% endif %}" href="{{ '/tools/' | relative_url }}">무료 웹툴</a>
       </nav>
     </div>
   </header>

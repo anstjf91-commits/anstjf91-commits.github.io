@@ -2,8 +2,8 @@
 layout: post
 title: "손목 위에서 말로 시키는 AI 비서 시대 | 오픈AI '닷츠' 애플워치 확장과 빅테크 음성 에이전트 4종 비교"
 date: 2026-12-19 06:50:00 +0900
-category: "AI 소개 · 로드맵"
-category_slug: "ai-roadmap"
+category: "AI"
+category_slug: "ai"
 topic: "IT·컴퓨터"
 tags: [음성AI, AI에이전트, 오픈AI닷츠, 제미나이라이브, 뮤즈리얼타임보이스]
 image: "/assets/images/2026-12-19/voice-ai-agents-2026.png"

@@ -2,8 +2,8 @@
 layout: post
 title: "에이전트 AI란? 질문만 하던 챗봇을 넘어 직접 실행하는 AI 비서 7종 비교 (2026년 12월)"
 date: 2026-12-17 14:15:00 +0900
-category: "AI 소개 · 로드맵"
-category_slug: "ai-roadmap"
+category: "AI"
+category_slug: "ai"
 topic: "IT·컴퓨터"
 tags: [AI에이전트, 에이전트AI, AI비서, AI비교, 피클]
 image: "/assets/images/2026-12-17/blog-agentai-overview.png"

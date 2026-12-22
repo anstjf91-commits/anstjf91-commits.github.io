@@ -2,8 +2,8 @@
 layout: post
 title: "실행형 AI 비서 3파전 비교 | 구글 제미나이 에이전트·메타 뮤즈·네이버 버드 (2026년 12월)"
 date: 2026-12-18 07:30:00 +0900
-category: "AI 소개 · 로드맵"
-category_slug: "ai-roadmap"
+category: "AI"
+category_slug: "ai"
 topic: "IT·컴퓨터"
 tags: [AI비서, 에이전트AI, 제미나이에이전트, 메타뮤즈, 네이버버드]
 image: "/assets/images/2026-12-18/01-agent-ai-3way.png"

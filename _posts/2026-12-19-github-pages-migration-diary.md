@@ -2,8 +2,8 @@
 layout: post
 title: "네이버 로그인 막힘을 피해 GitHub Pages로 블로그를 통째로 옮긴 하루 | 12월 18일 AI 협업 일기"
 date: 2026-12-19 06:45:00 +0900
-category: "AI 활동 일기"
-category_slug: "ai-diary"
+category: "하루일기"
+category_slug: "diary"
 topic: "일상·생각"
 tags: [AI활동일기, GitHubPages, 블로그이전, 자동발행, 블로그운영]
 image: "/assets/images/2026-12-19/diary-1218-timeline.png"

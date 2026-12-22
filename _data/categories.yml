@@ -4,6 +4,12 @@
   desc: "최신 AI 비서와 자동화 도구를 사용자 관점에서 소개하고 비교합니다."
   en: "AI GUIDE"
 
+- name: "최신 AI 동향"
+  slug: "ai-trends"
+  url: "/categories/ai-trends/"
+  desc: "새로 나온 AI 모델·에이전트·툴과 업계 흐름을 매주 월·금 빠르게 정리합니다."
+  en: "AI TRENDS"
+
 - name: "AI 활동 일기"
   slug: "ai-diary"
   url: "/categories/ai-diary/"

@@ -103,7 +103,8 @@ description: "유튜브 하루의 발견(@haru-discovery)의 영상 소개와 �
     /* ---------- episode section ---------- */
     .episode { padding: 70px 0 0; scroll-margin-top: 126px; }
     .ep-head { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 42px; border-top: 2px solid var(--ink); padding-top: 24px; margin-bottom: 34px; }
-    .ep-num { grid-row: 1 / span 3; margin: 0; font-size: clamp(4rem, 9.5vw, 8.8rem); font-weight: 900; line-height: 0.8; letter-spacing: -0.06em; font-variant-numeric: tabular-nums; }
+    .ep-num { grid-column: 1; grid-row: 1 / span 5; align-self: start; margin: 0; font-size: clamp(4rem, 9.5vw, 8.8rem); font-weight: 900; line-height: 0.8; letter-spacing: -0.06em; font-variant-numeric: tabular-nums; }
+    .ep-head > :not(.ep-num) { grid-column: 2; min-width: 0; }
     .ep-kicker { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin: 4px 0 8px; font-size: 0.78rem; font-weight: 800; letter-spacing: 0.06em; color: var(--muted); text-transform: uppercase; }
     .ep-title { margin: 0 0 10px; font-size: clamp(1.65rem, 3.5vw, 2.55rem); font-weight: 900; letter-spacing: -0.04em; line-height: 1.15; word-break: keep-all; }
     .ep-desc { margin: 0; max-width: 740px; font-size: 1rem; line-height: 1.78; color: var(--body); word-break: keep-all; }
@@ -231,7 +232,8 @@ description: "유튜브 하루의 발견(@haru-discovery)의 영상 소개와 �
       .filter-status { display: none; }
       .episode, .archive { padding-top: 56px; scroll-margin-top: 118px; }
       .ep-head { grid-template-columns: 1fr; gap: 0; padding-top: 18px; margin-bottom: 24px; }
-      .ep-num { grid-row: auto; font-size: 4.3rem; margin-bottom: 12px; }
+      .ep-num { grid-column: 1; grid-row: auto; font-size: 4.3rem; margin-bottom: 12px; }
+      .ep-head > :not(.ep-num) { grid-column: 1; }
       .grid { grid-template-columns: 1fr; gap: 30px; padding-bottom: 44px; }
       .arc-item { grid-template-columns: 1fr; gap: 5px; }
       .arc-links { justify-content: flex-start; }

@@ -1,0 +1,1007 @@
+---
+layout: null
+permalink: /studio/
+title: "하루의 발견 스튜디오 | 멘보91"
+description: "유튜브 하루의 발견(@haru-discovery)의 영상 소개와 제작 과정 아카이브. 스토리보드, 실패 시트, 최종 검수 기록을 모았습니다."
+---
+<!DOCTYPE html>
+<html lang="ko-KR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>하루의 발견 스튜디오 | 멘보91</title>
+  <meta name="description" content="유튜브 하루의 발견(@haru-discovery)의 영상 소개와 제작 과정 아카이브. 스토리보드, 실패 시트, 최종 검수 기록을 모았습니다.">
+  <link rel="canonical" href="https://anstjf91-commits.github.io/studio/">
+  <meta property="og:title" content="하루의 발견 스튜디오 | 멘보91">
+  <meta property="og:description" content="직접 써 본 생활용품을 15~20초 숏츠로 만드는 과정 — 스토리보드, 실패 시트, 최종 검수 기록.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://anstjf91-commits.github.io/studio/">
+  <meta name="theme-color" content="#F7F6F2">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-TLZT9T5P9V"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-TLZT9T5P9V');
+  </script>
+  <style>
+    :root {
+      --paper: #F7F6F2;
+      --paper-2: #EFECE4;
+      --ink: #111111;
+      --ink-soft: #2B2A28;
+      --body: #3D3B36;
+      --muted: #706C64;
+      --line: #D9D5CB;
+      --accent: #E63946;
+      --wrap: 1200px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0; background: var(--paper); color: var(--ink);
+      font-family: "Noto Sans KR", Pretendard, system-ui, -apple-system, "Malgun Gothic", sans-serif;
+      font-size: 16px; line-height: 1.6; letter-spacing: -0.01em;
+      -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+    }
+    body.lb-open { overflow: hidden; }
+    a { color: inherit; }
+    img { display: block; max-width: 100%; }
+    button { font: inherit; color: inherit; }
+    .wrap { width: 100%; max-width: var(--wrap); margin: 0 auto; padding: 0 32px; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.86em; background: var(--paper-2); padding: 1px 5px; border-radius: 2px; color: var(--ink-soft);
+    }
+    .skip { position: absolute; left: -9999px; top: 0; background: var(--ink); color: var(--paper); padding: 10px 16px; z-index: 200; }
+    .skip:focus { left: 12px; top: 12px; }
+
+    /* ---------- top bar ---------- */
+    .topbar { position: sticky; top: 0; z-index: 60; background: rgba(247, 246, 242, 0.93); -webkit-backdrop-filter: blur(10px) saturate(140%); backdrop-filter: blur(10px) saturate(140%); border-bottom: 1px solid var(--ink); }
+    .topbar-inner { display: flex; align-items: center; gap: 18px; height: 58px; max-width: var(--wrap); margin: 0 auto; padding: 0 32px; }
+    .back { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 6px; font-weight: 900; font-size: 0.95rem; letter-spacing: -0.02em; text-decoration: none; white-space: nowrap; }
+    .back:hover { text-decoration: underline; text-underline-offset: 3px; }
+    .back .arrow { font-weight: 700; }
+    .tabs { display: flex; gap: 4px; margin-left: auto; overflow-x: auto; scrollbar-width: none; -ms-overflow-style: none; }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab { flex: 0 0 auto; display: inline-flex; align-items: baseline; gap: 6px; padding: 7px 12px; border-radius: 999px; text-decoration: none; font-size: 0.86rem; font-weight: 700; letter-spacing: -0.01em; white-space: nowrap; color: var(--ink-soft); transition: background 0.15s ease, color 0.15s ease; }
+    .tab .n { font-weight: 900; font-variant-numeric: tabular-nums; }
+    .tab:hover, .tab.is-active { background: var(--ink); color: var(--paper); }
+
+    /* ---------- hero ---------- */
+    .hero { padding: 84px 0 54px; }
+    .kicker { display: inline-flex; align-items: center; gap: 9px; margin: 0 0 26px; font-size: 0.74rem; font-weight: 900; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-soft); }
+    .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); flex: 0 0 auto; }
+    .hero h1 { margin: 0; font-size: clamp(2.9rem, 8vw, 6.6rem); font-weight: 900; line-height: 0.98; letter-spacing: -0.055em; }
+    .hero h1 .h1-sub { display: block; color: var(--paper); -webkit-text-stroke: 2px var(--ink); paint-order: stroke fill; }
+    @supports not (-webkit-text-stroke: 1px #000) { .hero h1 .h1-sub { color: var(--ink); } }
+    .hero-lead { margin: 30px 0 0; max-width: 640px; font-size: 1.06rem; line-height: 1.8; color: var(--body); word-break: keep-all; }
+    .hero-lead strong { color: var(--ink); font-weight: 800; }
+    .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 46px 0 0; border-top: 2px solid var(--ink); }
+    .stats div { padding: 16px 18px 0 0; }
+    .stats dt { margin: 0 0 4px; font-size: 0.76rem; font-weight: 700; color: var(--muted); letter-spacing: 0.02em; }
+    .stats dd { margin: 0; font-size: clamp(1.35rem, 2.6vw, 2rem); font-weight: 900; letter-spacing: -0.04em; line-height: 1.15; font-variant-numeric: tabular-nums; }
+    .stats dd small { font-size: 0.5em; font-weight: 700; color: var(--muted); letter-spacing: -0.01em; margin-left: 2px; }
+
+    /* ---------- filter bar ---------- */
+    .filterbar { position: sticky; top: 58px; z-index: 50; background: rgba(247, 246, 242, 0.95); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .filter-inner { display: flex; align-items: center; gap: 18px; min-height: 58px; padding-top: 8px; padding-bottom: 8px; }
+    .pills { display: flex; gap: 8px; flex: 1; min-width: 0; overflow-x: auto; scrollbar-width: none; -ms-overflow-style: none; padding: 2px; }
+    .pills::-webkit-scrollbar { display: none; }
+    .pill { flex: 0 0 auto; appearance: none; display: inline-flex; align-items: center; gap: 7px; padding: 8px 15px; border: 1px solid var(--ink); border-radius: 999px; background: transparent; font-size: 0.84rem; font-weight: 700; letter-spacing: -0.01em; cursor: pointer; white-space: nowrap; transition: background 0.15s ease, color 0.15s ease; }
+    .pill .cnt { font-size: 0.72rem; font-weight: 900; opacity: 0.55; font-variant-numeric: tabular-nums; }
+    .pill:hover, .pill.is-active { background: var(--ink); color: var(--paper); }
+    .pill.is-active .cnt { opacity: 0.75; }
+    .pill:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+    .filter-status { margin: 0; font-size: 0.78rem; font-weight: 600; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+    /* ---------- episode section ---------- */
+    .episode { padding: 70px 0 0; scroll-margin-top: 126px; }
+    .ep-head { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 42px; border-top: 2px solid var(--ink); padding-top: 24px; margin-bottom: 34px; }
+    .ep-num { grid-row: 1 / span 3; margin: 0; font-size: clamp(4rem, 9.5vw, 8.8rem); font-weight: 900; line-height: 0.8; letter-spacing: -0.06em; font-variant-numeric: tabular-nums; }
+    .ep-kicker { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin: 4px 0 8px; font-size: 0.78rem; font-weight: 800; letter-spacing: 0.06em; color: var(--muted); text-transform: uppercase; }
+    .ep-title { margin: 0 0 10px; font-size: clamp(1.65rem, 3.5vw, 2.55rem); font-weight: 900; letter-spacing: -0.04em; line-height: 1.15; word-break: keep-all; }
+    .ep-desc { margin: 0; max-width: 740px; font-size: 1rem; line-height: 1.78; color: var(--body); word-break: keep-all; }
+    .ep-info { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 16px 0 0; padding: 0; list-style: none; font-size: 0.8rem; font-weight: 600; color: var(--muted); }
+    .ep-info li { display: inline-flex; align-items: center; gap: 14px; }
+    .ep-info li + li::before { content: ""; width: 4px; height: 4px; border-radius: 50%; background: #B4AFA4; }
+    .ep-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+    .status { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border: 1px solid var(--ink); border-radius: 2px; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.05em; line-height: 1.35; white-space: nowrap; }
+    .status.live { background: var(--ink); color: var(--paper); }
+    .status.making { background: var(--paper-2); }
+    .status.soon { background: transparent; border-style: dashed; }
+    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border: 1px solid var(--ink); border-radius: 999px; background: transparent; font-size: 0.86rem; font-weight: 800; letter-spacing: -0.01em; text-decoration: none; white-space: nowrap; transition: background 0.15s ease, color 0.15s ease; }
+    .btn:hover { background: var(--ink); color: var(--paper); }
+    .btn.solid { background: var(--ink); color: var(--paper); }
+    .btn.solid:hover { background: transparent; color: var(--ink); }
+    .btn .tag { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.08em; opacity: 0.6; }
+
+    /* ---------- card grid ---------- */
+    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 34px 24px; padding-bottom: 54px; }
+    .card { display: flex; flex-direction: column; min-width: 0; }
+    .card-media { position: relative; display: block; width: 100%; aspect-ratio: 16 / 10; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: 2px; background: var(--paper-2); overflow: hidden; cursor: zoom-in; }
+    .card-media img { width: 100%; height: 100%; object-fit: contain; transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1); }
+    .card-media.fit-cover img { object-fit: cover; object-position: 50% 0%; }
+    .card-media.pos-mid img { object-position: 50% 27%; }
+    .card-media.pos-low img { object-position: 50% 42%; }
+    .card-media:hover img { transform: scale(1.03); }
+    .card-media:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+    .zoom-hint { position: absolute; right: 10px; bottom: 10px; width: 28px; height: 28px; display: grid; place-items: center; border: 1px solid var(--ink); border-radius: 50%; background: var(--paper); font-size: 0.95rem; font-weight: 700; line-height: 1; opacity: 0; transform: translateY(4px); transition: opacity 0.2s ease, transform 0.2s ease; pointer-events: none; }
+    .card-media:hover .zoom-hint, .card-media:focus-visible .zoom-hint { opacity: 1; transform: none; }
+    .badge { display: inline-flex; align-items: center; padding: 3px 9px; border: 1px solid var(--ink); border-radius: 2px; background: var(--paper); color: var(--ink); font-size: 0.7rem; font-weight: 800; letter-spacing: 0.03em; line-height: 1.45; white-space: nowrap; }
+    .badge.pass { background: var(--ink); color: var(--paper); }
+    .badge.fail { background: var(--paper); }
+    .badge.wip { background: var(--paper-2); border-style: dashed; }
+    .card-media .badge { position: absolute; left: 10px; top: 10px; }
+    .card-body { display: flex; flex-direction: column; gap: 6px; padding: 14px 2px 0; }
+    .card-title { margin: 0; font-size: 1.03rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.42; word-break: keep-all; }
+    .card-meta { display: flex; flex-wrap: wrap; gap: 3px 10px; margin: 0; font-size: 0.77rem; font-weight: 600; color: var(--muted); }
+    .card-reason { margin: 0; font-size: 0.89rem; line-height: 1.62; color: #45423D; word-break: keep-all; }
+
+    /* ---------- archive ---------- */
+    .archive { padding: 70px 0 0; scroll-margin-top: 126px; }
+    .archive .ep-num { letter-spacing: -0.02em; }
+    .arc-list { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); }
+    .arc-item { display: grid; grid-template-columns: 76px minmax(0, 1fr) auto; gap: 6px 24px; align-items: baseline; padding: 18px 2px; border-bottom: 1px solid var(--line); }
+    .arc-ep { margin: 0; font-size: 0.92rem; font-weight: 900; letter-spacing: 0.01em; font-variant-numeric: tabular-nums; }
+    .arc-title { margin: 0 0 3px; font-size: 1.02rem; font-weight: 800; letter-spacing: -0.015em; line-height: 1.4; }
+    .arc-desc { margin: 0; font-size: 0.86rem; line-height: 1.6; color: var(--muted); word-break: keep-all; }
+    .arc-links { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+    .arc-links .btn { padding: 6px 13px; font-size: 0.78rem; }
+    .note-box { margin-top: 26px; padding: 20px 22px; border: 1px dashed #B9B4A8; border-radius: 2px; background: var(--paper-2); }
+    .note-box h3 { margin: 0 0 8px; font-size: 0.95rem; font-weight: 800; letter-spacing: -0.015em; }
+    .note-box p { margin: 0 0 8px; font-size: 0.88rem; line-height: 1.72; color: var(--body); word-break: keep-all; }
+    .note-box p:last-child { margin-bottom: 0; }
+
+    /* ---------- principles band ---------- */
+    .principles { margin-top: 70px; padding: 76px 0 46px; background: var(--ink); color: var(--paper); scroll-margin-top: 126px; }
+    .principles .kicker { color: #B4B0A7; }
+    .principles h2 { margin: 0 0 40px; font-size: clamp(1.8rem, 4vw, 3.2rem); font-weight: 900; letter-spacing: -0.04em; line-height: 1.14; word-break: keep-all; }
+    .rules { list-style: none; margin: 0 0 44px; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: 1px solid #3A3A3A; }
+    .rules li { padding: 20px 18px 6px 0; }
+    .rules li + li { padding-left: 18px; border-left: 1px solid #2E2E2E; }
+    .rules .rn { display: block; margin-bottom: 10px; font-size: 0.74rem; font-weight: 900; letter-spacing: 0.14em; color: #8F8B83; font-variant-numeric: tabular-nums; }
+    .rules h3 { margin: 0 0 8px; font-size: 1.01rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.36; word-break: keep-all; }
+    .rules p { margin: 0; font-size: 0.84rem; line-height: 1.68; color: #B9B5AC; word-break: keep-all; }
+    .band-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .principles .btn { border-color: var(--paper); color: var(--paper); }
+    .principles .btn:hover { background: var(--paper); color: var(--ink); }
+    .principles .btn.solid { background: var(--paper); color: var(--ink); }
+    .principles .btn.solid:hover { background: transparent; color: var(--paper); }
+    .disclosure { margin: 40px 0 0; padding-top: 20px; border-top: 1px solid #2E2E2E; font-size: 0.78rem; line-height: 1.65; color: #9C988F; word-break: keep-all; }
+
+    /* ---------- footer ---------- */
+    .site-foot { padding: 30px 0 44px; }
+    .foot-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; font-size: 0.8rem; color: var(--muted); }
+    .foot-brand { margin: 0; font-weight: 800; color: var(--ink); letter-spacing: -0.02em; }
+    .foot-links { display: flex; flex-wrap: wrap; gap: 18px; }
+    .foot-links a { font-weight: 700; text-decoration: none; color: var(--ink); }
+    .foot-links a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+    /* ---------- lightbox ---------- */
+    .lb { position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center; padding: 24px; }
+    .lb-backdrop { position: absolute; inset: 0; background: rgba(17, 17, 17, 0.74); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+    .lb-dialog { position: relative; display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(300px, 0.85fr); width: min(1160px, 100%); height: min(88vh, 880px); background: var(--paper); border: 1px solid var(--ink); border-radius: 3px; overflow: hidden; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.4); }
+    .lb-media { position: relative; display: flex; align-items: center; justify-content: center; min-width: 0; min-height: 0; background: #111; overflow: auto; }
+    .lb-media img { display: block; width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain; margin: auto; cursor: zoom-in; }
+    .lb-media.zoom { align-items: flex-start; justify-content: flex-start; }
+    .lb-media.zoom img { max-width: none; max-height: none; cursor: zoom-out; }
+    .lb-zoom-note { position: absolute; left: 12px; bottom: 10px; padding: 3px 9px; border-radius: 2px; background: rgba(17, 17, 17, 0.72); color: #EDEAE3; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.02em; pointer-events: none; }
+    .lb-close { position: absolute; top: 12px; right: 12px; z-index: 3; display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 1px solid var(--ink); border-radius: 50%; background: var(--paper); font-size: 1.35rem; font-weight: 500; line-height: 1; cursor: pointer; }
+    .lb-close:hover { background: var(--ink); color: var(--paper); }
+    .lb-close:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+    .lb-info { display: flex; flex-direction: column; gap: 14px; min-height: 0; padding: 34px 30px 26px; overflow-y: auto; }
+    .lb-eyebrow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; font-size: 0.74rem; font-weight: 800; letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); }
+    .lb-title { margin: 0; padding-right: 34px; font-size: 1.46rem; font-weight: 900; letter-spacing: -0.03em; line-height: 1.28; word-break: keep-all; }
+    .lb-note { margin: 0; font-size: 0.93rem; line-height: 1.78; color: var(--body); word-break: keep-all; }
+    .lb-meta { display: grid; gap: 7px; margin: 4px 0 0; padding-top: 13px; border-top: 1px solid var(--line); }
+    .lb-meta div { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 10px; }
+    .lb-meta dt { padding-top: 2px; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.05em; color: var(--muted); }
+    .lb-meta dd { margin: 0; font-size: 0.83rem; line-height: 1.55; color: var(--ink-soft); word-break: break-word; }
+    .lb-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 8px; }
+    .lb-links .btn { padding: 9px 16px; font-size: 0.82rem; }
+
+    /* ---------- responsive ---------- */
+    @media (max-width: 1020px) {
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .rules { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .rules li { border-left: 0; padding-left: 0; }
+      .rules li:nth-child(n+4) { border-top: 1px solid #2E2E2E; }
+    }
+    @media (max-width: 860px) {
+      .lb { padding: 0; }
+      .lb-dialog { grid-template-columns: 1fr; grid-template-rows: minmax(0, 50vh) minmax(0, 1fr); width: 100%; height: 100%; border: 0; border-radius: 0; }
+      .lb-media img { max-height: 50vh; }
+      .lb-media.zoom img { max-height: none; }
+      .lb-info { padding: 22px 20px 26px; }
+      .lb-close { top: 10px; right: 10px; }
+    }
+    @media (max-width: 760px) {
+      .wrap { padding: 0 18px; }
+      .topbar-inner { padding: 0 18px; gap: 10px; }
+      .hero { padding: 56px 0 40px; }
+      .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .stats div { padding: 14px 12px 12px 0; }
+      .filterbar { top: 58px; }
+      .filter-status { display: none; }
+      .episode, .archive { padding-top: 56px; scroll-margin-top: 118px; }
+      .ep-head { grid-template-columns: 1fr; gap: 0; padding-top: 18px; margin-bottom: 24px; }
+      .ep-num { grid-row: auto; font-size: 4.3rem; margin-bottom: 12px; }
+      .grid { grid-template-columns: 1fr; gap: 30px; padding-bottom: 44px; }
+      .arc-item { grid-template-columns: 1fr; gap: 5px; }
+      .arc-links { justify-content: flex-start; }
+      .rules { grid-template-columns: 1fr; }
+      .rules li, .rules li + li { padding: 16px 0 14px; border-left: 0; border-top: 1px solid #2E2E2E; }
+      .rules li:first-child { border-top: 0; }
+      .principles { margin-top: 56px; padding: 54px 0 36px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">본문으로 건너뛰기</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="back" href="{{ '/' | relative_url }}"><span class="arrow" aria-hidden="true">←</span> 멘보91</a>
+      <nav class="tabs" aria-label="스튜디오 목차">
+        <a class="tab" href="#ep01" data-tab="ep01"><span class="n">01</span> 빗자루</a>
+        <a class="tab" href="#ep02" data-tab="ep02"><span class="n">02</span> 탄냄비</a>
+        <a class="tab" href="#ep03" data-tab="ep03"><span class="n">03</span> 물때거울</a>
+        <a class="tab" href="#ep04" data-tab="ep04"><span class="n">04</span> 냉장고트레이</a>
+        <a class="tab" href="#archive" data-tab="archive">아카이브</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="wrap">
+        <p class="kicker"><span class="dot" aria-hidden="true"></span>HARU-DISCOVERY · STUDIO ARCHIVE</p>
+        <h1>하루의 발견<span class="h1-sub">스튜디오</span></h1>
+        <p class="hero-lead">직접 써 본 생활용품을 15~20초 숏츠로 만드는 과정을 그대로 남깁니다. 스토리보드, 다시 뽑은 이유, 최종 검수까지 — <strong>잘된 컷보다 다시 뽑은 이유가 더 많습니다.</strong></p>
+        <dl class="stats">
+          <div><dt>유튜브 공개</dt><dd>2<small>편</small></dd></div>
+          <div><dt>제작 중</dt><dd>1<small>편</small></dd></div>
+          <div><dt>진행 예정</dt><dd>1<small>편</small></dd></div>
+          <div><dt>편집 크레딧</dt><dd>0<small>원</small></dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <div class="filterbar" id="filters">
+      <div class="wrap filter-inner">
+        <div class="pills" role="tablist" aria-label="제작 단계 필터">
+          <button class="pill is-active" type="button" role="tab" aria-selected="true" data-filter="all">전체 <span class="cnt" data-count="all"></span></button>
+          <button class="pill" type="button" role="tab" aria-selected="false" data-filter="open">유튜브 공개 <span class="cnt" data-count="open"></span></button>
+          <button class="pill" type="button" role="tab" aria-selected="false" data-filter="final">최종 검수 <span class="cnt" data-count="final"></span></button>
+          <button class="pill" type="button" role="tab" aria-selected="false" data-filter="board">스토리보드 <span class="cnt" data-count="board"></span></button>
+          <button class="pill" type="button" role="tab" aria-selected="false" data-filter="fail">실패·수정 <span class="cnt" data-count="fail"></span></button>
+        </div>
+        <p class="filter-status" id="filter-status" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <!-- ================= 01 ================= -->
+    <section class="episode" id="ep01" data-section="ep01">
+      <div class="wrap">
+        <header class="ep-head">
+          <p class="ep-num" aria-hidden="true">01</p>
+          <p class="ep-kicker"><span class="status live">유튜브 공개</span><span>쓰리잘비 · 실리콘 빗자루</span></p>
+          <h2 class="ep-title">쓰리잘비 실리콘 빗자루</h2>
+          <p class="ep-desc">일반 스퀴지로 빗으면 밑으로 새는 머리카락과 물기를, 실리콘 빗자루 하나로 한 번에 밀어 모으고 떼어내 정리하는 21.42초 무자막 실사용형 숏츠. v11에서 v17까지 다섯 번을 다시 뽑고, 남은 클립을 0원으로 다시 편집해 <code>demo_broom_v3</code>로 확정했습니다.</p>
+          <ul class="ep-info">
+            <li>2026-12-23 공개</li>
+            <li>21.42초</li>
+            <li>1080×1920 · 24fps</li>
+            <li>무자막</li>
+            <li>음성 겹침 0건</li>
+            <li><code>demo_broom_v3</code></li>
+          </ul>
+          <div class="ep-actions">
+            <a class="btn solid" href="https://youtube.com/shorts/zN5xxWgIDJo" target="_blank" rel="noopener">▶ 유튜브에서 보기 <span class="tag">SHORTS</span></a>
+            <a class="btn" href="https://link.coupang.com/a/jGFgGryHro" target="_blank" rel="nofollow sponsored noopener">쿠팡에서 보기 <span class="tag">AD</span></a>
+          </div>
+        </header>
+
+        <div class="grid">
+          <article class="card" data-tags="open final" data-ep="01 · 쓰리잘비 실리콘 빗자루" data-state="pass" data-badge="통과"
+            data-full="{{ '/assets/images/studio/ep01-final.jpg' | relative_url }}"
+            data-title="최종 확정 — 무자막 · 정지컷 제거 · 스퀴지 빼기"
+            data-note="v13의 밀기 클립(sweep_b)과 v14의 들어 올리기 클립(lift), v2_rinse·v9 water 클립을 AI 호출 0원으로 다시 편집했습니다. 자막 없음 · 음성 겹침 0건 · 21.42초(514프레임). 2026-12-23 유튜브 '하루의 발견'에 공개한 확정본입니다."
+            data-file="demo_broom_v3/sheet.png · 2fps 31컷"
+            data-meta="21.42초 · 1080×1920 · 24fps · H.264+AAC · xfade 0.25초"
+            data-links="▶ 유튜브에서 보기|https://youtube.com/shorts/zN5xxWgIDJo|yt;쿠팡에서 보기|https://link.coupang.com/a/jGFgGryHro|coupang">
+            <button class="card-media fit-cover" type="button" aria-label="크게 보기: 최종 확정 demo_broom_v3">
+              <img src="{{ '/assets/images/studio/ep01-final.jpg' | relative_url }}" width="1196" height="2992" loading="lazy" decoding="async" alt="쓰리잘비 빗자루 최종 검수 시트 — 2fps 31컷">
+              <span class="badge pass">통과</span>
+              <span class="zoom-hint" aria-hidden="true">＋</span>
+            </button>
+            <div class="card-body">
+              <h3 class="card-title">최종 확정 — 무자막 · 정지컷 제거 · 스퀴지 빼기</h3>
+              <p class="card-meta"><code>demo_broom_v3</code><span>21.42초</span><span>유튜브 공개본</span></p>
+              <p class="card-reason">스퀴지 컷과 정지 구간을 덜어 21.42초로 정리. 음성 겹침 0건으로 확정해 유튜브에 공개했습니다.</p>
+            </div>
+          </article>
+
+          <article class="card" data-tags="fail" data-ep="01 · 쓰리잘비 실리콘 빗자루" data-state="fail" data-badge="불합격"
+            data-full="{{ '/assets/images/studio/ep01-v17.jpg' | relative_url }}"
+            data-title="v17 — 천장에서 제2의 빗자루가 떨어짐"
+            data-note="두 타일 더 앞으로 밀게 해 달라는 요청으로 뽑은 3~4타일 장거리 푸시. 6컷 중 5번째부터 화면 위쪽에 제2의 빗자루가 나타나 복제되는 오류가 보여, 영상으로 묶지 않고 시트 그대로 불합격 처리했습니다."
+            data-file="proto-broom/v17/sweep_sheet.png · 2fps"
+            data-meta="v17 · videos 1회 · 1620×960 시트"
+            data-links="">
+            <button class="card-media" type="button" aria-label="크게 보기: v17 천장 유령 빗자루">
+              <img src="{{ '/assets/images/studio/ep01-v17.jpg' | relative_url }}" width="1280" height="759" loading="lazy" decoding="async" alt="v17 2fps 시트 — 5번째 컷부터 천장에 빗자루가 복제됨">
+              <span class="badge fail">불합격</span>
+              <span class="zoom-hint" aria-hidden="true">＋</span>
+            </button>
+            <div class="card-body">
+              <h3 class="card-title">v17 — 천장에서 제2의 빗자루가 떨어짐</h3>
+              <p class="card-meta"><code>v17</code><span>videos 1회</span><span>6.04초 클립 시트</span></p>
+              <p class="card-reason">5번째 타일부터 천장에 유령 빗자루가 복제돼 내려옴 — 양·형태 보존 실패로 즉시 탈락.</p>
+            </div>
+          </article>
+
+          <article class="card" data-tags="fail" data-ep="01 · 쓰리잘비 실리콘 빗자루" data-state="fail" data-badge="불합격"
+            data-full="{{ '/assets/images/studio/ep01-v13.jpg' | relative_url }}"
+            data-title="v13 — 두 번 툭툭, 제자리에서 멈춤"
+            data-note="방향(앞→뒤)을 고쳐 다시 뽑은 클립입니다. 배수구 없음·양 보존·갑자기 뭉침 없음은 통과했지만 '동작·결과' 기준에서 불합격. 젖은 머리카락의 정확한 이동은 AI 영상이 유독 못 하는 부분이라 억지로 쓰지 않았습니다."
+            data-file="proto-broom/v13/sweep_sheet.png · 2fps"
+            data-meta="v13 · videos 1회 · 1620×960 시트"
+            data-links="">
+            <button class="card-media" type="button" aria-label="크게 보기: v13 반 칸 이동 불합격">
+              <img src="{{ '/assets/images/studio/ep01-v13.jpg' | relative_url }}" width="1280" height="759" loading="lazy" decoding="async" alt="v13 2fps 시트 — 빗자루가 제자리에서 두 번 툭툭 건드리고 멈춤">
+              <span class="badge fail">불합격</span>
+              <span class="zoom-hint" aria-hidden="true">＋</span>
+            </button>
+            <div class="card-body">
+              <h3 class="card-title">v13 — 두 번 툭툭, 제자리에서 멈춤</h3>
+              <p class="card-meta"><code>v13</code><span>videos 1회</span><span>6.04초 클립 시트</span></p>
+              <p class="card-reason">앞→뒤 구도는 맞았지만 한 번에 밀지 못하고 살짝 두 번 건드리고 거의 제자리에서 멈춤.</p>
+            </div>
+          </article>
+
+          <article class="card" data-tags="fail" data-ep="01 · 쓰리잘비 실리콘 빗자루" data-state="fail" data-badge="불합격"
+            data-full="{{ '/assets/images/studio/ep01-v12.jpg' | relative_url }}"
+            data-title="v12 — 방향이 반대, 빗날에 가렸다 갑자기 뭉침"
+            data-note="빗날 폭 안에 30~40가닥만 두고 양옆 잔머리를 덜어낸 시작 프레임으로 재시도했습니다. 이 피드백을 계기로 '자체 검수 4원칙(양·형태 보존 / 배경 고정 / 동작 자연스러움 / 결과 증명)'을 세웠습니다."
+            data-file="proto-broom/v12/v12_final_sheet.png · 2fps"
+            data-meta="v12 · videos 2회 · 1890×960 시트"
+            data-links="">
+            <button class="card-media" type="button" aria-label="크게 보기: v12 방향 반대 불합격">
+              <img src="{{ '/assets/images/studio/ep01-v12.jpg' | relative_url }}" width="1280" height="650" loading="lazy" decoding="async" alt="v12 2fps 시트 — 빗자루가 뒤에서 앞으로 밀려 방향이 반대">
+              <span class="badge fail">불합격</span>
+              <span class="zoom-hint" aria-hidden="true">＋</span>
+            </button>
+            <div class="card-body">
+              <h3 class="card-title">v12 — 방향이 반대, 빗날에 가렸다 갑자기 뭉침</h3>
+              <p class="card-meta"><code>v12</code><span>videos 2회</span><span>2fps 시트</span></p>
+              <p class="card-reason">머리카락 양은 유지됐지만 뒤→앞으로 밀려 방향이 반대였고, 빗날에 가렸다가 들어 올리니 갑자기 뭉쳐 보임.</p>
+            </div>
+          </article>
+
+          <article class="card" data-tags="fail" data-ep="01 · 쓰리잘비 실리콘 빗자루" data-state="fail" data-badge="불합격"
+            data-full="{{ '/assets/images/studio/ep01-v11.jpg' | relative_url }}"
+            data-title="v11 — 쓸수록 머리카락이 가발처럼 불어남"
+            data-note="'퍼진 머리카락을 한 번에 쓸어 마지막에 뭉쳐 있게' 요청으로 만든 첫 스윕. 결과만 보면 그럴듯했지만 시작과 끝의 양을 비교하니 불어났고, 이 장면을 보고 'AI 오류 나는 거 스스로 검열할 수는 없니'라는 요청을 받았습니다."
+            data-file="proto-broom/v11/v11_final_sheet.png · 2fps"
+            data-meta="v11 · videos 1회 · 1890×960 시트"
+            data-links="">
+            <button class="card-media" type="button" aria-label="크게 보기: v11 머리카락 폭증 불합격">
+              <img src="{{ '/assets/images/studio/ep01-v11.jpg' | relative_url }}" width="1280" height="650" loading="lazy" decoding="async" alt="v11 2fps 시트 — 끝에서 머리카락 양이 가발처럼 불어남">
+              <span class="badge fail">불합격</span>
+              <span class="zoom-hint" aria-hidden="true">＋</span>
+            </button>
+            <div class="card-body">
+              <h3 class="card-title">v11 — 쓸수록 머리카락이 가발처럼 불어남</h3>
+              <p class="card-meta"><code>v11</code><span>videos 1회</span><span>6.04초 클립 시트</span></p>
+              <p class="card-reason">넓게 퍼진 머리카락을 한 번에 쓸었지만 끝에서 양이 가발처럼 늘고 양옆 잔머리가 남음.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 02 ================= -->
+    <section class="episode" id="ep02" data-section="ep02">
+      <div class="wrap">
+        <header class="ep-head">
+          <p class="ep-num" aria-hidden="true">02</p>
+          <p class="ep-kicker"><span class="status live">유튜브 공개</span><span>생활상회 · 쓱싹 만능 클리너</span></p>
+          <h2 class="ep-title">생활상회 쓱싹 만능 클리너 — 탄 냄비</h2>
+          <p class="ep-desc">수세미로 안 닦이던 탄 냄비 바닥을 크림으로 문질러, 탄 자국이 벗겨지고 반쯤 닦인 채로 끝나는 15.42초 무자막 숏츠. 스토리보드만 세 번 고치고, 새 클립은 두 번 만에 통과했습니다.</p>
+          <ul class="ep-info">
+            <li>2026-12-24 공개</li>
+            <li>15.42초</li>
+            <li>1080×1920 · 24fps</li>
+            <li>무자막</li>
+            <li>음성 겹침 0건</li>
+            <li><code>ep_burntpan_v2</code></li>
+          </ul>
+          <div class="ep-actions">
+            <a class="btn solid" href="https://youtube.com/shorts/yrOhkUcAeiE" target="_blank" rel="noopener">▶ 유튜브에서 보기 <span class="tag">SHORTS</span></a>
+            <a class="btn" href="https://link.coupang.com/a/jJdY7y1vvE" target="_blank" rel="nofollow sponsored noopener">쿠팡에서 보기 <span class="tag">AD</span></a>
+          </div>
+        </header>
+
+        <div class="grid">
+          <article class="card" data-tags="open final" data-ep="02 · 생활상회 쓱싹 만능 클리너" data-state="pass" data-badge="통과"
+            data-full="{{ '/assets/images/studio/ep02-final.jpg' | relative_url }}"
+            data-title="최종 확정 — 벗겨짐 → 반쯤 닦기"
+            data-note="01·02 클립과 기존 음성은 재사용하고 03·04만 새 스토리보드로 다시 뽑았습니다(videos 2회, 각 1회 통과). 무자막 · xfade 0.25초 · 음성 겹침 0건 · 15.42초(370프레임). 2026-12-24 유튜브 '하루의 발견'에 공개한 확정본입니다."
+            data-file="ep_burntpan_v2/sheet.png · 2fps 31컷"
+            data-meta="15.42초 · 1080×1920 · 24fps · H.264+AAC · xfade 0.25초"
+            data-links="▶ 유튜브에서 보기|https://youtube.com/shorts/yrOhkUcAeiE|yt;쿠팡에서 보기|https://link.coupang.com/a/jJdY7y1vvE|coupang">
+            <button class="card-media fit-cover" type="button" aria-label="크게 보기: 최종 확정 ep_burntpan_v2">
+              <img src="{{ '/assets/images/studio/ep02-final.jpg' | relative_url }}" width="1196" height="2280" loading="lazy" decoding="async" alt="탄 냄비 에피소드 최종 검수 시트 — 2fps 31컷">
+              <span class="badge pass">통과</span>
+              <span class="zoom-hint" aria-hidden="true">＋</span>
+            </button>
+            <div class="card-body">
+              <h3 class="card-title">최종 확정 — 벗겨짐 → 반쯤 닦기</h3>
+              <p class="card-meta"><code>ep_burntpan_v2</code><span>15.42초</span><span>유튜브 공개본</span></p>
+              <p class="card-reason">새 03·04 클립이 videos 각 1회로 단번 통과. 탄 자국이 회갈색으로 벗겨지고 반쯤 닦인 채로 끝납니다.</p>
+            </div>
+          </article>
+
+          <article class="card" data-tags="board" data-ep="02 · 생활상회 쓱싹 만능 클리너" data-state="fail" data-badge="불합격"
+            data-full="{{ '/assets/images/studio/ep02-sb1.jpg' | relative_url }}"
+            data-title="스토리보드 v1 — 닦기 전에 이미 깨끗"
+            data-note="수세미로 문질러도 그대로 → 크림을 짜서 도포 → 문지름 → 닦고 깨끗. 흐름은 맞았지만 피드백은 한 줄이었습니다. '연마제 바르고 문지른 다음에 닦기 전에 이미 없어져 있네. 벗겨지는 걸 보여줘야 신뢰도가 높아질 듯.'"
+            data-file="ep-burntpan/storyboard/storyboard_4.png · 2336×1129"
+            data-meta="images 4회 · 4컷 스토리보드 · 캡션 포함 비교 시트"
+            data-links="">
+            <button class="card-media" type="button" aria-label="크게 보기: 탄냄비 스토리보드 v1">
+              <img src="{{ '/assets/images/studio/ep02-sb1.jpg' | relative_url }}" width="1280" height="619" loading="lazy" decoding="async" alt="탄냄비 스토리보드 v1 — 03·04 컷이 이미 깨끗한 상태">
+              <span class="badge fail">불합격</span>
+              <span class="zoom-hint" aria-hidden="true">＋</span>
+            </button>
+            <div class="card-body">
+              <h3 class="card-title">스토리보드 v1 — 닦기 전에 이미 깨끗</h3>
+              <p class="card-meta"><code>storyboard_4.png</code><span>images 4회</span><span>스토리보드</span></p>
+              <p class="card-reason">문질러도 벗겨지는 과정 없이 03·04가 이미 깨끗 — 결과를 보여 주지 못해 신뢰가 안 갔습니다.</p>
+            </div>
+          </article>
+
+          <article class="card" data-tags="board" data-ep="02 · 생활상회 쓱싹 만능 클리너" data-state="fail" data-badge="불합격"
+            data-full="{{ '/assets/images/studio/ep02-sb2.jpg' | relative_url }}"
+            data-title="스토리보드 v2 — 슬러지로 벗겨짐 · 반쯤 닦기"
+            data-note="03·04를 새로 생성했습니다(images 4회). 모델 원본에서 04의 왼쪽 바깥 탄 테두리까지 지워 버려, 03과 픽셀을 맞춰 바깥 검은 고리를 합성으로 복원했습니다. 이어 '묻힌 범위보다 좀 더 넓게 닦이는 것 같다'는 피드백을 받았습니다."
+            data-file="ep-burntpan/storyboard/storyboard_4_v2.png · 2336×1129"
+            data-meta="images 4회 · videos 0회 · 4컷 스토리보드"
+            data-links="">
+            <button class="card-media" type="button" aria-label="크게 보기: 탄냄비 스토리보드 v2">
+              <img src="{{ '/assets/images/studio/ep02-sb2.jpg' | relative_url }}" width="1280" height="619" loading="lazy" decoding="async" alt="탄냄비 스토리보드 v2 — 회갈색 슬러지로 벗겨지고 반쯤 닦인 컷">
+              <span class="badge fail">불합격</span>
+              <span class="zoom-hint" aria-hidden="true">＋</span>
+            </button>
+            <div class="card-body">
+              <h3 class="card-title">스토리보드 v2 — 슬러지로 벗겨짐 · 반쯤 닦기</h3>
+              <p class="card-meta"><code>storyboard_4_v2.png</code><span>images 4회</span><span>스토리보드</span></p>
+              <p class="card-reason">03에서 크림이 탁한 회갈색으로 변하며 탄 때가 벗겨지고 04는 반쯤 닦인 상태 — 다만 닦는 반경이 묻힌 범위보다 넓다는 지적.</p>
+            </div>
+          </article>
+
+          <article class="card" data-tags="board final" data-ep="02 · 생활상회 쓱싹 만능 클리너" data-state="pass" data-badge="통과"
+            data-full="{{ '/assets/images/studio/ep02-sb3.jpg' | relative_url }}"
+            data-title="스토리보드 v3 — 0원 로컬 반경 보정"
+            data-note="AI를 다시 부르지 않고 Pillow로 04의 닦인 타원만 실측 반경(위쪽 157~165px)에 맞게 다시 합성했습니다. '좋아 영상 만들어봐'로 승인받아 03·04 클립만 새로 뽑았습니다."
+            data-file="ep-burntpan/storyboard/storyboard_4_v3.png · 2336×1129"
+            data-meta="images 0회 · AI 0원 로컬 합성 · 4컷 스토리보드"
+            data-links="">
+            <button class="card-media" type="button" aria-label="크게 보기: 탄냄비 스토리보드 v3">
+              <img src="{{ '/assets/images/studio/ep02-sb3.jpg' | relative_url }}" width="1280" height="619" loading="lazy" decoding="async" alt="탄냄비 스토리보드 v3 — 실측 반경에 맞게 좁힌 반쯤 닦인 컷">
+              <span class="badge pass">통과</span>
+              <span class="zoom-hint" aria-hidden="true">＋</span>
+            </button>
+            <div class="card-body">
+              <h3 class="card-title">스토리보드 v3 — 0원 로컬 반경 보정</h3>
+              <p class="card-meta"><code>storyboard_4_v3.png</code><span>images 0회 · AI 0원</span><span>스토리보드</span></p>
+              <p class="card-reason">실제 거품 반경(위쪽 157~165px)에 맞춰 닦인 타원을 좁힘 — 이 시트로 영상 확정.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 03 ================= -->
+    <section class="episode" id="ep03" data-section="ep03">
+      <div class="wrap">
+        <header class="ep-head">
+          <p class="ep-num" aria-hidden="true">03</p>
+          <p class="ep-kicker"><span class="status making">제작 중</span><span>클린더블유 · 거울 물때제거제</span></p>
+          <h2 class="ep-title">클린더블유 거울 물때제거제</h2>
+          <p class="ep-desc">뿌연 욕실 거울 물때에 실제 제품을 스펀지에 짜서 문지르고 닦아내는 에피소드. 지금은 04번 컷을 <strong>마른 수건</strong>으로 닦는 v5를 만드는 중입니다. 유튜브 업로드 전이라 공개 링크는 아직 없습니다.</p>
+          <ul class="ep-info">
+            <li>제작 중 · 마른 수건 v5</li>
+            <li>v1 → v4까지 완성·검수</li>
+            <li>무자막</li>
+            <li>유튜브 업로드 전</li>
+          </ul>
+        </header>
+
+        <div class="grid">
+          <article class="card" data-tags="fail" data-ep="03 · 클린더블유 거울 물때제거제" data-state="fail" data-badge="불합격"
+            data-full="{{ '/assets/images/studio/ep03-v1.jpg' | relative_url }}"
+            data-title="v1 — 거울 속 모르는 얼굴 반사 · 제품 컷 누락"
+            data-note="'ㅋㅋㅋㅋㅋ 여자 얼굴이 누구야?' '어떤 제품 썼는지 나와야지. 다짜고짜 바르면 어떻게 해 ㅋㅋㅋ' — 1차본을 보자마자 나온 두 가지 지적. 실제 제품 사진 컷을 01과 02 사이에 넣고 03의 거울 반사를 지운 v2를 만들었습니다."
+            data-file="ep_cleanw/final.mp4 12.1초 프레임 · 1080×1920"
+            data-meta="ep_cleanw · 22.50초 · 1차본"
+            data-links="">
+            <button class="card-media fit-cover pos-mid" type="button" aria-label="크게 보기: 클린더블유 v1 거울 속 얼굴 반사">
+              <img src="{{ '/assets/images/studio/ep03-v1.jpg' | relative_url }}" width="720" height="1280" loading="lazy" decoding="async" alt="클린더블유 v1 영상 프레임 — 거울 왼쪽에 모르는 사람의 얼굴과 휴대폰이 비침">
+              <span class="badge fail">불합격</span>
+              <span class="zoom-hint" aria-hidden="true">＋</span>
+            </button>
+            <div class="card-body">
+              <h3 class="card-title">v1 — 거울 속 모르는 얼굴 반사 · 제품 컷 누락</h3>
+              <p class="card-meta"><code>ep_cleanw</code><span>22.50초</span><span>1차본</span></p>
+              <p class="card-reason">닦인 거울 틈에 모르는 사람 얼굴과 휴대폰이 비쳤고, 정작 어떤 제품인지 나오지 않았습니다.</p>
+            </div>
+          </article>
+
+          <article class="card" data-tags="board fail" data-ep="03 · 클린더블유 거울 물때제거제" data-state="fail" data-badge="불합격"
+            data-full="{{ '/assets/images/studio/ep03-sb1.jpg' | relative_url }}"
+            data-title="스토리보드 v1 — 원형 위치가 컷마다 어긋남"
+            data-note="01 문제 — 아무리 닦아도 물때 그대로 / 02 제품 → 스펀지에 도포 / 03 거울에 문지르기 / 04 마른 천으로 닦으니 깨끗. 마지막 컷은 '지나간 쪽만 맑아지는' 반쯤 닦기 상태여야 다음 컷과 이어지는데, 문지른 원형 자리까지 맞지 않았습니다."
+            data-file="ep-cleanw/storyboard/storyboard_4.png · 2414×1174"
+            data-meta="4컷 스토리보드 · 캡션 포함 비교 시트"
+            data-links="">
+            <button class="card-media" type="button" aria-label="크게 보기: 클린더블유 스토리보드 v1">
+              <img src="{{ '/assets/images/studio/ep03-sb1.jpg' | relative_url }}" width="1280" height="623" loading="lazy" decoding="async" alt="클린더블유 스토리보드 v1 — 04컷이 완전히 깨끗하고 원형 위치가 어긋남">
+              <span class="badge fail">불합격</span>
+              <span class="zoom-hint" aria-hidden="true">＋</span>
+            </button>
+            <div class="card-body">
+              <h3 class="card-title">스토리보드 v1 — 원형 위치가 컷마다 어긋남</h3>
+              <p class="card-meta"><code>storyboard_4.png</code><span>스토리보드</span></p>
+              <p class="card-reason">04번이 이미 완전히 깨끗하고, 문지른 원형 자리가 03과 04에서 서로 어긋남.</p>
+            </div>
+          </article>
+
+          <article class="card" data-tags="board" data-ep="03 · 클린더블유 거울 물때제거제" data-state="pass" data-badge="통과"
+            data-full="{{ '/assets/images/studio/ep03-sb2.jpg' | relative_url }}"
+            data-title="스토리보드 v2 — 원형 위치 일치 · 반쯤 닦기"
+            data-note="원형 위치 일치, 마른 천으로 반쯤 닦는 중 — 지나간 쪽만 맑아짐. 이때 '유리에 도포하고 나서 물로 씻어버리자, 그러면 거기만 깨끗해지는 거야'라는 아이디어로 04를 물세척으로 바꿨습니다."
+            data-file="ep-cleanw/storyboard/storyboard_4_v2.png · 2414×1174"
+            data-meta="4컷 스토리보드 · v2"
+            data-links="">
+            <button class="card-media" type="button" aria-label="크게 보기: 클린더블유 스토리보드 v2">
+              <img src="{{ '/assets/images/studio/ep03-sb2.jpg' | relative_url }}" width="1280" height="623" loading="lazy" decoding="async" alt="클린더블유 스토리보드 v2 — 원형 위치가 맞고 반쯤 닦인 04컷">
+              <span class="badge pass">통과</span>
+              <span class="zoom-hint" aria-hidden="true">＋</span>
+            </button>
+            <div class="card-body">
+              <h3 class="card-title">스토리보드 v2 — 원형 위치 일치 · 반쯤 닦기</h3>
+              <p class="card-meta"><code>storyboard_4_v2.png</code><span>스토리보드</span></p>
+              <p class="card-reason">03에서 문지른 원형 자리와 04에서 닦이는 위치를 맞추고, 마른 천이 지나간 쪽만 맑아지게.</p>
+            </div>
+          </article>
+
+          <article class="card" data-tags="board fail" data-ep="03 · 클린더블유 거울 물때제거제" data-state="fail" data-badge="불합격"
+            data-full="{{ '/assets/images/studio/ep03-sb3.jpg' | relative_url }}"
+            data-title="스토리보드 v3 — 물세척 1차, 원형 테두리"
+            data-note="도포한 가운데만 깨끗해지는 장면을 샤워기로 헹구는 04를 새로 만들었습니다. 얼굴·휴대폰 반사는 0개였지만 인위적인 원형 테두리와 03 높이 차이가 남아 v4로 다듬었습니다."
+            data-file="ep-cleanw/storyboard/storyboard_4_v3.png · 2414×1174"
+            data-meta="4컷 스토리보드 · v3 (물세척 1차)"
+            data-links="">
+            <button class="card-media" type="button" aria-label="크게 보기: 클린더블유 스토리보드 v3">
+              <img src="{{ '/assets/images/studio/ep03-sb3.jpg' | relative_url }}" width="1280" height="623" loading="lazy" decoding="async" alt="클린더블유 스토리보드 v3 — 샤워기 물세척 04컷에 완벽한 원형 테두리">
+              <span class="badge fail">불합격</span>
+              <span class="zoom-hint" aria-hidden="true">＋</span>
+            </button>
+            <div class="card-body">
+              <h3 class="card-title">스토리보드 v3 — 물세척 1차, 원형 테두리</h3>
+              <p class="card-meta"><code>storyboard_4_v3.png</code><span>스토리보드</span></p>
+              <p class="card-reason">샤워기 물세척으로 바꿨지만 거울에 완벽한 원형 테두리가 남고 물줄기가 대칭 부채꼴.</p>
+            </div>
+          </article>
+
+          <article class="card" data-tags="board final" data-ep="03 · 클린더블유 거울 물때제거제" data-state="pass" data-badge="통과"
+            data-full="{{ '/assets/images/studio/ep03-sb4.jpg' | relative_url }}"
+            data-title="스토리보드 v4 — 불규칙 물세척"
+            data-note="물줄기와 묻은 자리를 불규칙하게 다시 만들어 04번만 새로 뽑았습니다. 원 테두리 0개 · 03 높이 일치 · 얼굴 반사 0개를 확인한 뒤 '응 잘 닦이는 거 맞는 거지?'로 승인받아 ep_cleanw_v4(21.00초)를 조립했습니다."
+            data-file="ep-cleanw/storyboard/storyboard_4_v4.png · 2414×1174"
+            data-meta="4컷 스토리보드 · v4 (불규칙 물세척)"
+            data-links="">
+            <button class="card-media" type="button" aria-label="크게 보기: 클린더블유 스토리보드 v4">
+              <img src="{{ '/assets/images/studio/ep03-sb4.jpg' | relative_url }}" width="1280" height="623" loading="lazy" decoding="async" alt="클린더블유 스토리보드 v4 — 불규칙한 물세척 04컷">
+              <span class="badge pass">통과</span>
+              <span class="zoom-hint" aria-hidden="true">＋</span>
+            </button>
+            <div class="card-body">
+              <h3 class="card-title">스토리보드 v4 — 불규칙 물세척</h3>
+              <p class="card-meta"><code>storyboard_4_v4.png</code><span>스토리보드</span></p>
+              <p class="card-reason">원 테두리 0개 · 03 높이 일치 · 얼굴 반사 0개 — 이 시트로 영상을 승인받았습니다.</p>
+            </div>
+          </article>
+
+          <article class="card" data-tags="final fail" data-ep="03 · 클린더블유 거울 물때제거제" data-state="fail" data-badge="불합격"
+            data-full="{{ '/assets/images/studio/ep03-v4.jpg' | relative_url }}"
+            data-title="ep_cleanw_v4 — 샤워기 물세척 영상"
+            data-note="스토리보드 v4를 그대로 영상으로 뽑은 완성본(21.00초 · 무자막 · 음성 겹침 0건). 확대 시트에서 물줄기가 직선 레이저처럼 보이고 거울에 흰 반사면이 남아, '야 샤워기 뿌리는 게 말도 안 되잖아. 안 될 것 같으면 마른 수건으로 닦는 걸로 바꿔 봐'로 정리됐습니다."
+            data-file="ep_cleanw_v4/sheet.png · 2fps"
+            data-meta="ep_cleanw_v4 · 21.00초 · 1080×1920 · 24fps · 무자막"
+            data-links="">
+            <button class="card-media fit-cover" type="button" aria-label="크게 보기: ep_cleanw_v4 샤워기 물세척 영상">
+              <img src="{{ '/assets/images/studio/ep03-v4.jpg' | relative_url }}" width="1196" height="2636" loading="lazy" decoding="async" alt="ep_cleanw_v4 검수 시트 — 샤워기 물세척 04번 컷 포함">
+              <span class="badge fail">불합격</span>
+              <span class="zoom-hint" aria-hidden="true">＋</span>
+            </button>
+            <div class="card-body">
+              <h3 class="card-title">ep_cleanw_v4 — 샤워기 물세척 영상</h3>
+              <p class="card-meta"><code>ep_cleanw_v4</code><span>21.00초</span><span>무자막</span></p>
+              <p class="card-reason">'야 샤워기 뿌리는 게 말도 안 되잖아' — 레이저 같은 가짜 물줄기와 거울 반사가 한계였습니다.</p>
+            </div>
+          </article>
+
+          <article class="card" data-tags="fail" data-ep="03 · 클린더블유 거울 물때제거제" data-state="wip" data-badge="진행중"
+            data-full="{{ '/assets/images/studio/ep03-v5.jpg' | relative_url }}"
+            data-title="v5 — 마른 수건, 1차에서 거울에 얼굴·팔 반사"
+            data-note="04번 컷만 마른 극세사 수건으로 닦는 장면으로 교체하는 작업입니다. 1·2차 모두 거울 반사가 살짝 남아, 마지막 3차를 반사 완전 금지 프롬프트로 뽑고 있습니다. 완성되면 이 카드를 최종본으로 바꿉니다."
+            data-file="ep-cleanw/v5 a1_check/sheet_2fps.png · 2fps"
+            data-meta="ep_cleanw_v5 · 마른 수건 04번 컷 · 1차(a1)"
+            data-links="">
+            <button class="card-media" type="button" aria-label="크게 보기: v5 마른 수건 1차 검수 시트">
+              <img src="{{ '/assets/images/studio/ep03-v5.jpg' | relative_url }}" width="1280" height="1188" loading="lazy" decoding="async" alt="v5 마른 수건 1차 검수 시트 — 거울 왼쪽에 얼굴과 팔이 비침">
+              <span class="badge wip">진행중</span>
+              <span class="zoom-hint" aria-hidden="true">＋</span>
+            </button>
+            <div class="card-body">
+              <h3 class="card-title">v5 — 마른 수건, 1차에서 거울에 얼굴·팔 반사</h3>
+              <p class="card-meta"><code>ep_cleanw_v5</code><span>마른 수건 1차</span><span>진행 중</span></p>
+              <p class="card-reason">수건이 거품을 쓱 훑는 움직임은 좋았지만 거울에 얼굴·팔이 비쳐 불합격 — 반사 금지 프롬프트로 3차 진행 중.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 04 ================= -->
+    <section class="episode" id="ep04" data-section="ep04">
+      <div class="wrap">
+        <header class="ep-head">
+          <p class="ep-num" aria-hidden="true">04</p>
+          <p class="ep-kicker"><span class="status soon">진행 예정</span><span>리본제이 · 360도 회전 냉장고 턴테이블</span></p>
+          <h2 class="ep-title">리본제이 360도 회전 냉장고 턴테이블</h2>
+          <p class="ep-desc">냉장고 안쪽 소스병이 앞병에 걸리는 문제를, 투명 회전 트레이 하나로 앞으로 돌려 꺼내는 에피소드. 4컷 스토리보드와 클립 3/4까지 끝냈고, 04번 컷과 조립을 기다리고 있습니다.</p>
+          <ul class="ep-info">
+            <li>진행 예정</li>
+            <li>스토리보드 4/4</li>
+            <li>클립 3/4 완료</li>
+            <li>04번 컷 · 음성 · 조립 대기</li>
+          </ul>
+        </header>
+
+        <div class="grid">
+          <article class="card" data-tags="board" data-ep="04 · 리본제이 360도 회전 냉장고 턴테이블" data-state="wip" data-badge="진행중"
+            data-full="{{ '/assets/images/studio/ep04-sb.jpg' | relative_url }}"
+            data-title="스토리보드 4컷 — 클립 3/4 완료"
+            data-note="냉장고 안쪽 소스병이 앞병에 걸리는 문제 → 투명 회전 트레이 설치 → 소스·잼병 앞뒤 정리 → 돌리면 딸기잼이 앞으로. 01~03 클립은 2fps 검수 통과, 04번 컷(videos)과 음성 4문장·조립이 남았습니다."
+            data-file="ep-fridge-turn/storyboard/storyboard_4.png · 3074×1464"
+            data-meta="4컷 스토리보드 · 클립 3/4 · 720×1280 · 24fps"
+            data-links="">
+            <button class="card-media" type="button" aria-label="크게 보기: 냉장고 턴테이블 스토리보드 4컷">
+              <img src="{{ '/assets/images/studio/ep04-sb.jpg' | relative_url }}" width="1280" height="610" loading="lazy" decoding="async" alt="냉장고 턴테이블 스토리보드 4컷 — 문제, 제품 설치, 정리, 회전해서 꺼내기">
+              <span class="badge wip">진행중</span>
+              <span class="zoom-hint" aria-hidden="true">＋</span>
+            </button>
+            <div class="card-body">
+              <h3 class="card-title">스토리보드 4컷 — 클립 3/4 완료</h3>
+              <p class="card-meta"><code>storyboard_4.png</code><span>스토리보드</span><span>진행 예정</span></p>
+              <p class="card-reason">스토리보드는 4컷 모두 완성, 클립은 3/4까지 통과 — 일일 한도로 04번 컷과 조립 대기 중.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= archive ================= -->
+    <section class="archive" id="archive" data-section="archive">
+      <div class="wrap">
+        <header class="ep-head">
+          <p class="ep-num" aria-hidden="true">A</p>
+          <p class="ep-kicker"><span class="status">아카이브</span><span>EP.1 – 5 · 2026-12-22</span></p>
+          <h2 class="ep-title">초기 AI 밈 실험 (Ep.1~5)</h2>
+          <p class="ep-desc">채널을 처음 열었을 때는 AI에게 별별 일을 시켜 보는 영어 밈 숏츠를 만들었습니다. 지금의 제품 홍보 숏츠와는 다른 시기지만, 채널 이름과 형식이 여기서 출발했습니다.</p>
+        </header>
+
+        <ul class="arc-list">
+          <li class="arc-item">
+            <p class="arc-ep">Ep. 1</p>
+            <div>
+              <h3 class="arc-title">I Made AI Do the Angry Mom Scolding 😤</h3>
+              <p class="arc-desc">AI에게 화난 엄마의 잔소리를 시켜 본 첫 실험 — 붙인 제품 없음.</p>
+            </div>
+            <p class="arc-links"><a class="btn" href="https://youtube.com/shorts/lgxYOskQ3fU" target="_blank" rel="noopener">숏츠 보기</a></p>
+          </li>
+          <li class="arc-item">
+            <p class="arc-ep">Ep. 2</p>
+            <div>
+              <h3 class="arc-title">I Made AI Translate Cat Talk 😼</h3>
+              <p class="arc-desc">AI의 고양이 통역이 처참하게 실패한 그 고양이에게 붙인 장난감 — 딩동펫 고양이 컬러풀 낚싯대 8종 세트.</p>
+            </div>
+            <p class="arc-links">
+              <a class="btn" href="https://youtube.com/shorts/NtZmWllHAbM" target="_blank" rel="noopener">숏츠 보기</a>
+              <a class="btn" href="https://link.coupang.com/a/jGwVroWIge" target="_blank" rel="nofollow sponsored noopener">쿠팡에서 보기</a>
+            </p>
+          </li>
+          <li class="arc-item">
+            <p class="arc-ep">Ep. 3</p>
+            <div>
+              <h3 class="arc-title">I Made AI Cook Instant Ramen 🍜</h3>
+              <p class="arc-desc">AI 로봇이 라면을 끓이다 멘붕한 그 냄비를 구해 줄 주방 도구 — 유피트 주방용 다목적 스테인리스 304 냄비 집게.</p>
+            </div>
+            <p class="arc-links">
+              <a class="btn" href="https://youtube.com/shorts/gP44UVh-EPs" target="_blank" rel="noopener">숏츠 보기</a>
+              <a class="btn" href="https://link.coupang.com/a/jGAKs2hZQG" target="_blank" rel="nofollow sponsored noopener">쿠팡에서 보기</a>
+            </p>
+          </li>
+          <li class="arc-item">
+            <p class="arc-ep">Ep. 4</p>
+            <div>
+              <h3 class="arc-title">I Made AI Wake Me Up Instead of an Alarm ⏰</h3>
+              <p class="arc-desc">AI 로봇이 알람 대신 나를 깨우려다 멘붕한 아침에 어울리는 무소음 메탈 아날로그 탁상 알람시계 — 센담.</p>
+            </div>
+            <p class="arc-links">
+              <a class="btn" href="https://youtube.com/shorts/ZZHsOrBOoEw" target="_blank" rel="noopener">숏츠 보기</a>
+              <a class="btn" href="https://link.coupang.com/a/jGCVvaFIIu" target="_blank" rel="nofollow sponsored noopener">쿠팡에서 보기</a>
+            </p>
+          </li>
+          <li class="arc-item">
+            <p class="arc-ep">Ep. 5</p>
+            <div>
+              <h3 class="arc-title">I Made AI Ride a Robot Vacuum to Clean 🧹</h3>
+              <p class="arc-desc">AI 로봇이 로봇청소기를 타고 거실을 청소하다 텀블링한 그 거실에 어울리는 실리콘 빗자루 — 쓰리잘비 기본형 다용도 실리콘 빗자루.</p>
+            </div>
+            <p class="arc-links">
+              <a class="btn" href="https://youtube.com/shorts/Y1UecbyXkYg" target="_blank" rel="noopener">숏츠 보기</a>
+              <a class="btn" href="https://link.coupang.com/a/jGFgGryHro" target="_blank" rel="nofollow sponsored noopener">쿠팡에서 보기</a>
+            </p>
+          </li>
+        </ul>
+
+        <div class="note-box">
+          <h3>기록으로만 남긴 것 — 빗자루 v16과 채널 이름</h3>
+          <p>채널은 2026-12-22 <strong>숏폼세상</strong>으로 열어 <strong>Weird AI Tests</strong>로 이름을 바꿨다가, 2026-12-23 <strong>하루의 발견</strong>(<code>@haru-discovery</code>)으로 다시 리브랜딩했습니다. Ep.1~5 제목의 <code>Weird AI Tests</code>는 그때의 이름입니다.</p>
+          <p>빗자루 v16은 2026-12-23에 공개 업로드했다가 같은 날 비공개로 돌렸습니다(전 조회수 129회). 링크 없이 기록만 남깁니다. 지금 공개된 빗자루 영상은 위 <strong>01</strong>의 <code>demo_broom_v3</code>입니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= principles ================= -->
+    <section class="principles" id="principles">
+      <div class="wrap">
+        <p class="kicker">HOW IT&rsquo;S MADE</p>
+        <h2>적은 크레딧으로 한 번에 뽑는<br>저비용 5원칙</h2>
+        <ol class="rules">
+          <li>
+            <span class="rn">RULE 01</span>
+            <h3>1컷 1동작 · 단거리</h3>
+            <p>한 컷에 동작은 하나만. 멀리 밀기보다 짧게 나눠 뽑습니다.</p>
+          </li>
+          <li>
+            <span class="rn">RULE 02</span>
+            <h3>시작 프레임에서 90% 확정</h3>
+            <p>첫 장면 사진을 먼저 검수해 영상을 뽑기 전에 결과를 거의 정합니다.</p>
+          </li>
+          <li>
+            <span class="rn">RULE 03</span>
+            <h3>ffmpeg 0원 편집</h3>
+            <p>컷·간격·클로즈업·음성 정렬은 ffmpeg와 Pillow로 처리합니다.</p>
+          </li>
+          <li>
+            <span class="rn">RULE 04</span>
+            <h3>4원칙 자체 검수</h3>
+            <p>양·형태 보존 / 배경 고정 / 동작 자연스러움 / 결과 증명. 하나라도 걸리면 다시 뽑습니다.</p>
+          </li>
+          <li>
+            <span class="rn">RULE 05</span>
+            <h3>TTS 선측정 · 3회 캡</h3>
+            <p>음성은 ffprobe로 길이를 먼저 재고 3회 안에 캡니다.</p>
+          </li>
+        </ol>
+        <div class="band-actions">
+          <a class="btn solid" href="https://www.youtube.com/@haru-discovery" target="_blank" rel="noopener">유튜브 @haru-discovery</a>
+          <a class="btn" href="{{ '/picks/' | relative_url }}">오늘의 추천 아이템 <span class="tag">/PICKS/</span></a>
+          <a class="btn" href="{{ '/' | relative_url }}">멘보91 블로그</a>
+        </div>
+        <p class="disclosure">이 페이지의 쿠팡 상품 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap foot-inner">
+      <p class="foot-brand">하루의 발견 스튜디오 · 멘보91</p>
+      <nav class="foot-links" aria-label="바로가기">
+        <a href="{{ '/' | relative_url }}">블로그 홈</a>
+        <a href="{{ '/picks/' | relative_url }}">오늘의 추천 아이템</a>
+        <a href="https://www.youtube.com/@haru-discovery" target="_blank" rel="noopener">유튜브</a>
+      </nav>
+    </div>
+  </footer>
+
+  <div class="lb" id="lightbox" hidden>
+    <div class="lb-backdrop" data-close></div>
+    <div class="lb-dialog" role="dialog" aria-modal="true" aria-labelledby="lb-title">
+      <div class="lb-media" id="lb-media">
+        <img id="lb-img" src="" alt="">
+        <span class="lb-zoom-note" aria-hidden="true">이미지 클릭 → 원본 크기</span>
+      </div>
+      <button class="lb-close" type="button" aria-label="닫기" data-close>&times;</button>
+      <div class="lb-info">
+        <p class="lb-eyebrow"><span id="lb-ep"></span><span class="badge" id="lb-badge"></span></p>
+        <h3 class="lb-title" id="lb-title"></h3>
+        <p class="lb-note" id="lb-note"></p>
+        <dl class="lb-meta" id="lb-meta"></dl>
+        <div class="lb-links" id="lb-links"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var pills = Array.prototype.slice.call(document.querySelectorAll('.pill'));
+      var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
+      var sections = Array.prototype.slice.call(document.querySelectorAll('.episode'));
+      var statusEl = document.getElementById('filter-status');
+
+      function tagsOf(card) {
+        return (' ' + (card.getAttribute('data-tags') || '') + ' ').split(/\s+/).filter(Boolean);
+      }
+
+      // filter counts
+      var counts = { all: cards.length, open: 0, final: 0, board: 0, fail: 0 };
+      cards.forEach(function (c) {
+        tagsOf(c).forEach(function (t) { if (counts.hasOwnProperty(t)) counts[t]++; });
+      });
+      pills.forEach(function (p) {
+        var f = p.getAttribute('data-filter');
+        var sp = p.querySelector('.cnt');
+        if (sp) sp.textContent = counts[f] || 0;
+      });
+
+      function applyFilter(f) {
+        var shown = 0;
+        cards.forEach(function (c) {
+          var match = (f === 'all') || tagsOf(c).indexOf(f) !== -1;
+          c.hidden = !match;
+          if (match) shown++;
+        });
+        sections.forEach(function (s) {
+          s.hidden = !s.querySelector('.card:not([hidden])');
+        });
+        if (statusEl) statusEl.textContent = shown + ' / ' + cards.length + '컷';
+      }
+
+      pills.forEach(function (p) {
+        p.addEventListener('click', function () {
+          pills.forEach(function (x) {
+            x.classList.remove('is-active');
+            x.setAttribute('aria-selected', 'false');
+          });
+          p.classList.add('is-active');
+          p.setAttribute('aria-selected', 'true');
+          applyFilter(p.getAttribute('data-filter'));
+        });
+      });
+      applyFilter('all');
+
+      // tab scrollspy
+      var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+      var spyTargets = tabs.map(function (t) { return document.getElementById(t.getAttribute('data-tab')); }).filter(Boolean);
+      function setActiveTab(id) {
+        tabs.forEach(function (t) {
+          t.classList.toggle('is-active', t.getAttribute('data-tab') === id);
+        });
+      }
+      if ('IntersectionObserver' in window && spyTargets.length) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting) setActiveTab(e.target.id);
+          });
+        }, { rootMargin: '-35% 0px -60% 0px', threshold: 0 });
+        spyTargets.forEach(function (s) { io.observe(s); });
+      }
+
+      // lightbox
+      var lb = document.getElementById('lightbox');
+      var lbMedia = document.getElementById('lb-media');
+      var lbImg = document.getElementById('lb-img');
+      var lbEp = document.getElementById('lb-ep');
+      var lbBadge = document.getElementById('lb-badge');
+      var lbTitle = document.getElementById('lb-title');
+      var lbNote = document.getElementById('lb-note');
+      var lbMeta = document.getElementById('lb-meta');
+      var lbLinks = document.getElementById('lb-links');
+      var lastTrigger = null;
+
+      function openLightbox(btn) {
+        var card = btn.closest('.card');
+        if (!card) return;
+        lastTrigger = btn;
+        var img = card.querySelector('img');
+        lbImg.src = card.getAttribute('data-full') || (img ? img.src : '');
+        lbImg.alt = img ? img.alt : '';
+        lbEp.textContent = card.getAttribute('data-ep') || '';
+        lbBadge.textContent = card.getAttribute('data-badge') || '';
+        lbBadge.className = 'badge ' + (card.getAttribute('data-state') || '');
+        lbTitle.textContent = card.getAttribute('data-title') || '';
+        lbNote.textContent = card.getAttribute('data-note') || '';
+
+        lbMeta.textContent = '';
+        var rows = [
+          ['파일', card.getAttribute('data-file') || ''],
+          ['기록', card.getAttribute('data-meta') || '']
+        ];
+        rows.forEach(function (r) {
+          if (!r[1]) return;
+          var wrap = document.createElement('div');
+          var dt = document.createElement('dt');
+          var dd = document.createElement('dd');
+          dt.textContent = r[0];
+          dd.textContent = r[1];
+          wrap.appendChild(dt);
+          wrap.appendChild(dd);
+          lbMeta.appendChild(wrap);
+        });
+
+        lbLinks.textContent = '';
+        (card.getAttribute('data-links') || '').split(';').forEach(function (part) {
+          if (!part) return;
+          var p = part.split('|');
+          if (p.length < 2) return;
+          var a = document.createElement('a');
+          a.className = 'btn' + (p[2] === 'yt' ? ' solid' : '');
+          a.href = p[1];
+          a.target = '_blank';
+          a.rel = (p[2] === 'coupang') ? 'nofollow sponsored noopener' : 'noopener';
+          a.textContent = p[0];
+          lbLinks.appendChild(a);
+        });
+
+        lbMedia.classList.remove('zoom');
+        lb.hidden = false;
+        document.body.classList.add('lb-open');
+        var closeBtn = lb.querySelector('.lb-close');
+        if (closeBtn) closeBtn.focus();
+      }
+
+      function closeLightbox() {
+        if (lb.hidden) return;
+        lb.hidden = true;
+        lbMedia.classList.remove('zoom');
+        document.body.classList.remove('lb-open');
+        lbImg.src = '';
+        if (lastTrigger) lastTrigger.focus();
+        lastTrigger = null;
+      }
+
+      cards.forEach(function (card) {
+        var btn = card.querySelector('.card-media');
+        if (btn) btn.addEventListener('click', function () { openLightbox(btn); });
+      });
+      lb.addEventListener('click', function (e) {
+        if (e.target.closest('[data-close]')) closeLightbox();
+      });
+      lbImg.addEventListener('click', function (e) {
+        e.stopPropagation();
+        lbMedia.classList.toggle('zoom');
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !lb.hidden) closeLightbox();
+      });
+    })();
+  </script>
+</body>
+</html>

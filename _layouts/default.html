@@ -36,6 +36,7 @@
         {% for cat in site.data.categories %}
         <a class="nav-link{% if page.category_slug == cat.slug or page.nav_section == cat.slug %} is-active{% endif %}" href="{{ cat.url | relative_url }}">{{ cat.name }}</a>
         {% endfor %}
+        <a class="nav-link{% if page.url == '/studio/' %} is-active{% endif %}" href="{{ '/studio/' | relative_url }}">스튜디오</a>
       </nav>
     </div>
   </header>

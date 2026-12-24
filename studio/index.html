@@ -916,10 +916,14 @@ description: "유튜브 하루의 발견(@haru-discovery)의 영상 소개와 �
         });
       }
       if ('IntersectionObserver' in window && spyTargets.length) {
+        var visible = {};
         var io = new IntersectionObserver(function (entries) {
-          entries.forEach(function (e) {
-            if (e.isIntersecting) setActiveTab(e.target.id);
+          entries.forEach(function (e) { visible[e.target.id] = e.isIntersecting; });
+          var activeId = null;
+          spyTargets.forEach(function (s) {
+            if (!activeId && visible[s.id]) activeId = s.id;
           });
+          setActiveTab(activeId);
         }, { rootMargin: '-35% 0px -60% 0px', threshold: 0 });
         spyTargets.forEach(function (s) { io.observe(s); });
       }

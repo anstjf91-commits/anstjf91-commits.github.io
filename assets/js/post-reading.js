@@ -6,6 +6,7 @@
   if (!content) return;
 
   var reduceMotion = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  var syncToc = null;
 
   /* ------------------------------------------------------------------
      읽기 진행 막대 (글 본문 .post-content 기준)
@@ -64,6 +65,7 @@
     window.requestAnimationFrame(function () {
       ticking = false;
       updateProgress();
+      if (syncToc) syncToc();
       if (toTop) {
         var scrollTop = window.pageYOffset || document.documentElement.scrollTop || 0;
         toTop.classList.toggle('is-visible', scrollTop > 600);
@@ -197,15 +199,52 @@
     });
   }
 
+  var BAND_TOP = 120; // 고정 헤더(72px) 아래 읽기 시작선
+defineTocObserver();
+
+function defineTocObserver() {
+  var inBand = {};
+  var observer = null;
+
+  function syncActive() {
+    var best = '';
+    for (var i = 0; i < headings.length; i++) {
+      if (inBand[headings[i].id]) best = headings[i].id;
+    }
+    if (best) {
+      setActive(best);
+      return;
+    }
+    // 밴드 안에 제목이 없으면(빠른 점프·짧은 섹션) 밴드 위로 지나간 마지막 제목을 활성화
+    var passed = '';
+    for (var j = 0; j < headings.length; j++) {
+      if (headings[j].el.getBoundingClientRect().top <= BAND_TOP) {
+        passed = headings[j].id;
+      } else {
+        break;
+      }
+    }
+    if (passed) setActive(passed);
+  }
+
   if ('IntersectionObserver' in window) {
-    var observer = new IntersectionObserver(function (entries) {
+    observer = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
-        if (entry.isIntersecting) setActive(entry.target.id);
+        if (entry.isIntersecting) {
+          inBand[entry.target.id] = true;
+        } else {
+          delete inBand[entry.target.id];
+        }
       });
-    }, { rootMargin: '-96px 0px -65% 0px', threshold: 0 });
+      syncActive();
+    }, { rootMargin: '-' + BAND_TOP + 'px 0px -65% 0px', threshold: 0 });
 
     headings.forEach(function (h) {
       observer.observe(h.el);
     });
   }
+
+  syncToc = syncActive;
+  syncActive();
+}
 })();

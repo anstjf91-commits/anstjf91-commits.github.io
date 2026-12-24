@@ -10,14 +10,18 @@ layout: default
   <p class="category-count">글 {{ posts.size }}편</p>
 </section>
 
+{% if posts.size > 0 %}
 <div class="post-grid">
   {% for post in posts %}
     {% include post-card.html post=post %}
   {% endfor %}
 </div>
-
-{% if posts.size == 0 %}
-<p class="empty">아직 이 카테고리에 글이 없습니다. 곧 새로운 글이 올라올 예정입니다.</p>
+{% else %}
+<div class="empty-state">
+  <p class="empty-state-title">이 카테고리에 아직 글이 없어요</p>
+  <p class="empty-state-desc">새 글이 올라오면 이곳에 바로 모여요.</p>
+  <a class="btn btn-primary" href="{{ '/' | relative_url }}">전체 글 보기</a>
+</div>
 {% endif %}
 
 <p class="category-back"><a href="{{ '/' | relative_url }}">&larr; 홈으로 돌아가기</a></p>

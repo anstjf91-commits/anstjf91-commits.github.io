@@ -6,50 +6,68 @@ layout: default
 {% assign chars = page.content | strip_html | strip_newlines | size %}
 {% assign mins = chars | divided_by: 500 | plus: 1 %}
 
-<article class="post">
-  <header class="post-header">
-    {% if cat %}
-    <a class="category-chip" href="{{ cat.url | relative_url }}">{{ cat.name }}</a>
-    {% elsif page.category %}
-    <span class="category-chip">{{ page.category }}</span>
-    {% endif %}
-    <h1 class="post-title">{{ page.title }}</h1>
-    <div class="post-meta">
-      <time datetime="{{ page.date | date: '%Y-%m-%dT%H:%M:%S%z' }}">{{ page.date | date: '%Y년 %m월 %d일' }}</time>
-      <span class="meta-dot" aria-hidden="true">·</span>
-      <span>읽는 시간 약 {{ mins }}분</span>
-    </div>
-  </header>
+<div class="reading-progress" id="reading-progress" role="progressbar" aria-label="읽기 진행률" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="0% 읽음">
+  <span class="reading-progress-bar" id="reading-progress-bar"></span>
+</div>
 
-  <div class="post-content">
-    {{ content }}
+<div class="post-layout">
+  <div class="post-main">
+    <article class="post">
+      <header class="post-header">
+        {% if cat %}
+        <a class="category-chip" href="{{ cat.url | relative_url }}">{{ cat.name }}</a>
+        {% elsif page.category %}
+        <span class="category-chip">{{ page.category }}</span>
+        {% endif %}
+        <h1 class="post-title">{{ page.title }}</h1>
+        <div class="post-meta">
+          <time datetime="{{ page.date | date: '%Y-%m-%dT%H:%M:%S%z' }}">{{ page.date | date: '%Y년 %m월 %d일' }}</time>
+          <span class="meta-dot" aria-hidden="true">·</span>
+          <span>읽는 시간 약 {{ mins }}분</span>
+        </div>
+      </header>
+
+      <div class="post-toc-mobile" id="post-toc-mobile"></div>
+
+      <div class="post-content">
+        {{ content }}
+      </div>
+
+      <footer class="post-footer">
+        {% if page.tags.size > 0 %}
+        <ul class="tag-list" aria-label="태그">
+          {% for tag in page.tags %}
+          <li class="tag">#{{ tag }}</li>
+          {% endfor %}
+        </ul>
+        {% endif %}
+        <div class="post-back">
+          <a href="{{ '/' | relative_url }}">&larr; 전체 글 목록으로</a>
+        </div>
+      </footer>
+    </article>
+
+    <nav class="post-nav" aria-label="이전·다음 글">
+      {% if page.previous %}
+      <a class="post-nav-item" href="{{ page.previous.url | relative_url }}">
+        <span class="post-nav-label">&larr; 이전 글</span>
+        <span class="post-nav-title">{{ page.previous.title }}</span>
+      </a>
+      {% endif %}
+      {% if page.next %}
+      <a class="post-nav-item post-nav-next" href="{{ page.next.url | relative_url }}">
+        <span class="post-nav-label">다음 글 &rarr;</span>
+        <span class="post-nav-title">{{ page.next.title }}</span>
+      </a>
+      {% endif %}
+    </nav>
   </div>
 
-  <footer class="post-footer">
-    {% if page.tags.size > 0 %}
-    <ul class="tag-list" aria-label="태그">
-      {% for tag in page.tags %}
-      <li class="tag">#{{ tag }}</li>
-      {% endfor %}
-    </ul>
-    {% endif %}
-    <div class="post-back">
-      <a href="{{ '/' | relative_url }}">&larr; 전체 글 목록으로</a>
-    </div>
-  </footer>
-</article>
+  <aside class="post-toc" id="post-toc"></aside>
+</div>
 
-<nav class="post-nav" aria-label="이전·다음 글">
-  {% if page.previous %}
-  <a class="post-nav-item" href="{{ page.previous.url | relative_url }}">
-    <span class="post-nav-label">&larr; 이전 글</span>
-    <span class="post-nav-title">{{ page.previous.title }}</span>
-  </a>
-  {% endif %}
-  {% if page.next %}
-  <a class="post-nav-item post-nav-next" href="{{ page.next.url | relative_url }}">
-    <span class="post-nav-label">다음 글 &rarr;</span>
-    <span class="post-nav-title">{{ page.next.title }}</span>
-  </a>
-  {% endif %}
-</nav>
+<button class="to-top" type="button" id="to-top" aria-label="맨 위로">
+  <span aria-hidden="true">&uarr;</span>
+</button>
+
+<script src="{{ '/assets/js/post-reading.js' | relative_url }}" defer></script>

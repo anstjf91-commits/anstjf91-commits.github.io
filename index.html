@@ -14,22 +14,28 @@ description: "AI · 자동화와 맛집 이야기를 담담히 기록하는 블�
   <div class="section-head">
     <h2 class="section-title" id="recent-posts">최근 글</h2>
     <div class="filter-bar" role="tablist" aria-label="카테고리 필터">
-      <button class="filter-btn is-active" type="button" role="tab" aria-selected="true" data-filter="all">전체 <span class="filter-count">{{ site.posts | size }}</span></button>
+      <button class="filter-btn is-active" type="button" role="tab" aria-selected="true" aria-controls="post-grid" data-filter="all" data-label="전체">전체 <span class="filter-count">{{ site.posts | size }}</span></button>
       {% for cat in site.data.categories %}
       {% assign cat_count = site.posts | where: "category_slug", cat.slug | size %}
       {% if cat_count > 0 %}
-      <button class="filter-btn" type="button" role="tab" aria-selected="false" data-filter="{{ cat.slug }}">{{ cat.name }} <span class="filter-count">{{ cat_count }}</span></button>
+      <button class="filter-btn" type="button" role="tab" aria-selected="false" aria-controls="post-grid" data-filter="{{ cat.slug }}" data-label="{{ cat.name }}">{{ cat.name }} <span class="filter-count">{{ cat_count }}</span></button>
       {% endif %}
       {% endfor %}
     </div>
   </div>
+
+  <p class="filter-status" id="filter-status" aria-live="polite">전체 글 {{ site.posts | size }}편</p>
 
   <div class="post-grid" id="post-grid">
     {% for post in site.posts %}
       {% include post-card.html post=post %}
     {% endfor %}
   </div>
-  <p class="empty" id="filter-empty" hidden>이 카테고리에 표시할 글이 없습니다.</p>
+  <div class="empty-state" id="filter-empty" hidden>
+    <p class="empty-state-title">이 카테고리에 표시할 글이 없어요</p>
+    <p class="empty-state-desc">아직 이 카테고리에 올라온 글이 없어요. 다른 카테고리나 전체 글을 둘러보세요.</p>
+    <button class="btn btn-primary" type="button" id="filter-reset">전체 글 보기</button>
+  </div>
 </section>
 
 <section class="home-section" aria-labelledby="categories">
@@ -51,25 +57,93 @@ description: "AI · 자동화와 맛집 이야기를 담담히 기록하는 블�
 
 <script>
   (function () {
+    var filterBar = document.querySelector('.filter-bar');
     var buttons = Array.prototype.slice.call(document.querySelectorAll('.filter-btn'));
     var cards = Array.prototype.slice.call(document.querySelectorAll('#post-grid .post-card'));
     var empty = document.getElementById('filter-empty');
+    var status = document.getElementById('filter-status');
+    var reset = document.getElementById('filter-reset');
+    if (!buttons.length) return;
+
+    function labelOf(btn) {
+      return btn.getAttribute('data-label') || btn.textContent.trim();
+    }
+
+    function enterCard(card, index) {
+      card.classList.remove('is-entering');
+      void card.offsetWidth;
+      card.style.animationDelay = Math.min(index, 9) * 28 + 'ms';
+      card.classList.add('is-entering');
+    }
+
+    function applyFilter(btn, animate) {
+      buttons.forEach(function (b) {
+        var on = (b === btn);
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+        b.tabIndex = on ? 0 : -1;
+      });
+      var f = btn.getAttribute('data-filter');
+      var shown = 0;
+      cards.forEach(function (card) {
+        var match = (f === 'all' || card.getAttribute('data-category') === f);
+        card.hidden = !match;
+        if (match) {
+          if (animate) enterCard(card, shown);
+          shown++;
+        } else {
+          card.classList.remove('is-entering');
+          card.style.animationDelay = '';
+        }
+      });
+      if (empty) empty.hidden = shown !== 0;
+      if (status) status.textContent = labelOf(btn) + ' 글 ' + shown + '편';
+    }
+
     buttons.forEach(function (btn) {
+      btn.tabIndex = btn.classList.contains('is-active') ? 0 : -1;
       btn.addEventListener('click', function () {
-        buttons.forEach(function (b) {
-          b.classList.remove('is-active');
-          b.setAttribute('aria-selected', 'false');
-        });
-        btn.classList.add('is-active');
-        btn.setAttribute('aria-selected', 'true');
-        var f = btn.getAttribute('data-filter');
-        var shown = 0;
-        cards.forEach(function (card) {
-          var match = (f === 'all' || card.getAttribute('data-category') === f);
-          card.hidden = !match;
-          if (match) shown++;
-        });
-        if (empty) empty.hidden = shown !== 0;
+        applyFilter(btn, true);
+      });
+    });
+
+    if (filterBar) {
+      filterBar.addEventListener('keydown', function (e) {
+        var idx = buttons.indexOf(document.activeElement);
+        if (idx === -1) return;
+        var next = null;
+        if (e.key === 'ArrowRight' || e.key === 'Right') {
+          next = buttons[(idx + 1) % buttons.length];
+        } else if (e.key === 'ArrowLeft' || e.key === 'Left') {
+          next = buttons[(idx - 1 + buttons.length) % buttons.length];
+        } else if (e.key === 'Home') {
+          next = buttons[0];
+        } else if (e.key === 'End') {
+          next = buttons[buttons.length - 1];
+        }
+        if (!next) return;
+        e.preventDefault();
+        next.focus();
+        applyFilter(next, true);
+      });
+    }
+
+    if (reset) {
+      reset.addEventListener('click', function () {
+        var all = buttons.filter(function (b) {
+          return b.getAttribute('data-filter') === 'all';
+        })[0];
+        if (!all) return;
+        applyFilter(all, true);
+        all.focus();
+      });
+    }
+
+    cards.forEach(function (card) {
+      card.addEventListener('animationend', function (e) {
+        if (e.target !== card) return;
+        card.classList.remove('is-entering');
+        card.style.animationDelay = '';
       });
     });
   })();

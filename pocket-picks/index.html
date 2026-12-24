@@ -25,7 +25,13 @@ permalink: /pocket-picks/
     {% endfor %}
   </ul>
   {% else %}
-  <p style="border: 1px dashed #cfc8bb; border-radius: 14px; padding: 28px 22px; color: #777;">첫 추천 아이템을 준비하고 있습니다. 포켓잉글리쉬타운 숏츠와 함께 곧 올라옵니다.</p>
+  <div style="border: 1px dashed #cfc8bb; border-radius: 14px; padding: 28px 22px; background: #faf8f4; color: #777;">
+    <p style="margin: 0 0 18px; line-height: 1.7;">첫 추천 아이템을 준비하고 있습니다. 포켓잉글리쉬타운 숏츠와 함께 곧 올라옵니다.</p>
+    <p style="margin: 0; display: flex; flex-wrap: wrap; gap: 10px;">
+      <a class="btn btn-primary btn-sm" href="https://www.youtube.com/channel/UCwgJ0jUBD_tc510Fon8sDDg" target="_blank" rel="noopener">포켓타운 숏츠 보기</a>
+      <a class="btn btn-ghost btn-sm" href="{{ '/' | relative_url }}">멘보91 홈으로</a>
+    </p>
+  </div>
   {% endif %}
 
   <p style="margin: 36px 0 0; font-size: 0.8rem; color: #888; line-height: 1.6;">이 페이지의 상품 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>

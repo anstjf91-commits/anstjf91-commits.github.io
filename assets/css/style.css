@@ -631,6 +631,19 @@ button {
   box-shadow: var(--shadow-sm);
 }
 
+/* 세로형(4:5) 모션그래픽 GIF — 본문 URL에 캐시버스터(?v=)가 붙은 GIF만 대상.
+   데스크톱에서는 480px 폭으로 제한하고(세로로 너무 커지지 않게),
+   모바일(640px 이하)에서는 화면 폭에 꽉 차게 보여 준다. 가로형 GIF·일반 이미지는 그대로. */
+@media (min-width: 641px) {
+  .post-content img[src*=".gif?"] {
+    width: 100%;
+    max-width: 480px;
+    max-height: none;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
 .post-content em {
   display: block;
   text-align: center;
@@ -938,6 +951,12 @@ button {
 
   .post-content img {
     max-height: 70vh;
+  }
+
+  .post-content img[src*=".gif?"] {
+    width: 100%;
+    max-width: 100%;
+    max-height: none;
   }
 
   .post-content h2 {

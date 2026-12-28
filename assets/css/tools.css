@@ -87,6 +87,8 @@
   letter-spacing: 0.14em;
   color: var(--accent);
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .tool-grid {

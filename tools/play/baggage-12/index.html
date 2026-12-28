@@ -1,0 +1,1775 @@
+---
+title: "공항에서 3만 원 안 날리기 — 수하물 12종 | 멘보91 놀이터"
+description: "공항 검색대에서 걸리기 전에 수하물 12종을 기내 OK · 위탁 OK · 반입 금지로 분류하는 2D 아케이드. 12종을 다 맞히면 30,000원을 지킵니다. 국토교통부 고시 「항공기 내 반입금지 위해물품」·항공보안365·농림축산검역본부 공개 기준(2026-12-28 확인). 서버 전송 없음, 기록은 이 브라우저에만 저장됩니다."
+permalink: /tools/play/baggage-12/
+---
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>공항에서 3만 원 안 날리기 — 수하물 12종 | 멘보91 놀이터</title>
+<meta name="description" content="공항 검색대에서 걸리기 전에 수하물 12종을 기내 OK · 위탁 OK · 반입 금지로 분류하는 2D 아케이드. 12종을 다 맞히면 30,000원을 지킵니다. 국토교통부 고시 「항공기 내 반입금지 위해물품」·항공보안365·농림축산검역본부 공개 기준(2026-12-28 확인). 서버 전송 없음, 기록은 이 브라우저에만 저장됩니다.">
+<meta name="theme-color" content="#F4F1E8">
+<link rel="canonical" href="https://anstjf91-commits.github.io/tools/play/baggage-12/">
+<meta property="og:title" content="공항에서 3만 원 안 날리기 — 수하물 12종">
+<meta property="og:description" content="수하물 12종을 3개 버튼으로 분류하는 무료 2D 아케이드. 12종을 다 맞히면 30,000원을 지킵니다.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://anstjf91-commits.github.io/tools/play/baggage-12/">
+<meta property="og:site_name" content="오늘 나의 하루는 | 멘보91">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://anstjf91-commits.github.io/assets/images/og/baggage-12-og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-TLZT9T5P9V"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-TLZT9T5P9V');
+</script>
+<style>
+/* ==========================================================================
+   멘보91 놀이터 · BAGGAGE 12
+   Palette / type: @haru.traveldeal · 멘보91 (35mm film paper + Swiss grid)
+   PAPER #F4F1E8 · INK #14161A · SEA #1C3E4E · ACCENT #B0462C
+   ========================================================================== */
+@font-face {
+  font-family: "NotoSansKR";
+  src: url("/assets/fonts/NotoSansKR-VF.ttf?v=20261228") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --paper: #F4F1E8;
+  --paper-2: #FAF8F2;
+  --ink: #14161A;
+  --muted: #5A564D;
+  --line: #CFC8B8;
+  --sea: #1C3E4E;
+  --sea-soft: #DEE8EC;
+  --accent: #B0462C;
+  --accent-soft: #F1DFD8;
+  --ok: #1E5F47;
+  --ok-soft: #DCEBE3;
+  --radius: 10px;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+[hidden] { display: none !important; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "NotoSansKR", "Pretendard", -apple-system, BlinkMacSystemFont,
+    "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Segoe UI", sans-serif;
+  font-weight: 450;
+  font-size: 16px;
+  line-height: 1.5;
+  letter-spacing: -0.02em;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button { font: inherit; color: inherit; }
+button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+.page {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 20px calc(22px + env(safe-area-inset-bottom));
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- topbar ---------- */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 0 12px;
+  border-bottom: 2px solid var(--ink);
+}
+.brand {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-weight: 900;
+  font-size: 16px;
+  letter-spacing: -0.02em;
+}
+.brand small {
+  font-weight: 700;
+  font-size: 10.5px;
+  letter-spacing: 0.16em;
+  color: var(--accent);
+}
+.topbar-meta {
+  font-weight: 700;
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.app { flex: 1; display: flex; flex-direction: column; padding-top: 16px; }
+
+.screen { flex: 1; min-width: 0; }
+
+.eyebrow {
+  margin: 0 0 8px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  color: var(--accent);
+  text-transform: uppercase;
+}
+
+/* ---------- START ---------- */
+.screen-start { display: flex; flex-direction: column; }
+.start-grid { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+.start-hero { min-width: 0; }
+.start-title {
+  margin: 0;
+  font-size: clamp(42px, 12vw, 92px);
+  line-height: 0.97;
+  font-weight: 900;
+  letter-spacing: -0.05em;
+}
+.start-title .hl { color: var(--accent); }
+.title-sub {
+  margin: 8px 0 0;
+  font-size: clamp(18px, 5vw, 24px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--sea);
+}
+.title-sub span { color: var(--muted); font-weight: 600; }
+.hook {
+  margin: 12px 0 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  font-size: clamp(15.5px, 4.3vw, 19px);
+  font-weight: 700;
+  line-height: 1.45;
+  letter-spacing: -0.02em;
+}
+.hook strong { color: var(--accent); font-weight: 900; font-variant-numeric: tabular-nums; }
+
+.start-info { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 12px;
+  border-top: 2px solid var(--ink);
+  border-bottom: 1px solid var(--line);
+}
+.stat { padding: 9px 10px 9px 0; border-right: 1px solid var(--line); min-width: 0; }
+.stat + .stat { padding-left: 12px; }
+.stat:last-child { border-right: 0; }
+.stat b {
+  display: block;
+  font-size: clamp(21px, 6.2vw, 32px);
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  line-height: 1.08;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.stat span {
+  display: block;
+  margin-top: 3px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.steps { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 6px; }
+.steps li {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr);
+  gap: 8px;
+  align-items: start;
+  font-size: 13.5px;
+  font-weight: 550;
+  line-height: 1.42;
+}
+.steps b {
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  padding-top: 2px;
+}
+.steps em {
+  font-style: normal;
+  font-weight: 800;
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 0 5px;
+  white-space: nowrap;
+}
+
+.cta-wrap { margin-top: auto; padding-top: 12px; }
+.best-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0 0 8px;
+  font-size: 12.5px;
+  font-weight: 650;
+  color: var(--muted);
+}
+.best-line strong {
+  color: var(--ink);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.btn-primary {
+  appearance: none;
+  width: 100%;
+  min-height: 58px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 800;
+  font-size: 18px;
+  letter-spacing: -0.02em;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 20px;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.08s ease;
+}
+.btn-primary:hover { background: var(--sea); }
+.btn-primary:active { transform: translateY(1px); }
+.btn-primary .arrow { font-size: 20px; line-height: 1; }
+
+.source-note {
+  margin: 10px 0 0;
+  font-size: 10.5px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+/* ---------- PLAY ---------- */
+.screen-play { display: flex; flex-direction: column; }
+
+.hud {
+  display: grid;
+  grid-template-columns: auto minmax(60px, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  padding: 0 2px 8px;
+}
+.hud-count, .hud-score { display: flex; align-items: baseline; gap: 4px; white-space: nowrap; }
+.hud .lbl {
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+.hud b {
+  font-size: 20px;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+.hud-count .tot { font-size: 12px; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
+.hud-score b { transition: color 0.2s ease; }
+.hud-score b.is-pop { color: var(--ok); }
+.hud-score b.is-drop { color: var(--accent); }
+
+.hud-timer {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--line);
+  overflow: hidden;
+}
+.hud-timer i {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: var(--ink);
+  border-radius: 3px;
+  transition: background 0.2s ease;
+}
+
+.stage-wrap {
+  position: relative;
+  height: clamp(228px, 34dvh, 330px);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--paper);
+  box-shadow: 0 16px 34px -26px rgba(20, 22, 26, 0.45);
+}
+#stage { display: block; width: 100%; height: 100%; }
+
+.quiz-col { min-width: 0; }
+
+.item-card { margin-top: 10px; }
+.item-tags { display: flex; align-items: center; gap: 6px; min-height: 22px; }
+.item-tag {
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: var(--paper);
+  background: var(--sea);
+  padding: 2px 7px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+.item-no {
+  margin-left: auto;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.item-name {
+  margin: 3px 0 0;
+  font-size: clamp(25px, 7.2vw, 34px);
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  line-height: 1.12;
+}
+.item-spec { margin: 3px 0 0; font-size: 13px; font-weight: 600; color: var(--muted); }
+
+.answers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+}
+.ans {
+  appearance: none;
+  cursor: pointer;
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--ink);
+  border-radius: 8px;
+  padding: 8px 8px 10px;
+  min-height: 78px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  min-width: 0;
+  transition: transform 0.08s ease, background 0.15s ease, box-shadow 0.15s ease;
+}
+.ans kbd {
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 0 5px;
+  line-height: 1.5;
+  margin-bottom: 4px;
+}
+.ans b {
+  font-size: clamp(14.5px, 4.1vw, 17px);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+.ans span { font-size: 11px; font-weight: 650; color: var(--muted); white-space: nowrap; }
+.ans-cabin { border-top-color: var(--sea); }
+.ans-check { border-top-color: var(--ink); }
+.ans-ban { border-top-color: var(--accent); }
+.ans:hover:not(:disabled) { background: #fff; transform: translateY(-1px); }
+.ans:active:not(:disabled) { transform: translateY(1px); }
+.ans:disabled { cursor: default; }
+.ans.is-chosen { box-shadow: inset 0 0 0 2px var(--ink); }
+.ans.is-correct,
+.ans.is-right-answer {
+  border-color: var(--ok);
+  background: var(--ok-soft);
+  box-shadow: inset 0 0 0 2px var(--ok);
+}
+.ans.is-wrong {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+.ans.is-correct kbd, .ans.is-right-answer kbd { background: var(--ok); border-color: var(--ok); color: var(--paper); }
+.ans.is-wrong kbd { background: var(--accent); border-color: var(--accent); color: var(--paper); }
+.ans.is-correct span, .ans.is-right-answer span { color: var(--ok); }
+.ans.is-wrong span { color: var(--accent); }
+
+.feedback {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 2px solid var(--ink);
+}
+.fb-head { display: flex; align-items: center; gap: 8px; }
+.fb-verdict {
+  font-size: 12.5px;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: var(--ink);
+  color: var(--paper);
+  white-space: nowrap;
+}
+.feedback.is-ok .fb-verdict { background: var(--ok); }
+.feedback.is-ng .fb-verdict { background: var(--accent); }
+.fb-answer {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--muted);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.fb-line {
+  margin: 7px 0 0;
+  font-size: 15.5px;
+  font-weight: 750;
+  line-height: 1.45;
+  letter-spacing: -0.02em;
+}
+.fb-basis { margin: 5px 0 0; font-size: 11px; line-height: 1.5; color: var(--muted); }
+.btn-next {
+  appearance: none;
+  position: relative;
+  overflow: hidden;
+  margin-top: 9px;
+  width: 100%;
+  min-height: 46px;
+  border-radius: 8px;
+  border: 1px solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+  font-weight: 800;
+  font-size: 15px;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.btn-next:hover { background: var(--ink); color: var(--paper); }
+.btn-next i {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 3px;
+  width: 100%;
+  background: var(--accent);
+  transform-origin: left center;
+}
+
+/* ---------- RESULT ---------- */
+.screen-result { display: flex; flex-direction: column; }
+.result-grid { display: flex; flex-direction: column; min-width: 0; }
+.res-head {
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-weight: 900;
+  letter-spacing: -0.05em;
+  line-height: 1;
+}
+.res-head span { font-size: clamp(72px, 21vw, 128px); font-variant-numeric: tabular-nums; }
+.res-head small { font-size: clamp(26px, 7vw, 40px); color: var(--muted); font-weight: 800; letter-spacing: -0.03em; }
+.res-head em {
+  font-style: normal;
+  font-size: clamp(16px, 4.6vw, 22px);
+  font-weight: 800;
+  color: var(--sea);
+  letter-spacing: -0.02em;
+  margin-left: 2px;
+}
+.res-sub {
+  margin: 10px 0 0;
+  padding-top: 12px;
+  border-top: 2px solid var(--ink);
+  font-size: clamp(16px, 4.4vw, 19px);
+  font-weight: 700;
+  line-height: 1.45;
+}
+.res-sub b { font-weight: 900; font-variant-numeric: tabular-nums; }
+.res-sub .money { color: var(--accent); font-size: clamp(20px, 5.6vw, 26px); letter-spacing: -0.03em; }
+.res-record {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.res-record strong { color: var(--ink); }
+.res-record.is-new { color: var(--accent); }
+.res-record.is-new strong { color: var(--accent); }
+
+.res-break { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.res-break .chip {
+  font-size: 11.5px;
+  font-weight: 800;
+  padding: 4px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--paper-2);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.res-break .chip-cabin { border-color: var(--sea); color: var(--sea); }
+.res-break .chip-check { border-color: var(--ink); color: var(--ink); }
+.res-break .chip-ban { border-color: var(--accent); color: var(--accent); }
+
+.result-actions { margin-top: 14px; display: grid; gap: 8px; }
+.btn-ghost {
+  appearance: none;
+  width: 100%;
+  min-height: 50px;
+  border-radius: 8px;
+  border: 1px solid var(--ink);
+  background: var(--paper-2);
+  color: var(--ink);
+  font-weight: 800;
+  font-size: 15.5px;
+  letter-spacing: -0.02em;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  transition: background 0.15s ease;
+}
+.btn-ghost:hover { background: #fff; }
+.btn-ghost .caret { font-size: 13px; transition: transform 0.2s ease; }
+.btn-ghost[aria-expanded="true"] .caret { transform: rotate(180deg); }
+.btn-primary.is-retry { min-height: 54px; font-size: 17px; }
+.result-hub {
+  margin-top: 12px;
+  align-self: flex-start;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--sea);
+  text-underline-offset: 3px;
+}
+
+.checklist { list-style: none; margin: 14px 0 0; padding: 0; border-top: 2px solid var(--ink); }
+.cl-row { padding: 11px 0 12px; border-bottom: 1px solid var(--line); }
+.cl-row.is-miss { border-left: 3px solid var(--accent); padding-left: 10px; margin-left: -13px; padding-right: 3px; }
+.cl-top { display: flex; align-items: center; gap: 7px; min-width: 0; }
+.cl-no { font-size: 11px; font-weight: 800; color: var(--muted); letter-spacing: 0.08em; font-variant-numeric: tabular-nums; flex: none; }
+.cl-name { font-size: 15.5px; font-weight: 900; letter-spacing: -0.03em; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cl-chip {
+  margin-left: auto;
+  flex: none;
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 4px;
+  color: var(--paper);
+  white-space: nowrap;
+}
+.cl-chip.cl-cabin { background: var(--sea); }
+.cl-chip.cl-check { background: var(--ink); }
+.cl-chip.cl-ban { background: var(--accent); }
+.cl-line { margin: 5px 0 0; font-size: 13.5px; font-weight: 600; line-height: 1.45; }
+.cl-meta { margin: 3px 0 0; font-size: 11px; color: var(--muted); line-height: 1.5; }
+.cl-meta b { color: var(--accent); font-weight: 800; }
+
+/* ---------- footer ---------- */
+.foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 14px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+  font-size: 10.5px;
+  font-weight: 650;
+  letter-spacing: 0.01em;
+  color: var(--muted);
+}
+.foot span { min-width: 0; }
+.foot span:last-child { text-align: right; white-space: nowrap; }
+
+/* ---------- Desktop / wide ---------- */
+@media (min-width: 900px) {
+  .page { padding: 0 36px 26px; }
+  .topbar { padding: 20px 0 14px; }
+  .app { padding-top: 30px; }
+  .foot { margin-top: 18px; padding-top: 10px; }
+  .eyebrow { margin: 0 0 12px; }
+  .stat { padding: 11px 10px 11px 0; }
+  .steps { margin: 20px 0 0; gap: 10px; }
+  .steps li { font-size: 15px; line-height: 1.45; }
+  .cta-wrap { padding-top: 24px; }
+  .source-note { margin: 12px 0 0; font-size: 11px; line-height: 1.55; }
+  .stage-wrap { height: min(56dvh, 470px); }
+  .item-card { margin-top: 0; }
+  .answers { margin-top: 18px; }
+  .ans { min-height: 62px; }
+  .title-sub { margin: 18px 0 0; }
+  .hook { margin: 26px 0 0; padding-top: 18px; }
+  .stat-grid { margin-top: 6px; }
+
+  .start-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
+    gap: 56px;
+    align-items: stretch;
+  }
+  .start-hero { padding-top: 6px; }
+  .start-title { font-size: clamp(76px, 7.8vw, 112px); }
+  .title-sub { font-size: 26px; margin-top: 18px; }
+  .hook { font-size: 20px; margin-top: 26px; padding-top: 18px; }
+  .start-info { padding-top: 6px; }
+  .stat-grid { margin-top: 6px; }
+  .stat b { font-size: 36px; }
+  .stat span { font-size: 12.5px; }
+  .steps { gap: 10px; margin-top: 20px; }
+  .steps li { font-size: 15px; grid-template-columns: 30px minmax(0, 1fr); }
+  .cta-wrap { padding-top: 24px; }
+  .btn-primary { min-height: 62px; font-size: 19px; }
+
+  .screen-play {
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+    gap: 40px;
+    align-items: start;
+  }
+  .stage-col { min-width: 0; }
+  .stage-wrap { height: min(56dvh, 470px); }
+  .hud { padding-bottom: 10px; }
+  .hud b { font-size: 22px; }
+  .quiz-col { padding-top: 4px; }
+  .item-card { margin-top: 0; }
+  .item-name { font-size: 44px; }
+  .item-spec { font-size: 14px; }
+  .answers { grid-template-columns: 1fr; gap: 9px; margin-top: 18px; }
+  .ans {
+    display: grid;
+    grid-template-columns: 30px minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 8px;
+    min-height: 62px;
+    padding: 0 16px;
+  }
+  .ans kbd { margin-bottom: 0; justify-self: start; font-size: 11px; }
+  .ans b { font-size: 19px; }
+  .ans span { font-size: 12px; justify-self: end; }
+  .feedback { margin-top: 16px; padding-top: 14px; }
+  .fb-line { font-size: 18px; }
+  .fb-basis { font-size: 11.5px; }
+  .btn-next { min-height: 48px; font-size: 15.5px; }
+
+  .result-grid { max-width: 760px; }
+  .res-head span { font-size: 128px; }
+  .result-actions { grid-template-columns: 1fr 1fr; margin-top: 18px; }
+  .result-actions .btn-ghost { min-height: 56px; }
+  .checklist { margin-top: 18px; }
+  .cl-line { font-size: 14.5px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
+</style>
+</head>
+<body data-screen="start">
+<div class="page">
+  <header class="topbar">
+    <div class="brand">멘보91 <small>PLAY · 01</small></div>
+    <div class="topbar-meta">무료 · 설치 없음 · 0원</div>
+  </header>
+
+  <main class="app" id="app">
+
+    <!-- ================= START ================= -->
+    <section class="screen screen-start" id="screen-start" aria-labelledby="start-title">
+      <div class="start-grid">
+        <div class="start-hero">
+          <p class="eyebrow">수하물 분류 아케이드</p>
+          <h1 class="start-title" id="start-title">공항에서<br><span class="hl">3만 원</span><br>안 날리기</h1>
+          <p class="title-sub">— 수하물 12종 <span>· 30초 한 판</span></p>
+          <p class="hook">12종을 모두 맞히면 <strong>30,000원</strong>을 지킨다.<br>틀린 품목은 <strong>2,500원</strong>씩 잃는다.</p>
+        </div>
+        <div class="start-info">
+          <div class="stat-grid" aria-label="게임 숫자">
+            <div class="stat"><b>12종</b><span>수하물</span></div>
+            <div class="stat"><b>4·4·4</b><span>기내·위탁·금지</span></div>
+            <div class="stat"><b>2,500원</b><span>한 품목당</span></div>
+          </div>
+          <ol class="steps">
+            <li><b>01</b><span>수하물이 하늘에서 검색대 위로 내려온다. 한 품목당 6초.</span></li>
+            <li><b>02</b><span><em>기내 OK</em> <em>위탁 OK</em> <em>반입 금지</em> 중 하나를 누른다. 키보드 <em>1·2·3</em>.</span></li>
+            <li><b>03</b><span>맞히면 해설 한 줄과 함께 2,500원이 쌓인다. 끝나면 12종 체크리스트가 남는다.</span></li>
+          </ol>
+          <div class="cta-wrap">
+            <p class="best-line"><span>최고 기록</span><strong id="start-best">아직 기록 없음</strong></p>
+            <button class="btn-primary" id="btn-start" type="button">
+              <span>12종 분류 시작</span><span class="arrow" aria-hidden="true">→</span>
+            </button>
+            <p class="source-note">기준: 국토교통부 고시 「항공기 내 반입금지 위해물품」· 항공보안365(한국교통안전공단) 물품 검색 · 농림축산검역본부 공개 자료를 2026-12-28에 직접 확인해 정리했습니다. 항공사·국가별 기준이 다를 수 있고, 최종 판단은 공항 보안검색요원과 항공사가 합니다. 기록은 서버가 아니라 이 브라우저에만 저장됩니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PLAY ================= -->
+    <section class="screen screen-play" id="screen-play" hidden aria-label="수하물 분류 게임 진행">
+      <div class="stage-col">
+        <div class="hud">
+          <div class="hud-count"><span class="lbl">ITEM</span><b id="hud-idx">01</b><span class="tot">/ 12</span></div>
+          <div class="hud-timer" id="hud-timer" role="progressbar" aria-label="남은 시간" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><i id="hud-timer-fill"></i></div>
+          <div class="hud-score"><span class="lbl">지킨 돈</span><b id="hud-score">0원</b></div>
+        </div>
+        <div class="stage-wrap" id="stage-wrap">
+          <canvas id="stage" role="img" aria-label="수하물이 검색대 위로 내려오는 화면"></canvas>
+        </div>
+      </div>
+      <div class="quiz-col" id="quiz-col">
+        <div class="item-card">
+          <div class="item-tags">
+            <span class="item-tag" id="item-tag" hidden>국제선 기준</span>
+            <span class="item-no" id="item-no">01</span>
+          </div>
+          <h2 class="item-name" id="item-name">보조배터리</h2>
+          <p class="item-spec" id="item-spec">10,000mAh · 가방 속에서 발견</p>
+        </div>
+        <div class="answers" role="group" aria-label="이 수하물은 어디로 갈까?">
+          <button class="ans ans-cabin" type="button" data-answer="cabin"><kbd>1</kbd><b>기내 OK</b><span>위탁 X</span></button>
+          <button class="ans ans-check" type="button" data-answer="check"><kbd>2</kbd><b>위탁 OK</b><span>기내 X</span></button>
+          <button class="ans ans-ban" type="button" data-answer="ban"><kbd>3</kbd><b>반입 금지</b><span>둘 다 X</span></button>
+        </div>
+        <div class="feedback" id="feedback" hidden aria-live="polite">
+          <div class="fb-head">
+            <span class="fb-verdict" id="fb-verdict">정답</span>
+            <span class="fb-answer" id="fb-answer">정답 · 기내 OK</span>
+          </div>
+          <p class="fb-line" id="fb-line"></p>
+          <p class="fb-basis" id="fb-basis"></p>
+          <button class="btn-next" id="btn-next" type="button"><span id="btn-next-label">다음</span><i id="btn-next-bar" aria-hidden="true"></i></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= RESULT ================= -->
+    <section class="screen screen-result" id="screen-result" hidden aria-labelledby="res-head">
+      <div class="result-grid">
+        <p class="eyebrow">RESULT — 수하물 12종</p>
+        <h1 class="res-head" id="res-head"><span id="res-correct">0</span><small>/ 12</small><em>정답</em></h1>
+        <p class="res-sub">12개 중 <b id="res-correct-2">0개</b> 정답 · <b class="money" id="res-saved">0원</b> 지켰다</p>
+        <p class="res-record" id="res-record">최고 기록 <strong>0원</strong></p>
+        <div class="res-break" id="res-break" aria-label="분류별 정답 수"></div>
+        <div class="result-actions">
+          <button class="btn-ghost" id="btn-checklist" type="button" aria-expanded="false" aria-controls="checklist">
+            <span id="btn-checklist-label">12종 체크리스트 보기</span><span class="caret" aria-hidden="true">↓</span>
+          </button>
+          <button class="btn-primary is-retry" id="btn-retry" type="button">
+            <span>다시 하기</span><span class="arrow" aria-hidden="true">↻</span>
+          </button>
+        </div>
+        <ol class="checklist" id="checklist" hidden></ol>
+        <a class="result-hub" href="/tools/">멘보91 무료 웹툴 더 보기 →</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="foot">
+    <span>멘보91 · 놀이터 01</span>
+    <span>서버 전송 없음 · 기록은 이 브라우저에만</span>
+  </footer>
+</div>
+
+<noscript>
+  <p style="padding:16px 20px;">이 놀이는 JavaScript를 켜야 동작합니다. 서버로 보내는 정보는 없습니다.</p>
+</noscript>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ------------------------------------------------------------------
+     데이터 — 12종 (2026-12-28 항공보안365·농림축산검역본부 공개 기준 대조)
+     answer: 'cabin' 기내 OK · 'check' 위탁 OK · 'ban' 반입 금지
+     rule:   { cabin: 기내 가능?, check: 위탁 가능? }
+  ------------------------------------------------------------------ */
+  var ITEMS = [
+    {
+      id: 'powerbank', icon: 'powerbank',
+      name: '보조배터리', spec: '10,000mAh · 가방 속에서 발견', tag: '',
+      answer: 'cabin', rule: { cabin: true, check: false },
+      line: '보조배터리는 기내 휴대만 가능했다. 위탁 수하물에는 넣을 수 없다.',
+      basis: '항공보안365 · 보조배터리 — 160Wh 이하 1인 2개, 100Wh 초과~160Wh 이하 항공사 승인'
+    },
+    {
+      id: 'ecig', icon: 'ecig',
+      name: '액상형 전자담배', spec: '액상 100mL 이하 · 주머니 속', tag: '',
+      answer: 'cabin', rule: { cabin: true, check: false },
+      line: '전자담배는 기내 휴대만 가능했다. 위탁 수하물에는 넣을 수 없다.',
+      basis: '항공보안365 · 전자담배 — 기내 O, 위탁 X / 국토교통부 「휴대 vs 위탁 수하물」'
+    },
+    {
+      id: 'lighter', icon: 'lighter',
+      name: '일회용 라이터', spec: '1인 1개 · 주머니 속', tag: '',
+      answer: 'cabin', rule: { cabin: true, check: false },
+      line: '일회용 라이터는 몸에 소지하고 기내 1개까지 가능했다. 위탁 수하물에는 넣을 수 없다.',
+      basis: '항공보안365 · 일회용 라이터 — 몸에 소지 시 1인 1개, 위탁 X'
+    },
+    {
+      id: 'matches', icon: 'matches',
+      name: '소형 안전성냥', spec: '1갑 · 소지품 주머니', tag: '',
+      answer: 'cabin', rule: { cabin: true, check: false },
+      line: '소형 안전성냥은 1인 1개까지 기내 반입이 가능했다. 위탁 수하물에는 넣을 수 없다.',
+      basis: '항공보안365 · 안전성냥 — 소형 1인 1개, 위탁 X'
+    },
+    {
+      id: 'lotion', icon: 'lotion',
+      name: '스킨 로션 200mL', spec: '세면 파우치 · 출국 국제선', tag: '국제선 기준',
+      answer: 'check', rule: { cabin: false, check: true },
+      line: '국제선 기내에는 100mL 이하만 가능했다. 200mL 용기는 위탁 수하물로 부쳐야 했다.',
+      basis: '항공보안365 · 스킨로션 — 국제선 객실 반입은 용기당 100mL 이하, 국내선은 기내 가능'
+    },
+    {
+      id: 'scissors', icon: 'scissors',
+      name: '부엌가위 (날 8cm)', spec: '취미 가방 · 공구 파우치', tag: '',
+      answer: 'check', rule: { cabin: false, check: true },
+      line: '가위는 날이 6cm를 넘으면 기내 반입이 금지됐다. 위탁 수하물로 부쳐야 했다.',
+      basis: '항공보안365 · 가위(날길이 6cm 초과) — 기내 X, 위탁 O'
+    },
+    {
+      id: 'hammer', icon: 'hammer',
+      name: '망치', spec: '공구 파우치', tag: '',
+      answer: 'check', rule: { cabin: false, check: true },
+      line: '망치는 기내에 들고 탈 수 없었다. 위탁 수하물로 부쳐야 했다.',
+      basis: '항공보안365 · 망치류 — 기내 X, 위탁 O'
+    },
+    {
+      id: 'knife', icon: 'knife',
+      name: '식칼 (부엌칼)', spec: '캠핑 짐', tag: '',
+      answer: 'check', rule: { cabin: false, check: true },
+      line: '식칼은 길이와 상관없이 기내 반입이 금지됐다. 위탁 수하물로 부쳐야 했다.',
+      basis: '항공보안365 · 식칼(부엌칼) — 기내 X, 위탁 O'
+    },
+    {
+      id: 'butane', icon: 'butane',
+      name: '부탄가스 캔', spec: '캠핑 버너용', tag: '',
+      answer: 'ban', rule: { cabin: false, check: false },
+      line: '부탄가스는 기내와 위탁 수하물 모두 반입이 금지됐다.',
+      basis: '항공보안365 · 부탄가스 — 기내 X, 위탁 X'
+    },
+    {
+      id: 'torch', icon: 'torch',
+      name: '토치형 라이터', spec: '버너 라이터', tag: '',
+      answer: 'ban', rule: { cabin: false, check: false },
+      line: '토치형 라이터는 기내와 위탁 수하물 모두 반입이 금지됐다.',
+      basis: '항공보안365 · 토치라이터(버너라이터) — 기내 X, 위탁 X'
+    },
+    {
+      id: 'fireworks', icon: 'fireworks',
+      name: '폭죽', spec: '기념품 가방', tag: '',
+      answer: 'ban', rule: { cabin: false, check: false },
+      line: '폭죽은 기내와 위탁 수하물 모두 반입이 금지됐다.',
+      basis: '항공보안365 · 폭죽 — 기내 X, 위탁 X'
+    },
+    {
+      id: 'jerky', icon: 'jerky',
+      name: '돼지고기 육포', spec: '해외에서 산 기념품 · 입국', tag: '국제선 기준',
+      answer: 'ban', rule: { cabin: false, check: false },
+      line: '해외에서 산 육포는 국내로 들어올 때 검역 없이 반입이 금지됐다.',
+      basis: '농림축산검역본부 · 해외 축산물 반입 금지 — 신고하지 않으면 과태료'
+    }
+  ];
+
+  var POINT = 2500;
+  var ITEM_MS = 6000;
+  var AUTO_NEXT_MS = 4200;
+  var STORE_KEY = 'menbo91.baggage12.v1';
+  var CAT_LABEL = { cabin: '기내 OK', check: '위탁 OK', ban: '반입 금지' };
+  var CATS = ['cabin', 'check', 'ban'];
+
+  var COLORS = {
+    paper: '#F4F1E8', paper2: '#FAF8F2', ink: '#14161A', sea: '#1C3E4E',
+    accent: '#B0462C', ok: '#1E5F47', muted: '#5A564D'
+  };
+  var PAPER = COLORS.paper, PAPER2 = COLORS.paper2, INK = COLORS.ink,
+      SEA = COLORS.sea, ACCENT = COLORS.accent, OK = COLORS.ok;
+
+  /* ------------------------------------------------------------------
+     DOM
+  ------------------------------------------------------------------ */
+  var $ = function (id) { return document.getElementById(id); };
+  var screenStart = $('screen-start'), screenPlay = $('screen-play'), screenResult = $('screen-result');
+  var btnStart = $('btn-start'), btnRetry = $('btn-retry'), btnNext = $('btn-next'), btnChecklist = $('btn-checklist');
+  var startBest = $('start-best');
+  var hudIdx = $('hud-idx'), hudScore = $('hud-score'), hudTimer = $('hud-timer'), hudTimerFill = $('hud-timer-fill');
+  var stageWrap = $('stage-wrap'), cv = $('stage'), cctx = cv.getContext('2d');
+  var quizCol = $('quiz-col'), itemName = $('item-name'), itemSpec = $('item-spec'), itemTag = $('item-tag'), itemNo = $('item-no');
+  var ansBtns = Array.prototype.slice.call(document.querySelectorAll('.ans'));
+  var feedback = $('feedback'), fbVerdict = $('fb-verdict'), fbAnswer = $('fb-answer'), fbLine = $('fb-line'), fbBasis = $('fb-basis');
+  var btnNextLabel = $('btn-next-label'), btnNextBar = $('btn-next-bar');
+  var resCorrect = $('res-correct'), resCorrect2 = $('res-correct-2'), resSaved = $('res-saved'),
+      resRecord = $('res-record'), resBreak = $('res-break');
+  var checklist = $('checklist'), btnChecklistLabel = $('btn-checklist-label');
+
+  /* ------------------------------------------------------------------
+     State
+  ------------------------------------------------------------------ */
+  var S = {
+    screen: 'start',
+    test: false,
+    seed: null,
+    order: [],
+    idx: 0,
+    phase: 'question',
+    elapsed: 0,
+    answeredElapsed: 0,
+    feedbackAt: 0,
+    chosen: null,
+    correctNow: false,
+    timedOut: false,
+    score: 0,
+    correctCount: 0,
+    perCat: { cabin: { ok: 0, total: 0 }, check: { ok: 0, total: 0 }, ban: { ok: 0, total: 0 } },
+    results: [],
+    best: { bestScore: 0, bestCorrect: 0, plays: 0 },
+    confetti: [],
+    open: false
+  };
+
+  var sceneW = 0, sceneH = 0, dpr = 1;
+  var grainPattern = null;
+  var itemPos = { x: 0, y: 0, size: 100 };
+  var lastTs = 0;
+
+  /* ------------------------------------------------------------------
+     저장소 (localStorage, 실패해도 게임은 그대로)
+  ------------------------------------------------------------------ */
+  function loadStore() {
+    try {
+      var raw = localStorage.getItem(STORE_KEY);
+      if (!raw) return { bestScore: 0, bestCorrect: 0, plays: 0 };
+      var o = JSON.parse(raw);
+      var score = Number(o.bestScore) || 0;
+      var corr = Number(o.bestCorrect) || 0;
+      var plays = Number(o.plays) || 0;
+      if (score < 0 || score > ITEMS.length * POINT) score = 0;
+      if (corr < 0 || corr > ITEMS.length) corr = 0;
+      return { bestScore: score, bestCorrect: corr, plays: plays };
+    } catch (e) {
+      return { bestScore: 0, bestCorrect: 0, plays: 0 };
+    }
+  }
+  function saveStore(o) {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(o)); } catch (e) {}
+  }
+
+  function fmtWon(n) { return Number(n).toLocaleString('ko-KR') + '원'; }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function clamp(v, a, b) { return v < a ? a : (v > b ? b : v); }
+  function mulberry32(a) {
+    return function () {
+      a |= 0; a = (a + 0x6D2B79F5) | 0;
+      var t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  /* ------------------------------------------------------------------
+     Screens
+  ------------------------------------------------------------------ */
+  function showScreen(name) {
+    S.screen = name;
+    screenStart.hidden = name !== 'start';
+    screenPlay.hidden = name !== 'play';
+    screenResult.hidden = name !== 'result';
+    document.body.dataset.screen = name;
+    window.scrollTo(0, 0);
+    if (name === 'play') resizeCanvas();
+  }
+
+  function renderStart() {
+    S.best = loadStore();
+    if (S.best.bestScore > 0 || S.best.bestCorrect > 0) {
+      startBest.textContent = fmtWon(S.best.bestScore) + ' · ' + S.best.bestCorrect + '/12';
+    } else {
+      startBest.textContent = '아직 기록 없음';
+    }
+  }
+
+  /* ------------------------------------------------------------------
+     Game flow
+  ------------------------------------------------------------------ */
+  function shuffledOrder() {
+    var arr = ITEMS.map(function (_, i) { return i; });
+    var rnd = S.seed != null ? mulberry32(S.seed) : Math.random;
+    for (var i = arr.length - 1; i > 0; i--) {
+      var j = Math.floor(rnd() * (i + 1));
+      var t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+    }
+    return arr;
+  }
+
+  function start() {
+    S.order = shuffledOrder();
+    S.idx = 0;
+    S.phase = 'question';
+    S.elapsed = 0;
+    S.answeredElapsed = 0;
+    S.chosen = null;
+    S.correctNow = false;
+    S.timedOut = false;
+    S.score = 0;
+    S.correctCount = 0;
+    S.perCat = { cabin: { ok: 0, total: 0 }, check: { ok: 0, total: 0 }, ban: { ok: 0, total: 0 } };
+    S.results = [];
+    S.confetti = [];
+    S.open = false;
+    checklist.hidden = true;
+    btnChecklist.setAttribute('aria-expanded', 'false');
+    btnChecklistLabel.textContent = '12종 체크리스트 보기';
+    showScreen('play');
+    renderQuestion();
+    updateHud();
+  }
+
+  function currentItem() { return ITEMS[S.order[S.idx]]; }
+
+  function renderQuestion() {
+    var item = currentItem();
+    itemName.textContent = item.name;
+    itemSpec.textContent = item.spec;
+    if (item.tag) { itemTag.hidden = false; itemTag.textContent = item.tag; }
+    else { itemTag.hidden = true; itemTag.textContent = ''; }
+    itemNo.textContent = pad2(S.idx + 1) + ' · 12';
+    quizCol.dataset.item = item.id;
+
+    ansBtns.forEach(function (b) {
+      b.disabled = false;
+      b.classList.remove('is-chosen', 'is-correct', 'is-wrong', 'is-right-answer');
+      b.setAttribute('aria-pressed', 'false');
+    });
+    feedback.hidden = true;
+    feedback.classList.remove('is-ok', 'is-ng');
+    fbVerdict.textContent = '정답';
+    fbAnswer.textContent = '';
+    fbLine.textContent = '';
+    fbBasis.textContent = '';
+    btnNextBar.style.transform = 'scaleX(1)';
+    btnNextLabel.textContent = S.idx === ITEMS.length - 1 ? '결과 보기' : '다음';
+    S.confetti = [];
+  }
+
+  function updateHud() {
+    hudIdx.textContent = pad2(S.idx + 1);
+    hudScore.textContent = fmtWon(S.score);
+    var rem = S.phase === 'question' ? clamp(1 - S.elapsed / ITEM_MS, 0, 1) : 0;
+    hudTimerFill.style.width = (rem * 100).toFixed(1) + '%';
+    hudTimerFill.style.background = (S.phase === 'question' && rem < 0.3) ? ACCENT : INK;
+    hudTimer.setAttribute('aria-valuenow', String(Math.round(rem * 100)));
+  }
+
+  function popScore(cls) {
+    hudScore.classList.remove('is-pop', 'is-drop');
+    void hudScore.offsetWidth;
+    hudScore.classList.add(cls);
+    window.setTimeout(function () { hudScore.classList.remove(cls); }, 420);
+  }
+
+  function spawnConfetti() {
+    var rnd = Math.random;
+    var cols = [ACCENT, SEA, INK, OK, ACCENT];
+    S.confetti = [];
+    for (var i = 0; i < 16; i++) {
+      var ang = (-Math.PI / 2) + (rnd() - 0.5) * Math.PI * 1.15;
+      var sp = 120 + rnd() * 190;
+      S.confetti.push({
+        vx: Math.cos(ang) * sp,
+        vy: Math.sin(ang) * sp - 40,
+        rot: rnd() * Math.PI,
+        vr: (rnd() - 0.5) * 9,
+        w: 5 + rnd() * 5,
+        h: 3 + rnd() * 3,
+        col: cols[i % cols.length],
+        delay: rnd() * 60
+      });
+    }
+  }
+
+  function answer(cat, timedOut) {
+    if (S.screen !== 'play' || S.phase !== 'question') return;
+    var item = currentItem();
+    var ok = !timedOut && cat === item.answer;
+
+    S.chosen = cat;
+    S.correctNow = ok;
+    S.timedOut = !!timedOut;
+    S.phase = 'feedback';
+    S.answeredElapsed = timedOut ? ITEM_MS : S.elapsed;
+    S.feedbackAt = (typeof performance !== 'undefined' ? performance.now() : Date.now());
+
+    S.perCat[item.answer].total += 1;
+    if (ok) {
+      S.score += POINT;
+      S.correctCount += 1;
+      S.perCat[item.answer].ok += 1;
+      spawnConfetti();
+      popScore('is-pop');
+    } else {
+      popScore('is-drop');
+    }
+    S.results.push({ id: item.id, chosen: cat || null, ok: ok, timedOut: !!timedOut });
+
+    ansBtns.forEach(function (b) {
+      b.disabled = true;
+      var a = b.dataset.answer;
+      if (!timedOut && a === cat) {
+        b.classList.add('is-chosen');
+        b.classList.add(ok ? 'is-correct' : 'is-wrong');
+        b.setAttribute('aria-pressed', 'true');
+      } else if (a === item.answer) {
+        b.classList.add('is-right-answer');
+      }
+    });
+
+    feedback.hidden = false;
+    feedback.classList.toggle('is-ok', ok);
+    feedback.classList.toggle('is-ng', !ok);
+    fbVerdict.textContent = ok ? '정답' : (timedOut ? '시간 초과' : '아니었다');
+    fbAnswer.textContent = (timedOut ? '정답 · ' : '') + CAT_LABEL[item.answer];
+    fbLine.textContent = item.line;
+    fbBasis.textContent = item.basis;
+    btnNextLabel.textContent = S.idx === ITEMS.length - 1 ? '결과 보기' : '다음';
+    btnNextBar.style.transform = 'scaleX(1)';
+    updateHud();
+  }
+
+  function next() {
+    if (S.screen !== 'play' || S.phase !== 'feedback') return;
+    if (S.idx < ITEMS.length - 1) {
+      S.idx += 1;
+      S.phase = 'question';
+      S.elapsed = 0;
+      S.answeredElapsed = 0;
+      S.chosen = null;
+      S.correctNow = false;
+      S.timedOut = false;
+      renderQuestion();
+      updateHud();
+    } else {
+      finish();
+    }
+  }
+
+  function finish() {
+    var saved = S.correctCount * POINT;
+    var store = loadStore();
+    var prevBest = store.bestScore;
+    var isRecord = saved > prevBest;
+
+    if (isRecord) {
+      store.bestScore = saved;
+      store.bestCorrect = S.correctCount;
+      store.bestAt = new Date().toISOString().slice(0, 10);
+    }
+    store.plays = (Number(store.plays) || 0) + 1;
+    saveStore(store);
+    S.best = store;
+
+    resCorrect.textContent = String(S.correctCount);
+    resCorrect2.textContent = S.correctCount + '개';
+    resSaved.textContent = fmtWon(saved);
+
+    resRecord.classList.toggle('is-new', isRecord);
+    if (isRecord) {
+      resRecord.innerHTML = (prevBest > 0 ? '신기록!' : '새 기록!') + ' 최고 <strong>' + fmtWon(store.bestScore) + '</strong> · ' + store.bestCorrect + '/12';
+    } else if (store.bestScore > 0) {
+      resRecord.innerHTML = '최고 기록 <strong>' + fmtWon(store.bestScore) + '</strong> · ' + store.bestCorrect + '/12';
+    } else {
+      resRecord.innerHTML = '최고 기록 <strong>0원</strong> · 아직 기록 없음';
+    }
+
+    resBreak.innerHTML = '';
+    CATS.forEach(function (c) {
+      var el = document.createElement('span');
+      el.className = 'chip chip-' + c;
+      el.textContent = CAT_LABEL[c] + ' ' + S.perCat[c].ok + '/' + S.perCat[c].total;
+      resBreak.appendChild(el);
+    });
+
+    buildChecklist();
+
+    S.open = false;
+    checklist.hidden = true;
+    btnChecklist.setAttribute('aria-expanded', 'false');
+    btnChecklistLabel.textContent = '12종 체크리스트 보기';
+
+    renderStart();
+    showScreen('result');
+  }
+
+  function buildChecklist() {
+    checklist.innerHTML = '';
+    var byId = {};
+    S.results.forEach(function (r) { byId[r.id] = r; });
+    S.order.forEach(function (itemIndex, i) {
+      var item = ITEMS[itemIndex];
+      var r = byId[item.id] || { chosen: null, ok: false, timedOut: false };
+
+      var li = document.createElement('li');
+      li.className = 'cl-row' + (r.ok ? '' : ' is-miss');
+
+      var top = document.createElement('div');
+      top.className = 'cl-top';
+      var no = document.createElement('span'); no.className = 'cl-no'; no.textContent = pad2(i + 1);
+      var nm = document.createElement('span'); nm.className = 'cl-name'; nm.textContent = item.name;
+      var chip = document.createElement('span'); chip.className = 'cl-chip cl-' + item.answer; chip.textContent = CAT_LABEL[item.answer];
+      top.appendChild(no); top.appendChild(nm); top.appendChild(chip);
+
+      var line = document.createElement('p'); line.className = 'cl-line'; line.textContent = item.line;
+      var meta = document.createElement('p'); meta.className = 'cl-meta';
+      meta.textContent = item.basis;
+      if (!r.ok) {
+        meta.appendChild(document.createTextNode(' · '));
+        var mine = document.createElement('b');
+        mine.textContent = (r.chosen ? '내 답: ' + CAT_LABEL[r.chosen] : '내 답: 시간 초과');
+        meta.appendChild(mine);
+      }
+
+      li.appendChild(top); li.appendChild(line); li.appendChild(meta);
+      checklist.appendChild(li);
+    });
+  }
+
+  /* ------------------------------------------------------------------
+     Canvas — 2D scene
+  ------------------------------------------------------------------ */
+  function resizeCanvas() {
+    var rect = stageWrap.getBoundingClientRect();
+    if (rect.width < 10 || rect.height < 10) return;
+    sceneW = Math.round(rect.width);
+    sceneH = Math.round(rect.height);
+    dpr = Math.min(3, window.devicePixelRatio || 1);
+    cv.width = Math.round(sceneW * dpr);
+    cv.height = Math.round(sceneH * dpr);
+    cv.style.width = sceneW + 'px';
+    cv.style.height = sceneH + 'px';
+    makeGrain();
+  }
+
+  function makeGrain() {
+    try {
+      var g = document.createElement('canvas');
+      g.width = 160; g.height = 160;
+      var x = g.getContext('2d');
+      var img = x.createImageData(160, 160);
+      var d = img.data;
+      var rnd = mulberry32(9107);
+      for (var i = 0; i < d.length; i += 4) {
+        var v = rnd();
+        if (v < 0.16) {
+          d[i] = 20; d[i + 1] = 22; d[i + 2] = 26; d[i + 3] = Math.floor(rnd() * 14);
+        } else {
+          d[i] = 255; d[i + 1] = 255; d[i + 2] = 255; d[i + 3] = Math.floor(rnd() * 12);
+        }
+      }
+      x.putImageData(img, 0, 0);
+      grainPattern = cctx.createPattern(g, 'repeat');
+    } catch (e) { grainPattern = null; }
+  }
+
+  function rr(c, x, y, w, h, r) {
+    c.beginPath();
+    if (typeof c.roundRect === 'function') { c.roundRect(x, y, w, h, r); return; }
+    var rad = Math.min(r, w / 2, h / 2);
+    c.moveTo(x + rad, y);
+    c.arcTo(x + w, y, x + w, y + h, rad);
+    c.arcTo(x + w, y + h, x, y + h, rad);
+    c.arcTo(x, y + h, x, y, rad);
+    c.arcTo(x, y, x + w, y, rad);
+    c.closePath();
+  }
+
+  /* Clear geometric pictograms in the brand palette (no neon, no pixel dots) */
+  var ICONS = {
+    powerbank: function (c) {
+      c.lineWidth = 5; c.lineJoin = 'round'; c.lineCap = 'round';
+      c.strokeStyle = INK; c.fillStyle = PAPER2;
+      rr(c, -30, -38, 60, 88, 12); c.fill(); c.stroke();
+      c.fillStyle = INK; rr(c, -11, -47, 22, 9, 4); c.fill();
+      for (var i = 0; i < 4; i++) {
+        c.fillStyle = i < 3 ? ACCENT : 'rgba(20,22,26,.14)';
+        rr(c, -17, -24 + i * 15, 34, 9, 4); c.fill();
+      }
+    },
+    ecig: function (c) {
+      c.save(); c.rotate(-0.42);
+      c.lineWidth = 5; c.strokeStyle = INK;
+      c.fillStyle = SEA; rr(c, -13, -40, 26, 84, 13); c.fill(); c.stroke();
+      c.fillStyle = INK; rr(c, -9, -52, 18, 20, 7); c.fill();
+      c.fillStyle = ACCENT; c.beginPath(); c.arc(0, 36, 4.5, 0, Math.PI * 2); c.fill();
+      c.restore();
+      c.strokeStyle = 'rgba(20,22,26,.38)'; c.lineWidth = 3.5; c.lineCap = 'round';
+      c.beginPath(); c.moveTo(26, -34); c.quadraticCurveTo(38, -44, 28, -56); c.stroke();
+      c.beginPath(); c.moveTo(42, -16); c.quadraticCurveTo(55, -27, 44, -41); c.stroke();
+    },
+    lighter: function (c) {
+      c.lineWidth = 5; c.lineJoin = 'round'; c.lineCap = 'round';
+      c.strokeStyle = INK; c.fillStyle = ACCENT;
+      rr(c, -24, -4, 48, 64, 8); c.fill(); c.stroke();
+      c.fillStyle = PAPER2; rr(c, -18, -26, 36, 22, 5); c.fill(); c.stroke();
+      c.fillStyle = INK; c.beginPath(); c.arc(13, -26, 4.5, 0, Math.PI * 2); c.fill();
+      c.fillStyle = ACCENT; c.lineWidth = 4;
+      c.beginPath(); c.moveTo(-7, -28);
+      c.bezierCurveTo(-17, -40, -10, -50, -7, -58);
+      c.bezierCurveTo(7, -46, 5, -36, 3, -28);
+      c.closePath(); c.fill(); c.stroke();
+      c.fillStyle = PAPER2;
+      c.beginPath(); c.moveTo(-5, -32);
+      c.bezierCurveTo(-8, -39, -5, -45, -5, -49);
+      c.bezierCurveTo(1, -43, 1, -36, -1, -32);
+      c.closePath(); c.fill();
+    },
+    matches: function (c) {
+      c.lineWidth = 5; c.lineJoin = 'round'; c.lineCap = 'round';
+      c.strokeStyle = INK;
+      c.beginPath(); c.moveTo(-44, -36); c.lineTo(28, -56); c.stroke();
+      c.fillStyle = ACCENT; c.beginPath(); c.arc(-44, -36, 8, 0, Math.PI * 2); c.fill();
+      c.lineWidth = 4; c.stroke();
+      c.save(); c.translate(2, 16);
+      c.fillStyle = SEA; rr(c, -42, -24, 76, 52, 7); c.fill(); c.lineWidth = 5; c.stroke();
+      c.fillStyle = PAPER2; rr(c, 10, -17, 38, 38, 5); c.fill(); c.stroke();
+      c.fillStyle = PAPER2; rr(c, -32, -10, 30, 5, 2.5); c.fill(); rr(c, -32, 4, 20, 5, 2.5); c.fill();
+      c.restore();
+    },
+    lotion: function (c) {
+      c.lineWidth = 5; c.lineJoin = 'round'; c.lineCap = 'round';
+      c.strokeStyle = INK;
+      c.fillStyle = INK; rr(c, -7, -44, 14, 26, 4); c.fill();
+      rr(c, -7, -50, 32, 11, 5); c.fill();
+      c.fillStyle = PAPER2; rr(c, -28, -20, 56, 78, 10); c.fill(); c.stroke();
+      c.fillStyle = ACCENT; rr(c, -21, 8, 42, 36, 4); c.fill();
+      c.fillStyle = PAPER2; c.textAlign = 'center'; c.textBaseline = 'middle';
+      c.font = '900 17px "NotoSansKR", sans-serif'; c.fillText('200', 0, 20);
+      c.font = '700 10px "NotoSansKR", sans-serif'; c.fillText('mL', 0, 35);
+      c.textBaseline = 'alphabetic'; c.textAlign = 'left';
+    },
+    scissors: function (c) {
+      c.lineWidth = 5; c.lineJoin = 'round'; c.lineCap = 'round';
+      c.strokeStyle = INK; c.fillStyle = PAPER2;
+      /* blades cross at the screw: left tip -> right handle, right tip -> left handle */
+      c.beginPath(); c.moveTo(-27, -50); c.lineTo(-14, -55); c.lineTo(4, 1); c.lineTo(-4, 8); c.closePath(); c.fill(); c.stroke();
+      c.beginPath(); c.moveTo(27, -50); c.lineTo(14, -55); c.lineTo(-4, 1); c.lineTo(4, 8); c.closePath(); c.fill(); c.stroke();
+      c.strokeStyle = INK; c.lineWidth = 6;
+      c.beginPath(); c.moveTo(0, 4); c.lineTo(11, 22); c.stroke();
+      c.beginPath(); c.moveTo(0, 4); c.lineTo(-11, 22); c.stroke();
+      c.strokeStyle = ACCENT; c.lineWidth = 6;
+      c.beginPath(); c.ellipse(15, 35, 11, 15, 0.28, 0, Math.PI * 2); c.stroke();
+      c.beginPath(); c.ellipse(-15, 35, 11, 15, -0.28, 0, Math.PI * 2); c.stroke();
+      c.fillStyle = INK; c.beginPath(); c.arc(0, 5, 4.2, 0, Math.PI * 2); c.fill();
+    },
+    hammer: function (c) {
+      c.lineCap = 'round'; c.lineJoin = 'round';
+      c.strokeStyle = INK; c.lineWidth = 12;
+      c.beginPath(); c.moveTo(0, 56); c.lineTo(0, -12); c.stroke();
+      c.fillStyle = SEA; c.lineWidth = 5;
+      rr(c, -38, -50, 76, 28, 7); c.fill(); c.stroke();
+      c.strokeStyle = PAPER2; c.lineWidth = 4;
+      c.beginPath(); c.moveTo(24, -44); c.lineTo(24, -28); c.stroke();
+      c.strokeStyle = ACCENT; c.lineWidth = 5;
+      c.beginPath(); c.moveTo(-4, 46); c.lineTo(4, 42); c.stroke();
+      c.beginPath(); c.moveTo(-4, 36); c.lineTo(4, 32); c.stroke();
+    },
+    knife: function (c) {
+      c.save(); c.rotate(-0.48);
+      c.lineWidth = 5; c.lineJoin = 'round'; c.lineCap = 'round';
+      c.strokeStyle = INK;
+      c.fillStyle = PAPER2;
+      c.beginPath(); c.moveTo(-12, 10); c.lineTo(12, 10); c.lineTo(12, -24);
+      c.quadraticCurveTo(10, -52, -18, -56); c.lineTo(-12, 10); c.closePath();
+      c.fill(); c.stroke();
+      c.fillStyle = SEA; rr(c, -10, 14, 20, 46, 8); c.fill(); c.stroke();
+      c.fillStyle = PAPER2;
+      c.beginPath(); c.arc(0, 28, 2.8, 0, Math.PI * 2); c.fill();
+      c.beginPath(); c.arc(0, 44, 2.8, 0, Math.PI * 2); c.fill();
+      c.restore();
+    },
+    butane: function (c) {
+      c.lineWidth = 5; c.lineJoin = 'round';
+      c.strokeStyle = INK;
+      c.fillStyle = INK; rr(c, -7, -50, 14, 16, 3); c.fill();
+      c.fillStyle = SEA; rr(c, -28, -22, 56, 78, 10); c.fill(); c.stroke();
+      c.beginPath(); c.moveTo(-28, -22); c.quadraticCurveTo(-22, -36, 0, -36);
+      c.quadraticCurveTo(22, -36, 28, -22); c.closePath(); c.fill(); c.stroke();
+      c.fillStyle = PAPER2; rr(c, -20, 0, 40, 40, 5); c.fill(); c.stroke();
+      c.fillStyle = ACCENT;
+      c.beginPath(); c.moveTo(0, 7);
+      c.bezierCurveTo(11, 18, 9, 30, 0, 33);
+      c.bezierCurveTo(-9, 30, -11, 18, 0, 7);
+      c.closePath(); c.fill();
+      c.fillStyle = PAPER2;
+      c.beginPath(); c.moveTo(0, 17);
+      c.bezierCurveTo(4, 23, 3, 28, 0, 30);
+      c.bezierCurveTo(-3, 28, -4, 23, 0, 17);
+      c.closePath(); c.fill();
+    },
+    torch: function (c) {
+      c.lineWidth = 5; c.lineJoin = 'round'; c.lineCap = 'round';
+      c.strokeStyle = INK;
+      c.fillStyle = PAPER2; rr(c, -6, -24, 12, 38, 4); c.fill(); c.stroke();
+      c.fillStyle = ACCENT; rr(c, -17, 12, 34, 44, 8); c.fill(); c.stroke();
+      c.fillStyle = INK; rr(c, 13, 16, 10, 18, 4); c.fill();
+      c.fillStyle = ACCENT; c.lineWidth = 4.5;
+      c.beginPath(); c.moveTo(0, -70);
+      c.bezierCurveTo(13, -50, 11, -32, 0, -24);
+      c.bezierCurveTo(-11, -32, -13, -50, 0, -70);
+      c.closePath(); c.fill(); c.stroke();
+      c.fillStyle = PAPER2;
+      c.beginPath(); c.moveTo(0, -54);
+      c.bezierCurveTo(5, -44, 4, -34, 0, -29);
+      c.bezierCurveTo(-4, -34, -5, -44, 0, -54);
+      c.closePath(); c.fill();
+    },
+    fireworks: function (c) {
+      c.lineWidth = 5; c.lineJoin = 'round'; c.lineCap = 'round';
+      c.strokeStyle = INK;
+      c.beginPath(); c.moveTo(0, -4); c.lineTo(0, 58); c.stroke();
+      c.fillStyle = SEA; rr(c, -13, -36, 26, 56, 6); c.fill(); c.stroke();
+      c.fillStyle = PAPER2; rr(c, -10, -14, 20, 9, 2); c.fill();
+      c.fillStyle = ACCENT;
+      c.beginPath(); c.moveTo(-13, -36); c.lineTo(0, -58); c.lineTo(13, -36); c.closePath(); c.fill(); c.stroke();
+      c.beginPath(); c.moveTo(8, -46); c.quadraticCurveTo(24, -46, 24, -34); c.stroke();
+      c.strokeStyle = ACCENT; c.lineWidth = 3.5;
+      var star = function (x, y, r) {
+        c.beginPath(); c.moveTo(x - r, y); c.lineTo(x + r, y);
+        c.moveTo(x, y - r); c.lineTo(x, y + r); c.stroke();
+      };
+      star(38, -48, 7); star(-32, -40, 6); star(34, -22, 5); star(-28, -8, 4);
+    },
+    jerky: function (c) {
+      c.lineWidth = 5; c.lineJoin = 'round';
+      c.strokeStyle = INK;
+      c.fillStyle = PAPER2; rr(c, -40, -46, 80, 98, 10); c.fill(); c.stroke();
+      c.fillStyle = SEA; rr(c, -40, -46, 80, 18, 9); c.fill(); c.stroke();
+      c.fillStyle = SEA; c.fillRect(-37, -38, 74, 10);
+      c.fillStyle = PAPER; c.beginPath(); c.arc(0, -38, 3.4, 0, Math.PI * 2); c.fill();
+      c.fillStyle = '#E8C7A4'; rr(c, -30, -20, 60, 46, 8); c.fill(); c.stroke();
+      c.fillStyle = ACCENT;
+      c.save(); c.translate(-10, -5); c.rotate(-0.25); rr(c, -14, -9, 28, 18, 6); c.fill(); c.restore();
+      c.save(); c.translate(10, 6); c.rotate(0.2); rr(c, -13, -8, 26, 16, 6); c.fill(); c.restore();
+      c.save(); c.translate(-4, 15); c.rotate(-0.08); rr(c, -11, -6, 22, 12, 5); c.fill(); c.restore();
+      c.fillStyle = INK; c.textAlign = 'center'; c.font = '800 12px "NotoSansKR", sans-serif';
+      c.fillText('MEAT', 0, 45); c.textAlign = 'left';
+    }
+  };
+
+  function drawMatrix(c, x, y, item) {
+    var w = 186, h = 36;
+    c.save();
+    c.fillStyle = PAPER2; c.strokeStyle = INK; c.lineWidth = 2;
+    rr(c, x, y, w, h, 18); c.fill(); c.stroke();
+    c.textBaseline = 'middle';
+    c.font = '700 13px "NotoSansKR", sans-serif'; c.fillStyle = INK; c.textAlign = 'left';
+    c.fillText('기내', x + 16, y + h / 2 + 0.5);
+    c.font = '800 17px "NotoSansKR", sans-serif';
+    c.fillStyle = item.rule.cabin ? OK : ACCENT;
+    c.fillText(item.rule.cabin ? '○' : '✕', x + 52, y + h / 2);
+    c.font = '700 13px "NotoSansKR", sans-serif'; c.fillStyle = INK;
+    c.fillText('위탁', x + 94, y + h / 2 + 0.5);
+    c.font = '800 17px "NotoSansKR", sans-serif';
+    c.fillStyle = item.rule.check ? OK : ACCENT;
+    c.fillText(item.rule.check ? '○' : '✕', x + 132, y + h / 2);
+    c.restore();
+    c.textBaseline = 'alphabetic';
+  }
+
+  function drawScene(ts) {
+    if (!sceneW || !sceneH) return;
+    var W = sceneW, H = sceneH;
+    var c = cctx;
+    c.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    // shake on wrong answer
+    if (S.screen === 'play' && S.phase === 'feedback' && !S.correctNow) {
+      var st = clamp((ts - S.feedbackAt) / 320, 0, 1);
+      if (st < 1) {
+        var amp = 7 * (1 - st);
+        c.translate(Math.sin(st * 42) * amp, Math.cos(st * 31) * amp * 0.6);
+      }
+    }
+
+    // paper
+    c.fillStyle = COLORS.paper;
+    c.fillRect(-16, -16, W + 32, H + 32);
+
+    // grain
+    if (grainPattern) {
+      c.save(); c.globalAlpha = 0.55; c.fillStyle = grainPattern;
+      c.fillRect(0, 0, W, H); c.restore();
+    }
+
+    // Swiss grid
+    c.strokeStyle = 'rgba(20,22,26,0.07)'; c.lineWidth = 1;
+    for (var gi = 1; gi < 3; gi++) {
+      var gx = Math.round(W * gi / 3) + 0.5;
+      c.beginPath(); c.moveTo(gx, 0); c.lineTo(gx, H); c.stroke();
+    }
+
+    // corner labels + drop line
+    c.fillStyle = 'rgba(20,22,26,0.5)';
+    c.font = '700 10px "NotoSansKR", sans-serif';
+    c.textAlign = 'left'; c.fillText('DROP ↓', 16, 22);
+    c.textAlign = 'right'; c.fillText('MENBO91 / BAGGAGE 12', W - 16, 22);
+    c.strokeStyle = 'rgba(20,22,26,0.2)'; c.lineWidth = 1.5;
+    c.setLineDash([5, 6]);
+    c.beginPath(); c.moveTo(16, 32); c.lineTo(W - 16, 32); c.stroke();
+    c.setLineDash([]);
+
+    // belt
+    var beltH = 54, beltY = H - beltH;
+    c.fillStyle = INK;
+    c.fillRect(0, beltY, W, beltH);
+    c.save();
+    c.beginPath(); c.rect(0, beltY, W, 9); c.clip();
+    c.strokeStyle = 'rgba(244,241,232,0.5)'; c.lineWidth = 2;
+    var off = (ts / 26) % 26;
+    for (var x = -40 + off; x < W + 40; x += 26) {
+      c.beginPath(); c.moveTo(x, beltY + 10); c.lineTo(x + 11, beltY); c.stroke();
+    }
+    c.restore();
+    c.fillStyle = PAPER;
+    c.font = '700 11px "NotoSansKR", sans-serif'; c.textAlign = 'left';
+    c.fillText('검색대 · SECURITY CHECK', 16, beltY + 36);
+    c.textAlign = 'right'; c.fillStyle = 'rgba(244,241,232,0.6)';
+    c.fillText('X-RAY', W - 16, beltY + 36);
+
+    if (S.screen !== 'play' || !S.order.length) return;
+
+    var item = currentItem();
+    var elapsed = (S.phase === 'feedback') ? S.answeredElapsed : S.elapsed;
+    var p = clamp(elapsed / ITEM_MS, 0, 1);
+    var artSize = Math.max(92, Math.min(132, H * 0.4));
+    var startY = 46 + artSize * 0.55;
+    var endY = beltY - artSize * 0.55 - 6;
+    var baseY = startY + (endY - startY) * p;
+    var sway = Math.sin(ts / 520) * 5 * (1 - p * 0.6);
+    var ix = W / 2 + sway;
+    var iy = baseY + Math.sin(ts / 330) * 2.2 * (1 - p);
+    var rot = Math.sin(ts / 760) * 0.035;
+    itemPos.x = ix; itemPos.y = iy; itemPos.size = artSize;
+
+    // contact shadow
+    var shY = Math.min(beltY - 5, endY + artSize * 0.52);
+    var shS = 0.45 + 0.55 * p;
+    c.save();
+    c.globalAlpha = 0.1 + 0.14 * p; c.fillStyle = INK;
+    c.beginPath(); c.ellipse(W / 2, shY, artSize * 0.32 * shS, 7 * shS, 0, 0, Math.PI * 2); c.fill();
+    c.restore();
+
+    // item art
+    c.save();
+    c.translate(ix, iy); c.rotate(rot);
+    var k = artSize / 120; c.scale(k, k);
+    c.lineJoin = 'round'; c.lineCap = 'round';
+    ICONS[item.icon](c);
+    c.restore();
+
+    // feedback overlays
+    if (S.phase === 'feedback') {
+      var t = clamp((ts - S.feedbackAt) / 260, 0, 1);
+      var pop = 0.62 + 0.38 * t + 0.1 * Math.sin(t * Math.PI);
+      var r = Math.max(22, artSize * 0.2);
+      c.save();
+      c.translate(ix + artSize * 0.36, iy - artSize * 0.36);
+      c.rotate(-0.18); c.scale(pop, pop);
+      c.globalAlpha = Math.min(1, t * 1.6);
+      c.lineWidth = 6; c.lineCap = 'round'; c.lineJoin = 'round';
+      c.strokeStyle = S.correctNow ? OK : ACCENT;
+      c.beginPath(); c.arc(0, 0, r, 0, Math.PI * 2); c.stroke();
+      if (S.correctNow) {
+        c.beginPath();
+        c.moveTo(-r * 0.44, r * 0.02); c.lineTo(-r * 0.1, r * 0.36); c.lineTo(r * 0.46, -r * 0.32);
+        c.stroke();
+      } else {
+        var q = r * 0.38;
+        c.beginPath();
+        c.moveTo(-q, -q); c.lineTo(q, q); c.moveTo(q, -q); c.lineTo(-q, q); c.stroke();
+      }
+      c.restore();
+
+      // confetti (correct only)
+      if (S.correctNow && S.confetti.length) {
+        var ct = (ts - S.feedbackAt);
+        c.save();
+        for (var i = 0; i < S.confetti.length; i++) {
+          var cf = S.confetti[i];
+          var tt = (ct - cf.delay) / 1000;
+          if (tt < 0 || tt > 0.95) continue;
+          var px = ix + cf.vx * tt;
+          var py = iy - artSize * 0.15 + cf.vy * tt + 260 * tt * tt;
+          c.save();
+          c.translate(px, py); c.rotate(cf.rot + cf.vr * tt);
+          c.globalAlpha = clamp(1 - tt / 0.95, 0, 1);
+          c.fillStyle = cf.col;
+          c.fillRect(-cf.w / 2, -cf.h / 2, cf.w, cf.h);
+          c.restore();
+        }
+        c.restore();
+      }
+
+      drawMatrix(c, 16, beltY - 46, item);
+    }
+  }
+
+  /* ------------------------------------------------------------------
+     Frame loop
+  ------------------------------------------------------------------ */
+  function frame(ts) {
+    var dt = Math.min(64, ts - lastTs);
+    lastTs = ts;
+    if (!dt || dt < 0) dt = 16;
+
+    if (S.screen === 'play') {
+      if (S.phase === 'question') {
+        if (!S.test) {
+          S.elapsed += dt;
+          if (S.elapsed >= ITEM_MS) {
+            S.elapsed = ITEM_MS;
+            answer(null, true);
+          }
+        }
+      } else if (S.phase === 'feedback') {
+        if (!S.test) {
+          var rem = 1 - (ts - S.feedbackAt) / AUTO_NEXT_MS;
+          if (rem <= 0) next();
+          else btnNextBar.style.transform = 'scaleX(' + rem.toFixed(3) + ')';
+        }
+      }
+      updateHud();
+      drawScene(ts);
+    }
+    window.requestAnimationFrame(frame);
+  }
+
+  /* ------------------------------------------------------------------
+     Events
+  ------------------------------------------------------------------ */
+  btnStart.addEventListener('click', start);
+  btnRetry.addEventListener('click', start);
+  btnNext.addEventListener('click', next);
+  ansBtns.forEach(function (b) {
+    b.addEventListener('click', function () { answer(b.dataset.answer, false); });
+  });
+  btnChecklist.addEventListener('click', function () {
+    S.open = !S.open;
+    checklist.hidden = !S.open;
+    btnChecklist.setAttribute('aria-expanded', S.open ? 'true' : 'false');
+    btnChecklistLabel.textContent = S.open ? '12종 체크리스트 접기' : '12종 체크리스트 보기';
+  });
+
+  window.addEventListener('keydown', function (e) {
+    if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (S.screen === 'play') {
+      if (S.phase === 'question') {
+        if (e.key === '1') answer('cabin', false);
+        else if (e.key === '2') answer('check', false);
+        else if (e.key === '3') answer('ban', false);
+      } else if (S.phase === 'feedback') {
+        if (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowRight') {
+          e.preventDefault(); next();
+        }
+      }
+    }
+  });
+
+  if (typeof ResizeObserver !== 'undefined') {
+    try { new ResizeObserver(function () { if (S.screen === 'play') resizeCanvas(); }).observe(stageWrap); } catch (e) {}
+  }
+  window.addEventListener('resize', function () { if (S.screen === 'play') resizeCanvas(); });
+
+  /* ------------------------------------------------------------------
+     Init + test hooks
+  ------------------------------------------------------------------ */
+  var params = new URLSearchParams(window.location.search);
+  S.test = params.get('test') === '1';
+  var sp = params.get('seed');
+  S.seed = (sp !== null && sp !== '' && !isNaN(Number(sp))) ? Number(sp) : null;
+
+  renderStart();
+  resizeCanvas();
+  reportFont();
+  window.requestAnimationFrame(frame);
+
+  function reportFont() {
+    try {
+      if (document.fonts && document.fonts.load) {
+        document.fonts.load('800 16px "NotoSansKR"').then(function () {
+          document.documentElement.dataset.font = (document.fonts.check('800 16px "NotoSansKR"')) ? 'ok' : 'fallback';
+        }).catch(function () { document.documentElement.dataset.font = 'fallback'; });
+      }
+    } catch (e) {}
+  }
+
+  window.__game = {
+    items: ITEMS,
+    start: start,
+    answer: function (cat) { answer(cat, false); },
+    timeout: function () { answer(null, true); },
+    next: next,
+    finish: finish,
+    setElapsed: function (ms) { S.elapsed = clamp(Number(ms) || 0, 0, ITEM_MS); },
+    setTest: function (v) { S.test = !!v; },
+    getState: function () {
+      return {
+        screen: S.screen, idx: S.idx, phase: S.phase, elapsed: S.elapsed,
+        score: S.score, correctCount: S.correctCount, chosen: S.chosen,
+        correctNow: S.correctNow, test: S.test, seed: S.seed,
+        order: S.order.slice(), results: S.results.slice(),
+        perCat: JSON.parse(JSON.stringify(S.perCat)), best: S.best
+      };
+    }
+  };
+})();
+</script>
+</body>
+</html>

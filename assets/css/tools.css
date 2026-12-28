@@ -171,6 +171,17 @@ a.tool-card:hover {
   color: var(--accent);
 }
 
+.tool-card-play {
+  border-top-color: var(--accent);
+}
+
+.tool-card-note {
+  margin: -8px 0 18px;
+  font-size: 0.76rem;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
 .tool-card-soon {
   border-top-color: var(--line);
   background: var(--paper);

@@ -1,0 +1,419 @@
+---
+layout: null
+permalink: /links/
+title: "하루의 발견 | 여행특가 — 링크 모음"
+description: "하루의 발견(@haru.traveldeal) 링크 모음 — 같은 토요일 숙소 실조회 비교, 수하물 12종 퀴즈, 무료 웹툴, 멘보91 여행·생활 비교 글, Threads·Instagram."
+---
+{%- comment -%}
+  최신 '숙소비교' 태그 글을 첫 번째 숙소 버튼에 자동 연결.
+  글이 없거나 형식이 다르면 아래 정적 폴백(제주 서귀포)을 그대로 사용한다.
+{%- endcomment -%}
+{% assign latest_hotel = false %}
+{% for p in site.posts %}
+  {% if p.tags contains '숙소비교' %}
+    {% assign latest_hotel = p %}
+    {% break %}
+  {% endif %}
+{% endfor %}
+{% if latest_hotel %}
+  {% assign hotel_url = latest_hotel.url %}
+  {% assign hotel_head = latest_hotel.title | split: ' — ' | first %}
+  {% assign hotel_place = hotel_head | split: ' 같은 ' | first %}
+  {% assign hotel_deal = hotel_head | split: ', ' | last %}
+  {% if hotel_place.size > 14 %}{% assign hotel_place = '오늘의' %}{% endif %}
+  {% if hotel_deal == hotel_head %}{% assign hotel_deal = '같은 토요일 실조회 비교' %}{% endif %}
+{% else %}
+  {% assign hotel_url = '/2026/12/30/jeju-seogwipo-sat-hotel-kenny-vs-parksunshine/' %}
+  {% assign hotel_place = '제주 서귀포' %}
+  {% assign hotel_deal = '45,240원 케니스테이 vs 132,771원 파크선샤인' %}
+{% endif %}
+<!DOCTYPE html>
+<html lang="ko-KR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>하루의 발견 | 여행특가 — 링크 모음</title>
+  <meta name="description" content="하루의 발견(@haru.traveldeal) 링크 모음 — 같은 토요일 숙소 실조회 비교, 수하물 12종 퀴즈, 무료 웹툴, 멘보91 여행·생활 비교 글, Threads·Instagram.">
+  <link rel="canonical" href="https://anstjf91-commits.github.io/links/">
+  <meta property="og:title" content="하루의 발견 | 여행특가 — 링크 모음">
+  <meta property="og:description" content="같은 토요일 숙소 실조회 비교 · 출발 전 체크리스트 · 수하물 12종 퀴즈">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://anstjf91-commits.github.io/links/">
+  <meta property="og:site_name" content="하루의 발견 | 여행특가">
+  <meta name="theme-color" content="#FAF9F6">
+  <link rel="icon" href="{{ '/links/emblem.jpg' | relative_url }}" type="image/jpeg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@500;700;800;900&display=swap">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-TLZT9T5P9V"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-TLZT9T5P9V');
+  </script>
+  <style>
+    :root {
+      --paper: #FAF9F6;
+      --card: #FFFFFF;
+      --ink: #111618;
+      --body: #3F4A48;
+      --muted: #6A7571;
+      --line: #E6E2D9;
+      --cream: #F4F1E8;
+      --mint: #07896B;
+      --mint-text: #06735A;
+      --mint-bright: #4DF0C8;
+      --mint-ink: #123B31;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; background: var(--paper); }
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, -apple-system, sans-serif;
+      font-size: 16px;
+      line-height: 1.5;
+      letter-spacing: -0.015em;
+      word-break: keep-all;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+    }
+    a { color: inherit; }
+    img { display: block; max-width: 100%; }
+
+    .hub {
+      width: 100%;
+      max-width: 440px;
+      margin: 0 auto;
+      padding: 24px 20px calc(26px + env(safe-area-inset-bottom, 0px));
+    }
+
+    /* ---------- profile ---------- */
+    .profile { text-align: center; }
+    .kicker {
+      margin: 0 0 14px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      line-height: 1.2;
+      color: var(--mint-text);
+      text-transform: uppercase;
+    }
+    .emblem {
+      width: 82px;
+      height: 82px;
+      margin: 0 auto 12px;
+      border-radius: 50%;
+      overflow: hidden;
+      background: var(--cream);
+      box-shadow: 0 0 0 1px rgba(17, 22, 24, 0.08), 0 10px 22px rgba(17, 22, 24, 0.10);
+    }
+    .emblem img { width: 100%; height: 100%; object-fit: cover; }
+    .brand {
+      margin: 0;
+      font-size: 23px;
+      font-weight: 900;
+      letter-spacing: -0.045em;
+      line-height: 1.22;
+    }
+    .brand .bar {
+      display: inline-block;
+      margin: 0 5px;
+      color: var(--mint);
+      font-weight: 400;
+      transform: translateY(-1px);
+    }
+    .handle {
+      margin: 4px 0 0;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0;
+      line-height: 1.35;
+      color: var(--mint-text);
+    }
+    .bio {
+      margin: 7px 0 0;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+
+    /* ---------- links ---------- */
+    .links {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-top: 18px;
+    }
+    .hero {
+      display: block;
+      padding: 13px 15px 14px;
+      border-radius: 18px;
+      background: var(--mint-bright);
+      color: var(--ink);
+      text-decoration: none;
+      box-shadow: 0 10px 26px rgba(7, 137, 107, 0.16);
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    .hero:hover { box-shadow: 0 12px 30px rgba(7, 137, 107, 0.22); }
+    .hero:active { transform: scale(0.988); }
+    .hero:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+    .hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      height: 22px;
+      padding: 0 8px;
+      border-radius: 6px;
+      background: var(--ink);
+      color: var(--mint-bright);
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      line-height: 1;
+    }
+    .hero-arr {
+      width: 28px;
+      height: 28px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--ink);
+      color: var(--mint-bright);
+      font-size: 14px;
+      font-weight: 800;
+      line-height: 1;
+      transition: transform 0.12s ease;
+    }
+    .hero:hover .hero-arr { transform: translateX(2px); }
+    .hero-t {
+      display: block;
+      font-size: 21px;
+      font-weight: 900;
+      letter-spacing: -0.045em;
+      line-height: 1.24;
+    }
+    .hero-s {
+      display: block;
+      margin-top: 3px;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.45;
+      color: var(--mint-ink);
+    }
+
+    .card {
+      display: grid;
+      grid-template-columns: 44px minmax(0, 1fr) 18px;
+      align-items: center;
+      gap: 12px;
+      min-height: 62px;
+      padding: 9px 12px 9px 10px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--card);
+      color: var(--ink);
+      text-decoration: none;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 0.12s ease, border-color 0.12s ease, box-shadow 0.12s ease;
+    }
+    .card:hover { border-color: #BFDBD2; box-shadow: 0 6px 16px rgba(17, 22, 24, 0.06); }
+    .card:active { transform: scale(0.988); }
+    .card:focus-visible { outline: 2px solid var(--mint); outline-offset: 2px; }
+    .ico {
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      background: var(--cream);
+      font-size: 20px;
+      line-height: 1;
+    }
+    .txt { min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+    .t {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.32;
+    }
+    .s {
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      overflow: hidden;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.4;
+      color: var(--muted);
+    }
+    .arr {
+      font-size: 17px;
+      font-weight: 800;
+      line-height: 1;
+      text-align: center;
+      color: var(--mint-text);
+      transition: transform 0.12s ease;
+    }
+    .card:hover .arr { transform: translateX(2px); }
+
+    /* ---------- footer ---------- */
+    .extra {
+      display: flex;
+      justify-content: center;
+      margin-top: 15px;
+    }
+    .extra a {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--body);
+      text-decoration: underline;
+      text-decoration-color: #B9C7C2;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+    }
+    .extra a:hover { color: var(--mint-text); text-decoration-color: var(--mint-text); }
+    .extra a:focus-visible { outline: 2px solid var(--mint); outline-offset: 2px; border-radius: 4px; }
+
+    .legal {
+      margin-top: 14px;
+      padding-top: 13px;
+      border-top: 1px solid var(--line);
+      text-align: center;
+    }
+    .disclosure {
+      margin: 0;
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: -0.025em;
+      line-height: 1.6;
+      color: #68726E;
+    }
+    .copy {
+      margin: 7px 0 0;
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      line-height: 1.4;
+      color: #77817D;
+    }
+
+    @media (max-width: 350px) {
+      .hub { padding-left: 14px; padding-right: 14px; }
+      .brand { font-size: 21px; }
+      .t { font-size: 15px; }
+      .hero-t { font-size: 19px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="hub">
+    <header class="profile">
+      <p class="kicker">HARU.TRAVELDEAL · LINK HUB</p>
+      <div class="emblem">
+        <img src="{{ '/links/emblem.jpg' | relative_url }}" width="82" height="82" alt="하루의 발견 여행특가 엠블럼">
+      </div>
+      <h1 class="brand">하루의 발견<span class="bar">|</span>여행특가</h1>
+      <p class="handle">@haru.traveldeal</p>
+      <p class="bio">같은 토요일 숙소 실조회 비교 · 출발 전 체크리스트</p>
+    </header>
+
+    <nav class="links" aria-label="링크 모음">
+      <a class="hero" href="{{ '/tools/play/baggage-12/' | relative_url }}">
+        <span class="hero-top">
+          <span class="pill">PLAY · 30초 한 판</span>
+          <span class="hero-arr" aria-hidden="true">&rarr;</span>
+        </span>
+        <span class="hero-t"><span aria-hidden="true">✈️</span> 수하물 12종 퀴즈</span>
+        <span class="hero-s">공항에서 3만 원 안 날리기 — 기내/위탁/금지 체크</span>
+      </a>
+
+      <a class="card" href="{{ hotel_url | relative_url }}">
+        <span class="ico" aria-hidden="true">🏝️</span>
+        <span class="txt">
+          <span class="t">오늘의 {{ hotel_place }} 숙소 비교</span>
+          <span class="s">{{ hotel_deal }}</span>
+        </span>
+        <span class="arr" aria-hidden="true">&rarr;</span>
+      </a>
+
+      <a class="card" href="{{ '/2026/12/29/busan-haeundae-sat-hotel-bluestory-vs-central/' | relative_url }}">
+        <span class="ico" aria-hidden="true">🌊</span>
+        <span class="txt">
+          <span class="t">부산 해운대 숙소 비교</span>
+          <span class="s">1/16(토) 실조회 · 111,641원 vs 131,588원</span>
+        </span>
+        <span class="arr" aria-hidden="true">&rarr;</span>
+      </a>
+
+      <a class="card" href="{{ '/tools/' | relative_url }}">
+        <span class="ico" aria-hidden="true">🧰</span>
+        <span class="txt">
+          <span class="t">무료 웹툴·놀이터 모음</span>
+          <span class="s">영수증 PDF 합치기 · 수하물 12종</span>
+        </span>
+        <span class="arr" aria-hidden="true">&rarr;</span>
+      </a>
+
+      <a class="card" href="{{ '/categories/diary/' | relative_url }}">
+        <span class="ico" aria-hidden="true">📰</span>
+        <span class="txt">
+          <span class="t">멘보91 여행·생활 비교 글 전체</span>
+          <span class="s">하루일기 아카이브</span>
+        </span>
+        <span class="arr" aria-hidden="true">&rarr;</span>
+      </a>
+
+      <a class="card" href="https://www.threads.com/@haru.traveldeal" target="_blank" rel="noopener">
+        <span class="ico" aria-hidden="true">🧵</span>
+        <span class="txt">
+          <span class="t">Threads @haru.traveldeal</span>
+          <span class="s">여행 특가 · 숙소 비교 글</span>
+        </span>
+        <span class="arr" aria-hidden="true">&rarr;</span>
+      </a>
+
+      <a class="card" href="https://www.instagram.com/haru.traveldeal/" target="_blank" rel="noopener">
+        <span class="ico" aria-hidden="true">📸</span>
+        <span class="txt">
+          <span class="t">Instagram @haru.traveldeal</span>
+          <span class="s">매일 아침 카드뉴스</span>
+        </span>
+        <span class="arr" aria-hidden="true">&rarr;</span>
+      </a>
+    </nav>
+
+    <div class="extra">
+      <a href="{{ '/picks/' | relative_url }}">오늘의 추천 아이템 보기 &rarr;</a>
+    </div>
+
+    <footer class="legal">
+      <p class="disclosure">일부 링크는 쿠팡 파트너스 등 제휴 링크를 포함하며, 이에 따른 일정액의 수수료를 제공받을 수 있습니다.</p>
+      <p class="copy">MENBO91 · HARU.TRAVELDEAL</p>
+    </footer>
+  </main>
+</body>
+</html>

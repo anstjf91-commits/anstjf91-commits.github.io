@@ -140,7 +140,24 @@ description: "리본제이 리메이크 360도 회전하는 냉장고 턴테이�
 
 ## 예약 전에 확인하세요
 
-- **쿠팡 링크** — <a href="https://link.coupang.com/a/jRvq5ANhiS" target="_blank" rel="sponsored nofollow noopener">리본제이 리메이크 360도 회전하는 냉장고 턴테이블 (쿠팡)</a>. 가격·옵션은 열었을 때 화면 기준이다.
+<div class="deal-stack">
+  <div class="deal-box">
+    <div class="deal-head">
+      <div class="deal-tags">
+        <span class="deal-tag is-hot">쿠팡 · 로켓배송</span>
+      </div>
+      <p class="deal-name">리본제이 리메이크 360도 회전 냉장고 턴테이블 와이드</p>
+    </div>
+    <div class="deal-body">
+      <p class="deal-orig"><span class="deal-orig-label">공식몰 정가</span><s>39,000원</s></p>
+      <p class="deal-final"><span class="deal-pct">54%</span><span class="deal-sale">17,910원</span><span class="deal-final-label">쿠팡가</span></p>
+      <p class="deal-meta">2026-12-24 조회 기준가 · 리뷰 390개 안팎</p>
+      <p class="deal-note">※ 쿠팡 판매가·재고·할인율은 클릭 시점 기준으로 변동될 수 있다. (공식몰 정가 39,000원 대비 약 54% 낮음)</p>
+    </div>
+    <a class="deal-cta" href="https://link.coupang.com/a/jRvq5ANhiS" target="_blank" rel="sponsored nofollow noopener">쿠팡에서 가격 확인 →</a>
+  </div>
+</div>
+
 - 이 글은 제품을 직접 써 본 사용기가 아니다. 브랜드 공식몰·판매처 안내와 공개 후기, 가격 비교 사이트 집계를 대조해 정리했다.
 
 <details markdown="1">

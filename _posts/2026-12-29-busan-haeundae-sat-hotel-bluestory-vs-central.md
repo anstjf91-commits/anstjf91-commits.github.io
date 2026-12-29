@@ -133,9 +133,43 @@ description: "쿠팡트래블에서 2027년 1월 16일(토)→17일(일) 1박·�
 - 가격은 **2026년 12월 29일 조회 시점의 로켓와우 회원가·세금·봉사료 포함** 기준이다. 비회원 결제가는 다를 수 있고 가격·남은 객실은 금방 바뀐다.
 - 무료취소 마감은 블루스토리 **1월 12일(화) 23:59**, 센트럴 **1월 13일(수) 23:59**다. 그 뒤에는 각각 22%·11%에서 시작해 단계별로 수수료가 붙는다. 주말·공휴일에도 취소가 되고 마감은 23:59 기준이다.
 - 취소 수수료는 체크인(숙박일) 날짜 기준, 총 결제금액(즉시할인 적용 전 상품가) 기준으로 책정되고 부분 취소는 되지 않는다.
-- **예약 링크** (연 뒤 날짜·인원을 다시 골라야 한다)
-  - <a href="https://link.coupang.com/a/jRvvdQjKBU" target="_blank" rel="sponsored nofollow noopener">해운대 블루스토리 호텔 — 디럭스 트윈 시티뷰(19% 111,641원·무료취소 1/12)</a>
-  - <a href="https://link.coupang.com/a/jRvyHxbOBo" target="_blank" rel="sponsored nofollow noopener">해운대 센트럴 호텔 — 스탠다드 더블룸(4% 131,588원·무료취소 1/13·루프탑 온천수 풀)</a>
+
+<div class="deal-stack">
+  <div class="deal-box">
+    <div class="deal-head">
+      <div class="deal-tags">
+        <span class="deal-tag is-hot">쿠팡트래블</span>
+        <span class="deal-tag">무료취소 1/12</span>
+        <span class="deal-tag">잔여 3실</span>
+      </div>
+      <p class="deal-name">해운대 블루스토리 호텔 · 디럭스 트윈 시티뷰</p>
+    </div>
+    <div class="deal-body">
+      <p class="deal-orig"><span class="deal-orig-label">정가</span><s>138,235원</s></p>
+      <p class="deal-final"><span class="deal-pct">19%</span><span class="deal-sale">111,641원</span><span class="deal-final-label">로켓와우 회원가</span></p>
+      <p class="deal-meta">2027-01-16(토) 체크인 → 17(일) 체크아웃 · 1박 · 성인 2인</p>
+      <p class="deal-note">세금·봉사료 포함 · 2026-12-29 조회 기준 · 연 뒤 날짜·인원 재선택 필요</p>
+    </div>
+    <a class="deal-cta" href="https://link.coupang.com/a/jRvvdQjKBU" target="_blank" rel="sponsored nofollow noopener">객실·날짜 확인 →</a>
+  </div>
+  <div class="deal-box">
+    <div class="deal-head">
+      <div class="deal-tags">
+        <span class="deal-tag is-hot">쿠팡트래블</span>
+        <span class="deal-tag">무료취소 1/13</span>
+        <span class="deal-tag">온천수 루프탑 풀</span>
+      </div>
+      <p class="deal-name">해운대 센트럴 호텔 · 스탠다드 더블룸</p>
+    </div>
+    <div class="deal-body">
+      <p class="deal-orig"><span class="deal-orig-label">정가</span><s>136,981원</s></p>
+      <p class="deal-final"><span class="deal-pct">4%</span><span class="deal-sale">131,588원</span><span class="deal-final-label">로켓와우 회원가</span></p>
+      <p class="deal-meta">2027-01-16(토) 체크인 → 17(일) 체크아웃 · 1박 · 성인 2인</p>
+      <p class="deal-note">세금·봉사료 포함 · 2026-12-29 조회 기준 · 연 뒤 날짜·인원 재선택 필요</p>
+    </div>
+    <a class="deal-cta" href="https://link.coupang.com/a/jRvyHxbOBo" target="_blank" rel="sponsored nofollow noopener">객실·날짜 확인 →</a>
+  </div>
+</div>
 
 <details markdown="1">
 <summary>이 글에서 확인한 자료와 기준일</summary>

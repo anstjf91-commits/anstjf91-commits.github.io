@@ -2,30 +2,36 @@
 layout: null
 permalink: /links/
 title: "하루의 발견 | 여행특가 — 링크 모음"
-description: "하루의 발견(@haru.traveldeal) 링크 모음 — 같은 토요일 숙소 실조회 비교, 수하물 12종 퀴즈, 무료 웹툴, 멘보91 여행·생활 비교 글, Threads·Instagram."
+description: "하루의 발견(@haru.traveldeal) 링크 모음 — 가고 싶은 여행 코스·동선 팁, 출발 전 체크리스트, 수하물 12종 퀴즈, 무료 웹툴, 멘보91 여행·생활 글, Threads·Instagram."
 ---
 {%- comment -%}
-  최신 '숙소비교' 태그 글을 첫 번째 숙소 버튼에 자동 연결.
-  글이 없거나 형식이 다르면 아래 정적 폴백(제주 서귀포)을 그대로 사용한다.
+  최신 여행·숙소 글(태그 '숙소비교' 또는 '여행')을 코스 버튼에 자동 연결.
+  글에 links_title·links_sub frontmatter가 있으면 그 문구를 쓰고,
+  없으면 제목 앞부분과 기본 부제로 대체한다. 글이 없으면 정적 폴백을 쓴다.
 {%- endcomment -%}
-{% assign latest_hotel = false %}
+{% assign latest_trip = false %}
 {% for p in site.posts %}
-  {% if p.tags contains '숙소비교' %}
-    {% assign latest_hotel = p %}
+  {% if p.tags contains '숙소비교' or p.tags contains '여행' %}
+    {% assign latest_trip = p %}
     {% break %}
   {% endif %}
 {% endfor %}
-{% if latest_hotel %}
-  {% assign hotel_url = latest_hotel.url %}
-  {% assign hotel_head = latest_hotel.title | split: ' — ' | first %}
-  {% assign hotel_place = hotel_head | split: ' 같은 ' | first %}
-  {% assign hotel_deal = hotel_head | split: ', ' | last %}
-  {% if hotel_place.size > 14 %}{% assign hotel_place = '오늘의' %}{% endif %}
-  {% if hotel_deal == hotel_head %}{% assign hotel_deal = '같은 토요일 실조회 비교' %}{% endif %}
+{% if latest_trip %}
+  {% assign trip_url = latest_trip.url %}
+  {% if latest_trip.links_title and latest_trip.links_title != '' %}
+    {% assign trip_title = latest_trip.links_title %}
+  {% else %}
+    {% assign trip_title = '오늘의 여행 코스·동선 팁' %}
+  {% endif %}
+  {% if latest_trip.links_sub and latest_trip.links_sub != '' %}
+    {% assign trip_sub = latest_trip.links_sub %}
+  {% else %}
+    {% assign trip_sub = '주변 동선·이동 시간과 숙소 힌트' %}
+  {% endif %}
 {% else %}
-  {% assign hotel_url = '/2026/12/30/jeju-seogwipo-sat-hotel-kenny-vs-parksunshine/' %}
-  {% assign hotel_place = '제주 서귀포' %}
-  {% assign hotel_deal = '45,240원 케니스테이 vs 132,771원 파크선샤인' %}
+  {% assign trip_url = '/2026/12/31/pohang-sat-hotel-jukdo-market-m-vs-190-waterstay/' %}
+  {% assign trip_title = '1월 포항 1박 2일 코스 · 동선 팁' %}
+  {% assign trip_sub = '영일대·스페이스워크·구룡포 과메기·호미곶 해돋이' %}
 {% endif %}
 <!DOCTYPE html>
 <html lang="ko-KR">
@@ -33,10 +39,10 @@ description: "하루의 발견(@haru.traveldeal) 링크 모음 — 같은 토요
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>하루의 발견 | 여행특가 — 링크 모음</title>
-  <meta name="description" content="하루의 발견(@haru.traveldeal) 링크 모음 — 같은 토요일 숙소 실조회 비교, 수하물 12종 퀴즈, 무료 웹툴, 멘보91 여행·생활 비교 글, Threads·Instagram.">
+  <meta name="description" content="하루의 발견(@haru.traveldeal) 링크 모음 — 가고 싶은 여행 코스·동선 팁, 출발 전 체크리스트, 수하물 12종 퀴즈, 무료 웹툴, 멘보91 여행·생활 글, Threads·Instagram.">
   <link rel="canonical" href="https://anstjf91-commits.github.io/links/">
   <meta property="og:title" content="하루의 발견 | 여행특가 — 링크 모음">
-  <meta property="og:description" content="같은 토요일 숙소 실조회 비교 · 출발 전 체크리스트 · 수하물 12종 퀴즈">
+  <meta property="og:description" content="가고 싶은 여행 코스·동선 팁 · 출발 전 체크리스트 · 수하물 12종 퀴즈">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://anstjf91-commits.github.io/links/">
   <meta property="og:site_name" content="하루의 발견 | 여행특가">
@@ -338,7 +344,7 @@ description: "하루의 발견(@haru.traveldeal) 링크 모음 — 같은 토요
       </div>
       <h1 class="brand">하루의 발견<span class="bar">|</span>여행특가</h1>
       <p class="handle">@haru.traveldeal</p>
-      <p class="bio">같은 토요일 숙소 실조회 비교 · 출발 전 체크리스트</p>
+      <p class="bio">가고 싶은 여행 코스·동선 팁 · 출발 전 체크리스트</p>
     </header>
 
     <nav class="links" aria-label="링크 모음">
@@ -351,11 +357,11 @@ description: "하루의 발견(@haru.traveldeal) 링크 모음 — 같은 토요
         <span class="hero-s">공항에서 3만 원 안 날리기 — 기내/위탁/금지 체크</span>
       </a>
 
-      <a class="card" href="{{ hotel_url | relative_url }}">
-        <span class="ico" aria-hidden="true">🏝️</span>
+      <a class="card" href="{{ trip_url | relative_url }}">
+        <span class="ico" aria-hidden="true">🧭</span>
         <span class="txt">
-          <span class="t">오늘의 {{ hotel_place }} 숙소 비교</span>
-          <span class="s">{{ hotel_deal }}</span>
+          <span class="t">{{ trip_title }}</span>
+          <span class="s">{{ trip_sub }}</span>
         </span>
         <span class="arr" aria-hidden="true">&rarr;</span>
       </a>
@@ -363,8 +369,8 @@ description: "하루의 발견(@haru.traveldeal) 링크 모음 — 같은 토요
       <a class="card" href="{{ '/2026/12/29/busan-haeundae-sat-hotel-bluestory-vs-central/' | relative_url }}">
         <span class="ico" aria-hidden="true">🌊</span>
         <span class="txt">
-          <span class="t">부산 해운대 숙소 비교</span>
-          <span class="s">1/16(토) 실조회 · 111,641원 vs 131,588원</span>
+          <span class="t">부산 해운대 겨울 바다 산책</span>
+          <span class="s">해운대해수욕장 150m · 겨울 동선·산책 포인트</span>
         </span>
         <span class="arr" aria-hidden="true">&rarr;</span>
       </a>
@@ -381,7 +387,7 @@ description: "하루의 발견(@haru.traveldeal) 링크 모음 — 같은 토요
       <a class="card" href="{{ '/categories/diary/' | relative_url }}">
         <span class="ico" aria-hidden="true">📰</span>
         <span class="txt">
-          <span class="t">멘보91 여행·생활 비교 글 전체</span>
+          <span class="t">멘보91 여행 코스·생활 팁 전체</span>
           <span class="s">하루일기 아카이브</span>
         </span>
         <span class="arr" aria-hidden="true">&rarr;</span>
@@ -391,7 +397,7 @@ description: "하루의 발견(@haru.traveldeal) 링크 모음 — 같은 토요
         <span class="ico" aria-hidden="true">🧵</span>
         <span class="txt">
           <span class="t">Threads @haru.traveldeal</span>
-          <span class="s">여행 특가 · 숙소 비교 글</span>
+          <span class="s">여행 코스·동선 팁과 숙소 힌트</span>
         </span>
         <span class="arr" aria-hidden="true">&rarr;</span>
       </a>

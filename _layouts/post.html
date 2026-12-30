@@ -3,8 +3,17 @@ layout: default
 ---
 {% assign cat_list = site.data.categories | where: "slug", page.category_slug %}
 {% assign cat = cat_list | first %}
-{% assign chars = page.content | strip_html | strip_newlines | size %}
-{% assign mins = chars | divided_by: 500 | plus: 1 %}
+{% assign visible = page.content | split: "<details" | first %}
+{% assign detail_parts = page.content | split: "<details" %}
+{% for part in detail_parts offset: 1 %}
+  {% assign tail_parts = part | split: "</details>" %}
+  {% if tail_parts.size > 1 %}
+    {% assign tail = tail_parts | last %}
+    {% assign visible = visible | append: tail %}
+  {% endif %}
+{% endfor %}
+{% assign chars = visible | strip_html | strip_newlines | replace: " ", "" | size %}
+{% assign mins = chars | divided_by: 600 | plus: 1 %}
 
 <div class="reading-progress" id="reading-progress" role="progressbar" aria-label="읽기 진행률" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="0% 읽음">
   <span class="reading-progress-bar" id="reading-progress-bar"></span>

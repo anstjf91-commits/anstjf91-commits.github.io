@@ -6,7 +6,7 @@ category: "하루일기"
 category_slug: "diary"
 topic: "일상·생각"
 tags: [통영여행, 통영숙소, 통영호텔, 동피랑벽화마을, 달아공원, 통영케이블카, 쿠팡트래블, 1월여행, 숙소비교]
-links_title: "벽화 골목에서 바다, 해 질 녘 달아공원"
+links_title: "동피랑 골목에서 달아공원 일몰"
 links_sub: "1월 통영 1박 · 동피랑·중앙시장·달아공원 동선"
 image: "/assets/images/2027-01-01/tongyeong-winter-course-nudge.gif"
 image_alt: "1월 통영 1박 2일 동선 인포그래픽 — 도심 코스(동피랑 벽화마을·중앙시장·서호시장)와 산양·미륵도 코스(통영케이블카·달아공원 일몰·수륙해수욕장), 코스별 숙소 힌트(에이스 호텔·통영 씨앤뷰스파펜션)"

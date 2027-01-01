@@ -72,7 +72,7 @@ AI에게 새 기능을 붙여 주는 '스킬' 가운데 악성 사례가 약 1�
 
 **바로 쓰는 예시**
 - 설치 전 폴더 안 `SKILL.md`와 스크립트를 열어 "내 파일과 비밀번호를 어디로 보내는지" 확인한다.
-- GitHub에서는 별 수만 보고 고르지 않고 최근 커밋·이슈·게시자를 본다.
+- GitHub에서는 별 수만 보고 고르지 않고 최근 수정 내역·이슈·게시자를 본다.
 - 저장소에 스킬을 올린다면 `skillevaluator ci init`으로 자동 검사를 붙인다.
 
 ![GitHub NVIDIA/SkillEvaluator 공개 화면]({{ '/assets/images/2027-01-02/evidence-06-github-skillevaluator.png' | relative_url }})
